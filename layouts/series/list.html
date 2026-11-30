@@ -1,0 +1,24 @@
+{{ define "main" }}
+  {{ $posts := partial "posts.html" . }}
+  <div class="container page-shell series">
+    <header class="page-heading"><h1>阅读路线</h1><p>选一个想弄懂的问题，按顺序读下去。</p></header>
+    <div class="series-grid">
+      {{ range partial "routes.html" . }}
+        {{ $route := . }}{{ $pages := where $posts "Params.topic" .topic }}
+        {{ if $pages }}
+        <section class="series-card" id="{{ .id }}" aria-labelledby="title-{{ .id }}">
+          <span class="route-icon">{{ partial "icon.html" .icon }}</span>
+          <span class="series-count">{{ len $pages }} 篇文章</span>
+          <h2 class="series-title" id="title-{{ .id }}">{{ .title }}</h2>
+          <p class="series-description">{{ .description }}</p>
+          <ol class="series-list">
+            {{ range sort $pages "Params.readingorder" "asc" }}
+              <li><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ with .Description }}<p>{{ . }}</p>{{ end }}</li>
+            {{ end }}
+          </ol>
+        </section>
+        {{ end }}
+      {{ end }}
+    </div>
+  </div>
+{{ end }}

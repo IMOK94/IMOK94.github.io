@@ -1,0 +1,10 @@
+{{- $topic := .Params.topic | default "技术笔记" -}}
+<article class="article-row" data-post data-topic="{{ $topic }}" data-search="{{ .Title }} {{ $topic }} {{ .Description }}">
+  <div class="row-icon" aria-hidden="true">{{ if eq $topic "配置格式" }}{{ partial "icon.html" "code" }}{{ else }}{{ partial "icon.html" "terminal" }}{{ end }}</div>
+  <div class="row-content">
+    <div class="row-meta"><span class="topic">{{ $topic }}</span>{{ if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>{{ end }}</div>
+    <h3 class="row-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    {{ with .Description }}<p class="row-summary">{{ . }}</p>{{ end }}
+  </div>
+  <span class="row-chevron" aria-hidden="true">{{ partial "icon.html" "chevron" }}</span>
+</article>

@@ -1,0 +1,2 @@
+{{- $posts := where site.RegularPages "Section" "posts" -}}
+{{- return (where $posts "Params.archiveplaceholder" "ne" true).ByDate.Reverse -}}

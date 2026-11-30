@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172126">
+  <title>{{ if not .IsHome }}{{ .Title }} · {{ end }}IMOK94 的工程手记</title>
+  <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}关于配置格式、静态博客和发布流程的中文技术笔记。{{ end }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="stylesheet" href="{{ "css/site.css" | relURL }}">
+  <link rel="alternate" type="application/rss+xml" title="IMOK94 的工程手记" href="{{ "index.xml" | relURL }}">
+  {{ block "extrahead" . }}{{ end }}
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{{ "" | relURL }}" aria-label="IMOK94 的工程手记首页">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span class="brand-name">IMOK94</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="{{ "" | relURL }}"{{ if .IsHome }} aria-current="page"{{ end }}>首页</a>
+        <a href="{{ "posts/" | relURL }}"{{ if eq .Section "posts" }} aria-current="{{ if .IsPage }}location{{ else }}page{{ end }}"{{ end }}>文章</a>
+        <a href="{{ "series/" | relURL }}"{{ if eq .Section "series" }} aria-current="page"{{ end }}>阅读路线</a>
+        <a class="github-link" href="https://github.com/IMOK94">{{ partial "icon.html" "github" }}<span>GitHub</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">{{ block "main" . }}{{ end }}</main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-brand">IMOK94 <span aria-hidden="true">/</span> 工程手记</span>
+      <div class="footer-links"><a href="{{ "index.xml" | relURL }}">RSS 订阅</a><a href="https://github.com/IMOK94/IMOK94.github.io">博客源码</a></div>
+    </div>
+  </footer>
+</body>
+</html>
