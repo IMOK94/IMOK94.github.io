@@ -1,88 +1,99 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" width="100%" style="height:auto" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" width="100%" style="height:auto" role="img">
   <title>投机解码一轮：草稿提出 k 个候选，目标模型一次验证，接受 j 个再加一个赠送 token</title>
   <style><![CDATA[
     text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",sans-serif; font-size: 20px; fill: #172829; }
-    .s { font-size: 16px; fill: #556461; }
-    .xs { font-size: 15.0px; fill: #2d3a38; }
-    .tk { font-size: 15.0px; fill: #ffffff; }
-    .tki { font-size: 15.0px; fill: #2d2318; }
-    .plain { font-size: 15.0px; fill: #2d3a38; }
+    .s   { font-size: 16px; fill: #556461; }
+    .xs  { font-size: 15px; fill: #2d3a38; }
+    .row { font-size: 16px; fill: #3a4744; }
+    .tk  { font-size: 15px; fill: #ffffff; }
+    .tki { font-size: 15px; fill: #2d2318; }
+    .note{ font-size: 15px; fill: #6b7a76; }
   ]]></style>
   <defs>
-    <marker id="y-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto"><path d="M0,0.8 L9.5,5 L0,9.2 z" fill="#556461"/></marker>
+    <marker id="y-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0.8 L9.5,5 L0,9.2 z" fill="#8a9793"/></marker>
   </defs>
-  <rect x="0" y="0" width="760" height="480" fill="#fbfcfa"/>
+  <rect x="0" y="0" width="760" height="500" fill="#fbfcfa"/>
 
-  <text x="26" y="40">一轮投机解码：草稿提 k 个，目标模型验一次</text>
-  <text x="26" y="66" class="s">示意：k = 4，前 2 个草稿正确，本轮推进 3 个 token（2 个正确草稿 + 1 个赠送）</text>
+  <text x="24" y="38" font-size="21">一轮投机解码：草稿提 k 个，目标模型验一次</text>
+  <text x="24" y="66" class="s">示意：k = 4，草稿 d1 正确、d2 被拒，本轮推进 2 个 token（1 个正确 + 1 个赠送）</text>
 
-  <text x="26" y="104" class="xs">上下文最后一个 token</text>
+  <!-- 列坐标：已确认 132..252 | d1 258..306 | d2 310..358 | d3 362..410 | d4 414..462 | bonus 466..514 -->
+  <text x="132" y="96" class="note">已确认的前缀</text>
 
-  <!-- 行 1：草稿 -->
-  <text x="26" y="150" class="plain">草稿模型</text>
-  <rect x="150" y="128" width="120" height="34" rx="4" fill="#e7e4f1" stroke="#6e5da6" stroke-width="2.4"/>
-  <text x="210" y="150" class="plain" text-anchor="middle">已确认的 token</text>
+  <!-- ===== 行 1：草稿模型提出 k 个候选 ===== -->
+  <text x="24" y="134" class="row">草稿模型</text>
+  <rect x="132" y="112" width="120" height="34" rx="4" fill="#e7e4f1" stroke="#6e5da6" stroke-width="2.2"/>
+  <text x="192" y="134" class="tk" text-anchor="middle" fill="#2d2318">已确认</text>
 
-  <rect x="282" y="128" width="48" height="34" rx="4" fill="#bfb3e2" stroke="#6e5da6" stroke-width="2.2"/>
-  <rect x="334" y="128" width="48" height="34" rx="4" fill="#bfb3e2" stroke="#6e5da6" stroke-width="2.2"/>
-  <rect x="386" y="128" width="48" height="34" rx="4" fill="#bfb3e2" stroke="#6e5da6" stroke-width="2.2"/>
-  <rect x="438" y="128" width="48" height="34" rx="4" fill="#bfb3e2" stroke="#6e5da6" stroke-width="2.2"/>
-  <text x="306" y="150" class="tki" text-anchor="middle">d1</text>
-  <text x="358" y="150" class="tki" text-anchor="middle">d2</text>
-  <text x="410" y="150" class="tki" text-anchor="middle">d3</text>
-  <text x="462" y="150" class="tki" text-anchor="middle">d4</text>
-  <text x="282" y="118" class="plain" font-size="15.0">草稿提出 4 个候选</text>
+  <rect x="258" y="112" width="48" height="34" rx="4" fill="#bfb3e2" stroke="#6e5da6" stroke-width="2.2"/>
+  <rect x="310" y="112" width="48" height="34" rx="4" fill="#bfb3e2" stroke="#6e5da6" stroke-width="2.2"/>
+  <rect x="362" y="112" width="48" height="34" rx="4" fill="#bfb3e2" stroke="#6e5da6" stroke-width="2.2"/>
+  <rect x="414" y="112" width="48" height="34" rx="4" fill="#bfb3e2" stroke="#6e5da6" stroke-width="2.2"/>
+  <text x="282" y="134" class="tki" text-anchor="middle">d1</text>
+  <text x="334" y="134" class="tki" text-anchor="middle">d2</text>
+  <text x="386" y="134" class="tki" text-anchor="middle">d3</text>
+  <text x="438" y="134" class="tki" text-anchor="middle">d4</text>
+  <text x="258" y="104" class="note">草稿一次提 4 个</text>
 
-  <!-- 行 2：验证 -->
-  <text x="26" y="222" class="plain">目标模型</text>
-  <text x="26" y="244" class="xs">一次前向</text>
-  <rect x="150" y="200" width="120" height="34" rx="4" fill="#e7e4f1" stroke="#6e5da6" stroke-width="2.4"/>
-  <text x="210" y="222" class="plain" text-anchor="middle">已确认的 token</text>
+  <!-- ===== 行 2：目标模型一次前向并行验证 ===== -->
+  <text x="24" y="212" class="row">目标模型</text>
+  <text x="24" y="234" class="note">一次前向</text>
+  <rect x="132" y="190" width="120" height="34" rx="4" fill="#e7e4f1" stroke="#6e5da6" stroke-width="2.2"/>
+  <text x="192" y="212" class="tk" text-anchor="middle" fill="#2d2318">已确认</text>
 
-  <rect x="282" y="200" width="48" height="34" rx="4" fill="#3f5b7a" stroke="#2c435c" stroke-width="2.2"/>
-  <rect x="334" y="200" width="48" height="34" rx="4" fill="#3f5b7a" stroke="#2c435c" stroke-width="2.2"/>
-  <rect x="386" y="200" width="48" height="34" rx="4" fill="#3f5b7a" stroke="#2c435c" stroke-width="2.2"/>
-  <rect x="438" y="200" width="48" height="34" rx="4" fill="#3f5b7a" stroke="#2c435c" stroke-width="2.2"/>
-  <text x="306" y="222" class="tk" text-anchor="middle">d1</text>
-  <text x="358" y="222" class="tk" text-anchor="middle">d2</text>
-  <text x="410" y="222" class="tk" text-anchor="middle">d3</text>
-  <text x="462" y="222" class="tk" text-anchor="middle">d4</text>
-  <text x="360" y="192" class="plain" font-size="15.0">四个位置一次并行验证</text>
+  <!-- d1 验对、d2 起不对，但 logits 全部算出来 -->
+  <rect x="258" y="190" width="48" height="34" rx="4" fill="#3f5b7a" stroke="#2c435c" stroke-width="2.2"/>
+  <rect x="310" y="190" width="48" height="34" rx="4" fill="#8a3b3b" stroke="#6e2f2f" stroke-width="2.2"/>
+  <rect x="362" y="190" width="48" height="34" rx="4" fill="#c9ccd0" stroke="#a3a9ae" stroke-width="2.2" stroke-dasharray="5 4"/>
+  <rect x="414" y="190" width="48" height="34" rx="4" fill="#c9ccd0" stroke="#a3a9ae" stroke-width="2.2" stroke-dasharray="5 4"/>
+  <text x="282" y="212" class="tk" text-anchor="middle">d1</text>
+  <text x="334" y="212" class="tk" text-anchor="middle">d2</text>
+  <text x="386" y="212" class="tki" text-anchor="middle">d3</text>
+  <text x="438" y="212" class="tki" text-anchor="middle">d4</text>
+  <text x="258" y="182" class="note">4 个位置并行验一次</text>
 
-  <!-- 行 3：接受 -->
-  <text x="26" y="296" class="plain">本轮结果</text>
-  <rect x="282" y="274" width="48" height="34" rx="4" fill="#407c4c" stroke="#34663e" stroke-width="2.2"/>
-  <rect x="334" y="274" width="48" height="34" rx="4" fill="#407c4c" stroke="#34663e" stroke-width="2.2"/>
-  <rect x="386" y="274" width="48" height="34" rx="4" fill="#a7651c" stroke="#8a5314" stroke-width="2.2"/>
-  <rect x="438" y="274" width="48" height="34" rx="4" fill="#e8eae8" stroke="#9aa5a1" stroke-width="2.2" stroke-dasharray="5 4"/>
-  <text x="306" y="296" class="tk" text-anchor="middle">d1</text>
-  <text x="358" y="296" class="tk" text-anchor="middle">d2</text>
-  <text x="410" y="296" class="tk" text-anchor="middle">t3</text>
-  <text x="462" y="296" class="tki" text-anchor="middle">作废</text>
+  <!-- ===== 行 3：本轮结果 ===== -->
+  <text x="24" y="290" class="row">本轮结果</text>
+  <rect x="258" y="268" width="48" height="34" rx="4" fill="#407c4c" stroke="#34663e" stroke-width="2.2"/>
+  <text x="282" y="290" class="tk" text-anchor="middle">d1</text>
 
-  <!-- 竖线对齐 -->
-  <path d="M306,238 L306,274" stroke="#556461" stroke-width="1.8" stroke-dasharray="4 4"/>
-  <path d="M358,238 L358,274" stroke="#556461" stroke-width="1.8" stroke-dasharray="4 4"/>
-  <path d="M410,238 L410,274" stroke="#556461" stroke-width="1.8" stroke-dasharray="4 4"/>
-  <path d="M462,238 L462,274" stroke="#556461" stroke-width="1.8" stroke-dasharray="4 4"/>
-  <path d="M282,166 L282,200" stroke="#556461" stroke-width="1.8" stroke-dasharray="4 4"/>
-  <path d="M334,166 L334,200" stroke="#556461" stroke-width="1.8" stroke-dasharray="4 4"/>
-  <path d="M386,166 L386,200" stroke="#556461" stroke-width="1.8" stroke-dasharray="4 4"/>
-  <path d="M438,166 L438,200" stroke="#556461" stroke-width="1.8" stroke-dasharray="4 4"/>
+  <!-- bonus：来自 d2 位置的 logits，紧跟在已接受前缀之后 -->
+  <rect x="310" y="268" width="48" height="34" rx="4" fill="#a7651c" stroke="#8a5314" stroke-width="2.2"/>
+  <text x="334" y="290" class="tk" text-anchor="middle">t2</text>
+  <text x="310" y="316" class="note">赠送 token</text>
+
+  <rect x="362" y="268" width="48" height="34" rx="4" fill="#c9ccd0" stroke="#a3a9ae" stroke-width="2.2" stroke-dasharray="5 4"/>
+  <rect x="414" y="268" width="48" height="34" rx="4" fill="#c9ccd0" stroke="#a3a9ae" stroke-width="2.2" stroke-dasharray="5 4"/>
+  <text x="386" y="290" class="tki" text-anchor="middle">作废</text>
+  <text x="438" y="290" class="tki" text-anchor="middle">作废</text>
+
+  <!-- 同行对齐虚线 -->
+  <path d="M282,146 L282,190" stroke="#b6c1bd" stroke-width="1.4" stroke-dasharray="4 4"/>
+  <path d="M334,146 L334,190" stroke="#b6c1bd" stroke-width="1.4" stroke-dasharray="4 4"/>
+  <path d="M386,146 L386,190" stroke="#b6c1bd" stroke-width="1.4" stroke-dasharray="4 4"/>
+  <path d="M438,146 L438,190" stroke="#b6c1bd" stroke-width="1.4" stroke-dasharray="4 4"/>
+  <path d="M282,224 L282,268" stroke="#b6c1bd" stroke-width="1.4" stroke-dasharray="4 4"/>
+  <path d="M334,224 L334,268" stroke="#b6c1bd" stroke-width="1.4" stroke-dasharray="4 4"/>
+  <path d="M386,224 L386,268" stroke="#b6c1bd" stroke-width="1.4" stroke-dasharray="4 4"/>
+  <path d="M438,224 L438,268" stroke="#b6c1bd" stroke-width="1.4" stroke-dasharray="4 4"/>
 
   <!-- 图例 -->
-  <rect x="26"  y="334" width="16" height="16" rx="3" fill="#bfb3e2"/>
-  <text x="48"  y="348" class="xs">草稿提出</text>
-  <rect x="136" y="334" width="16" height="16" rx="3" fill="#407c4c"/>
-  <text x="158" y="348" class="xs">验证正确，接受</text>
-  <rect x="278" y="334" width="16" height="16" rx="3" fill="#a7651c"/>
-  <text x="300" y="348" class="xs">赠送 token</text>
-  <rect x="404" y="334" width="16" height="16" rx="3" fill="#e8eae8" stroke="#9aa5a1" stroke-width="2" stroke-dasharray="4 3"/>
-  <text x="426" y="348" class="xs">作废：从这里开始不再可信</text>
+  <g>
+    <rect x="24"  y="348" width="15" height="15" rx="3" fill="#bfb3e2"/>
+    <text x="45"  y="361" class="xs">草稿候选</text>
+    <rect x="136" y="348" width="15" height="15" rx="3" fill="#407c4c"/>
+    <text x="157" y="361" class="xs">验对，接受</text>
+    <rect x="256" y="348" width="15" height="15" rx="3" fill="#8a3b3b"/>
+    <text x="277" y="361" class="xs">第一个被拒的位置</text>
+    <rect x="424" y="348" width="15" height="15" rx="3" fill="#a7651c"/>
+    <text x="445" y="361" class="xs">赠送 token</text>
+    <rect x="556" y="348" width="15" height="15" rx="3" fill="#c9ccd0" stroke="#a3a9ae" stroke-width="1.6" stroke-dasharray="4 3"/>
+    <text x="577" y="361" class="xs">作废</text>
+  </g>
 
   <!-- 说明 -->
-  <rect x="26" y="368" width="708" height="96" rx="8" fill="#f1efe6" stroke="#c9bfa3" stroke-width="2"/>
-  <text x="42" y="392" class="xs">第一个草稿错了就停：位置 j 之后的 logits 依赖前面的猜测，一旦某个草稿被拒，后面全部作废。</text>
-  <text x="42" y="416" class="xs">赠送 token 来自被拒草稿所在位置的 logits，它由已确认的前缀推出，不用额外算。</text>
-  <text x="42" y="464" class="xs">一轮推进数 = 正确草稿数 + 1，上限 k + 1</text>
+  <rect x="24" y="384" width="712" height="100" rx="8" fill="#f1efe6" stroke="#c9bfa3" stroke-width="2"/>
+  <text x="44" y="410" class="xs">草稿只能一个个往下猜，错一个就停：所以最多接受「第一个被拒位置」之前的那些。</text>
+  <text x="44" y="436" class="xs">赠送 token 来自被拒位置 d2 那一格的 logits，是目标模型自己算出来的，所以不用额外花时间。</text>
+  <text x="44" y="462" class="xs">本轮推进数 = 验对的草稿数 + 1，上限是 k + 1。这里验对 1 个，推进 2 个。</text>
 </svg>
