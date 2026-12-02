@@ -1,13 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" width="760" height="480" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" width="100%" style="height:auto" role="img">
   <title>MLP 的 TP 写法与序列并行写法：中间激活从全量降到按卡分片</title>
   <style><![CDATA[
     text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",sans-serif; font-size: 20px; fill: #172829; }
     .s { font-size: 16px; fill: #556461; }
-    .xs { font-size: 13.5px; fill: #2d3a38; }
+    .xs { font-size: 15.0px; fill: #2d3a38; }
     .sc { font-size: 17.5px; fill: #1a2a29; }
     .code { font-family: "Cascadia Code","SFMono-Regular",Consolas,monospace; font-size: 15px; fill: #172829; }
-    .cd { font-family: "Cascadia Code","SFMono-Regular",Consolas,monospace; font-size: 14px; fill: #f3f5ee; }
-    .cm { font-family: "Cascadia Code","SFMono-Regular",Consolas,monospace; font-size: 12.5px; fill: #c9d5cf; }
+    .cd { font-family: "Cascadia Code","SFMono-Regular",Consolas,monospace; font-size: 15.0px; fill: #f3f5ee; }
+    .cm { font-family: "Cascadia Code","SFMono-Regular",Consolas,monospace; font-size: 15.0px; fill: #c9d5cf; }
   ]]></style>
   <defs>
     <marker id="w-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto"><path d="M0,0.8 L9.5,5 L0,9.2 z" fill="#556461"/></marker>

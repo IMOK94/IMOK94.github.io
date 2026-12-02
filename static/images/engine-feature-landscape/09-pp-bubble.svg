@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" width="760" height="480" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" width="100%" style="height:auto" role="img">
   <title>流水线并行的气泡：同一时刻只有部分卡在算</title>
   <style><![CDATA[
     text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",sans-serif; font-size: 20px; fill: #172829; }
     .s { font-size: 16px; fill: #556461; }
-    .xs { font-size: 13.5px; fill: #2d3a38; }
+    .xs { font-size: 15.0px; fill: #2d3a38; }
     .sc { font-size: 17.5px; fill: #1a2a29; }
     .mlbl { font-size: 16px; fill: #2d3a38; }
-    .tl { font-size: 12.5px; fill: #ffffff; }
+    .tl { font-size: 15.0px; fill: #ffffff; }
     .block { stroke-width: 2.2; }
   ]]></style>
   <rect x="0" y="0" width="760" height="480" fill="#fbfcfa"/>

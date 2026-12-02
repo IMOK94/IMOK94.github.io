@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" width="760" height="480" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" width="100%" style="height:auto" role="img">
   <title>同步调度与异步调度：CPU 准备下一批与 NPU 计算是否重叠</title>
   <style><![CDATA[
     text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",sans-serif; font-size: 20px; fill: #172829; }
     .s { font-size: 16px; fill: #556461; }
-    .xs { font-size: 13.5px; fill: #2d3a38; }
+    .xs { font-size: 15.0px; fill: #2d3a38; }
     .sc { font-size: 17.5px; fill: #1a2a29; }
     .row  { font-size: 16px; fill: #2d3a38; }
     .arrow { stroke-width: 3.2; fill: none; }
@@ -38,13 +38,13 @@
 
   <text x="26" y="244" class="row">NPU</text>
   <rect x="128" y="220" width="68" height="32" rx="3" fill="#7d8b8f" stroke="#5b6b70" stroke-width="2"/>
-  <text x="162" y="242" fill="#ffffff" font-size="14" text-anchor="middle">空闲</text>
+  <text x="162" y="242" fill="#ffffff" font-size="15.0" text-anchor="middle">空闲</text>
   <rect x="192" y="220" width="106" height="32" rx="3" fill="#3f5b7a" stroke="#3f5b7a" stroke-width="2"/>
   <rect x="362" y="220" width="106" height="32" rx="3" fill="#3f5b7a" stroke="#3f5b7a" stroke-width="2"/>
   <rect x="532" y="220" width="106" height="32" rx="3" fill="#3f5b7a" stroke="#3f5b7a" stroke-width="2"/>
-  <text x="245" y="242" fill="#ffffff" font-size="14" text-anchor="middle">计算 B0</text>
-  <text x="415" y="242" fill="#ffffff" font-size="14" text-anchor="middle">计算 B1</text>
-  <text x="585" y="242" fill="#ffffff" font-size="14" text-anchor="middle">计算 B2</text>
+  <text x="245" y="242" fill="#ffffff" font-size="15.0" text-anchor="middle">计算 B0</text>
+  <text x="415" y="242" fill="#ffffff" font-size="15.0" text-anchor="middle">计算 B1</text>
+  <text x="585" y="242" fill="#ffffff" font-size="15.0" text-anchor="middle">计算 B2</text>
 
   <!-- B 异步 -->
   <text x="26" y="300" class="sc">异步调度</text>
@@ -52,21 +52,21 @@
 
   <text x="26" y="364" class="row">CPU</text>
   <rect x="324" y="346" width="48" height="26" rx="3" fill="#a7651c" stroke="#a7651c" stroke-width="2"/>
-  <text x="348" y="364" fill="#ffffff" font-size="13" text-anchor="middle">备</text>
+  <text x="348" y="364" fill="#ffffff" font-size="15.0" text-anchor="middle">备</text>
   <rect x="494" y="346" width="48" height="26" rx="3" fill="#a7651c" stroke="#a7651c" stroke-width="2"/>
-  <text x="518" y="364" fill="#ffffff" font-size="13" text-anchor="middle">备</text>
+  <text x="518" y="364" fill="#ffffff" font-size="15.0" text-anchor="middle">备</text>
   <rect x="664" y="346" width="48" height="26" rx="3" fill="#a7651c" stroke="#a7651c" stroke-width="2"/>
-  <text x="688" y="364" fill="#ffffff" font-size="13" text-anchor="middle">备</text>
+  <text x="688" y="364" fill="#ffffff" font-size="15.0" text-anchor="middle">备</text>
 
   <text x="26" y="418" class="row">NPU</text>
   <rect x="128" y="394" width="106" height="32" rx="3" fill="#3f5b7a" stroke="#3f5b7a" stroke-width="2"/>
   <rect x="298" y="394" width="106" height="32" rx="3" fill="#3f5b7a" stroke="#3f5b7a" stroke-width="2"/>
   <rect x="468" y="394" width="106" height="32" rx="3" fill="#3f5b7a" stroke="#3f5b7a" stroke-width="2"/>
   <rect x="638" y="394" width="106" height="32" rx="3" fill="#3f5b7a" stroke="#3f5b7a" stroke-width="2"/>
-  <text x="181" y="416" fill="#ffffff" font-size="14" text-anchor="middle">计算 B0</text>
-  <text x="351" y="416" fill="#ffffff" font-size="14" text-anchor="middle">计算 B1</text>
-  <text x="521" y="416" fill="#ffffff" font-size="14" text-anchor="middle">计算 B2</text>
-  <text x="691" y="416" fill="#ffffff" font-size="14" text-anchor="middle">计算 B3</text>
+  <text x="181" y="416" fill="#ffffff" font-size="15.0" text-anchor="middle">计算 B0</text>
+  <text x="351" y="416" fill="#ffffff" font-size="15.0" text-anchor="middle">计算 B1</text>
+  <text x="521" y="416" fill="#ffffff" font-size="15.0" text-anchor="middle">计算 B2</text>
+  <text x="691" y="416" fill="#ffffff" font-size="15.0" text-anchor="middle">计算 B3</text>
 
   <!-- 图例 -->
   <rect x="26"  y="452" width="16" height="16" rx="3" fill="#5d4aa0"/>

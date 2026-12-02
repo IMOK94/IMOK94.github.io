@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" width="760" height="480" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" width="100%" style="height:auto" role="img">
   <title>KV 池化：命中范围停在 HBM 内，还是跨实例共享</title>
   <style><![CDATA[
     text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",sans-serif; font-size: 20px; fill: #172829; }
     .s { font-size: 16px; fill: #556461; }
-    .xs { font-size: 13.5px; fill: #2d3a38; }
+    .xs { font-size: 15.0px; fill: #2d3a38; }
     .sc { font-size: 17.5px; fill: #1a2a29; }
     .lbl { font-size: 15px; fill: #ffffff; }
     .arrow { stroke-width: 3.4; fill: none; }
@@ -58,7 +58,7 @@
 
   <path d="M471,210 L471,218" stroke="#a7651c" class="arrow" marker-end="url(#k-ar)"/>
   <path d="M651,210 L651,218" stroke="#a7651c" class="arrow" marker-end="url(#k-ar)"/>
-  <text x="686" y="232" class="xs" fill="#a7651c">写回 / 预取</text>
+  <text x="730" y="232" class="xs" fill="#a7651c" text-anchor="end">写回 / 预取</text>
 
   <rect x="396" y="300" width="320" height="52" rx="8" fill="#e3efe9" stroke="#2f7c70" stroke-width="2.4"/>
   <text x="412" y="322" class="xs" fill="#1f5a50">共享 KV 存储（SSD / 分布式存储）</text>
@@ -69,5 +69,5 @@
   <text x="396" y="378" class="xs">可容纳：<tspan class="b">~ 所有实例 DRAM + 共享存储</tspan></text>
   <text x="396" y="402" class="xs">代价：命中要经过一次搬运，带宽与延迟都要算进去</text>
 
-  <text x="26" y="452" class="s">判断口径：池化本身不压缩那份 KV；它的收益来自'命中率变高'和'实例间不必重复算'，不是来自'同一份 KV 变小'。</text>
+  <text x="26" y="452" class="s">判断口径：池化不压缩单份 KV；收益来自'命中率变高'和'实例间不必重复算'，不是来自'同一份 KV 变小'。</text>
 </svg>

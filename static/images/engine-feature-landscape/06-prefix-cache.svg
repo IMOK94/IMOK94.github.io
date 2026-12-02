@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" width="760" height="480" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" width="100%" style="height:auto" role="img">
   <title>前缀命中时复用已算好的 KV，并接在最后一个命中 token 之后</title>
   <style><![CDATA[
     text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",sans-serif; font-size: 20px; fill: #172829; }
     .s { font-size: 16px; fill: #556461; }
-    .xs { font-size: 13.5px; fill: #2d3a38; }
+    .xs { font-size: 15.0px; fill: #2d3a38; }
     .sc { font-size: 17.5px; fill: #1a2a29; }
-    .tok { font-size: 14px; fill: #ffffff; }
-    .hit { font-size: 14px; fill: #1f4a2b; }
+    .tok { font-size: 15.0px; fill: #ffffff; }
+    .hit { font-size: 15.0px; fill: #1f4a2b; }
     .arrow { stroke-width: 3.2; fill: none; }
     .brk { stroke-width: 2.4; fill: none; }
   ]]></style>
@@ -69,7 +69,7 @@
   <text x="126" y="318" class="xs" text-anchor="middle">已缓存 KV</text>
   <text x="126" y="376" class="xs" text-anchor="middle">新算 KV</text>
 
-  <g fill="#2d3a38" font-size="13">
+  <g fill="#2d3a38" font-size="15.0">
     <text x="22" y="308">第 M-2</text>
     <text x="22" y="336">第 M-1</text>
     <text x="22" y="368">第 M</text>
@@ -93,8 +93,8 @@
   <text x="410" y="358" class="xs"><tspan class="b">读</tspan>：命中部分的 KV 仍要作为 K 被读到</text>
   <text x="410" y="384" class="xs"><tspan class="b">算</tspan>：被跳过的只是投影、FFN 与写 KV</text>
   <rect x="410" y="402" width="326" height="72" rx="6" fill="#f1efe6" stroke="#c9bfa3" stroke-width="2"/>
-  <text x="424" y="426" class="xs">显存：命中部分 KV 不重复存，但会长期占住缓存块</text>
-  <text x="424" y="450" class="xs">收益：省掉的 prefill 计算量 ~ M x 单 token 计算量</text>
+  <text x="424" y="426" class="xs">显存：命中部分不重复存，但长期占缓存块</text>
+  <text x="424" y="450" class="xs">收益：省掉约 M 个 token 的 prefill</text>
 
   <text x="26" y="472" class="xs">注意：第一个 token 看不到自己，所以只复用前 M-1 个位置的 KV，最后一个命中 token 要和后面一起重算。</text>
 </svg>

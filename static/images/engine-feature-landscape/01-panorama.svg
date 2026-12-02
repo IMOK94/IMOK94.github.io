@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" width="760" height="480" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" width="100%" style="height:auto" role="img">
   <title>推理引擎特性全景：按请求生命周期分五层</title>
   <style><![CDATA[
     text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",sans-serif; font-size: 20px; fill: #172829; }
     .s { font-size: 16px; fill: #556461; }
-    .xs { font-size: 13.5px; fill: #2d3a38; }
+    .xs { font-size: 15.0px; fill: #2d3a38; }
     .on-dark-s { font-size: 16px; fill: #c9d5cf; }
     .card-t { font-size: 18px; font-weight: 600; }
-    .card-s { font-size: 13.5px; fill: #4f5d59; }
+    .card-s { font-size: 15.0px; fill: #4f5d59; }
     .band { stroke-width: 2; }
     .card { stroke-width: 3; stroke-linejoin: round; }
     .arrow { stroke-width: 3.2; fill: none; }

@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" width="760" height="480" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" width="100%" style="height:auto" role="img">
   <title>投机解码一轮：草稿提出 k 个候选，目标模型一次验证，接受 j 个再加一个赠送 token</title>
   <style><![CDATA[
     text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",sans-serif; font-size: 20px; fill: #172829; }
     .s { font-size: 16px; fill: #556461; }
-    .xs { font-size: 13.5px; fill: #2d3a38; }
-    .tk { font-size: 12.5px; fill: #ffffff; }
-    .tki { font-size: 12.5px; fill: #2d2318; }
-    .plain { font-size: 13.5px; fill: #2d3a38; }
+    .xs { font-size: 15.0px; fill: #2d3a38; }
+    .tk { font-size: 15.0px; fill: #ffffff; }
+    .tki { font-size: 15.0px; fill: #2d2318; }
+    .plain { font-size: 15.0px; fill: #2d3a38; }
   ]]></style>
   <defs>
     <marker id="y-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto"><path d="M0,0.8 L9.5,5 L0,9.2 z" fill="#556461"/></marker>
@@ -31,7 +31,7 @@
   <text x="358" y="150" class="tki" text-anchor="middle">d2</text>
   <text x="410" y="150" class="tki" text-anchor="middle">d3</text>
   <text x="462" y="150" class="tki" text-anchor="middle">d4</text>
-  <text x="282" y="118" class="plain" font-size="12">草稿提出 4 个候选</text>
+  <text x="282" y="118" class="plain" font-size="15.0">草稿提出 4 个候选</text>
 
   <!-- 行 2：验证 -->
   <text x="26" y="222" class="plain">目标模型</text>
@@ -47,7 +47,7 @@
   <text x="358" y="222" class="tk" text-anchor="middle">d2</text>
   <text x="410" y="222" class="tk" text-anchor="middle">d3</text>
   <text x="462" y="222" class="tk" text-anchor="middle">d4</text>
-  <text x="360" y="192" class="plain" font-size="12">四个位置一次并行验证</text>
+  <text x="360" y="192" class="plain" font-size="15.0">四个位置一次并行验证</text>
 
   <!-- 行 3：接受 -->
   <text x="26" y="296" class="plain">本轮结果</text>
@@ -84,5 +84,5 @@
   <rect x="26" y="368" width="708" height="96" rx="8" fill="#f1efe6" stroke="#c9bfa3" stroke-width="2"/>
   <text x="42" y="392" class="xs">第一个草稿错了就停：位置 j 之后的 logits 依赖前面的猜测，一旦某个草稿被拒，后面全部作废。</text>
   <text x="42" y="416" class="xs">赠送 token 来自被拒草稿所在位置的 logits，它由已确认的前缀推出，不用额外算。</text>
-  <text x="42" y="440" class="xs">一轮推进数 = 正确草稿数 + 1，上限是 k + 1；这就是 SGLang 里 accept_length = completion_tokens / verify_ct 的含义。</text>
+  <text x="42" y="464" class="xs">一轮推进数 = 正确草稿数 + 1，上限 k + 1</text>
 </svg>

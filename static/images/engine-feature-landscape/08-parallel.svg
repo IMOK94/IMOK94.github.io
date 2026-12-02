@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" width="760" height="480" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" width="100%" style="height:auto" role="img">
   <title>TP 与 EP 的通信拓扑：AllReduce 还是 All-to-All</title>
   <style><![CDATA[
     text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",sans-serif; font-size: 20px; fill: #172829; }
     .s { font-size: 16px; fill: #556461; }
-    .xs { font-size: 13.5px; fill: #2d3a38; }
+    .xs { font-size: 15.0px; fill: #2d3a38; }
     .sc { font-size: 17.5px; fill: #1a2a29; }
     .rank { font-size: 16px; fill: #ffffff; }
     .arrow { stroke-width: 3.4; fill: none; }
     .edge { stroke-width: 2.2; fill: none; }
     .tokc { fill: #a7651c; stroke: #8a5314; stroke-width: 1.8; }
-    .tokl { font-size: 12px; fill: #ffffff; }
+    .tokl { font-size: 15.0px; fill: #ffffff; }
   ]]></style>
   <defs>
     <marker id="q-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto"><path d="M0,0.8 L9.5,5 L0,9.2 z" fill="#556461"/></marker>
@@ -62,14 +62,14 @@
     <rect x="592" y="166" width="64" height="66" rx="5" fill="#5d4aa0"/>
     <rect x="678" y="166" width="64" height="66" rx="5" fill="#5d4aa0"/>
   </g>
-  <text x="452" y="190" class="rank" text-anchor="middle" font-size="14">卡 0</text>
-  <text x="538" y="190" class="rank" text-anchor="middle" font-size="14">卡 1</text>
-  <text x="624" y="190" class="rank" text-anchor="middle" font-size="14">卡 2</text>
-  <text x="710" y="190" class="rank" text-anchor="middle" font-size="14">卡 3</text>
-  <text x="452" y="214" class="rank on-dark" text-anchor="middle" font-size="13" fill="#d9d2f2">E0, E1</text>
-  <text x="538" y="214" class="rank" text-anchor="middle" font-size="13" fill="#d9d2f2">E2, E3</text>
-  <text x="624" y="214" class="rank" text-anchor="middle" font-size="13" fill="#d9d2f2">E4, E5</text>
-  <text x="710" y="214" class="rank" text-anchor="middle" font-size="13" fill="#d9d2f2">E6, E7</text>
+  <text x="452" y="190" class="rank" text-anchor="middle" font-size="15.0">卡 0</text>
+  <text x="538" y="190" class="rank" text-anchor="middle" font-size="15.0">卡 1</text>
+  <text x="624" y="190" class="rank" text-anchor="middle" font-size="15.0">卡 2</text>
+  <text x="710" y="190" class="rank" text-anchor="middle" font-size="15.0">卡 3</text>
+  <text x="452" y="214" class="rank on-dark" text-anchor="middle" font-size="15.0" fill="#d9d2f2">E0, E1</text>
+  <text x="538" y="214" class="rank" text-anchor="middle" font-size="15.0" fill="#d9d2f2">E2, E3</text>
+  <text x="624" y="214" class="rank" text-anchor="middle" font-size="15.0" fill="#d9d2f2">E4, E5</text>
+  <text x="710" y="214" class="rank" text-anchor="middle" font-size="15.0" fill="#d9d2f2">E6, E7</text>
 
   <!-- token 行 -->
   <g>

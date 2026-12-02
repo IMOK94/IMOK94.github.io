@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" width="760" height="480" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" width="100%" style="height:auto" role="img">
   <title>Decode 一步的计算与访存：一个 token 逐层走完，权重却被整份读一遍</title>
   <style><![CDATA[
     text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",sans-serif; font-size: 19px; fill: #172829; }
     .s  { font-size: 16px; fill: #556461; }
-    .xs { font-size: 14px; fill: #2d3a38; }
+    .xs { font-size: 15.0px; fill: #2d3a38; }
     .cap { font-size: 15px; fill: #556461; }
-    .lab { font-size: 14px; fill: #3a4744; }
+    .lab { font-size: 15.0px; fill: #3a4744; }
     .dash { stroke-width: 2.2; fill: none; }
     .arrow { stroke-width: 3; fill: none; }
   ]]></style>
@@ -35,7 +35,7 @@
   <path d="M404,105 L442,105" stroke="#556461" class="arrow" marker-end="url(#f2-ar)"/>
   <path d="M554,105 L592,105" stroke="#556461" class="arrow" marker-end="url(#f2-ar)"/>
   <path d="M704,105 L730,105" stroke="#556461" class="arrow" marker-end="url(#f2-ar)"/>
-  <text x="96" y="111" class="lab" text-anchor="end" font-size="13">输入</text>
+  <text x="96" y="111" class="lab" text-anchor="end" font-size="15.0">输入</text>
   <text x="736" y="84" class="cap" text-anchor="end">单步沿层推进</text>
 
   <text x="24" y="152" class="s">每张卡读两份数据：本层权重段 + 本步激活</text>
@@ -53,10 +53,10 @@
   <!-- 计算行 -->
   <text x="24" y="284" class="lab">计算</text>
   <g>
-    <rect x="120" y="266" width="34" height="28" fill="#5d4aa0"/><text x="137" y="285" fill="#ffffff" font-size="13" text-anchor="middle">L0</text>
-    <rect x="156" y="266" width="34" height="28" fill="#5d4aa0"/><text x="173" y="285" fill="#ffffff" font-size="13" text-anchor="middle">L1</text>
-    <rect x="192" y="266" width="34" height="28" fill="#5d4aa0"/><text x="209" y="285" fill="#ffffff" font-size="13" text-anchor="middle">L2</text>
-    <rect x="228" y="266" width="34" height="28" fill="#5d4aa0"/><text x="245" y="285" fill="#ffffff" font-size="13" text-anchor="middle">L3</text>
+    <rect x="120" y="266" width="34" height="28" fill="#5d4aa0"/><text x="137" y="285" fill="#ffffff" font-size="15.0" text-anchor="middle">L0</text>
+    <rect x="156" y="266" width="34" height="28" fill="#5d4aa0"/><text x="173" y="285" fill="#ffffff" font-size="15.0" text-anchor="middle">L1</text>
+    <rect x="192" y="266" width="34" height="28" fill="#5d4aa0"/><text x="209" y="285" fill="#ffffff" font-size="15.0" text-anchor="middle">L2</text>
+    <rect x="228" y="266" width="34" height="28" fill="#5d4aa0"/><text x="245" y="285" fill="#ffffff" font-size="15.0" text-anchor="middle">L3</text>
   </g>
   <path d="M264,280 L300,280" stroke="#5d4aa0" stroke-width="2" stroke-dasharray="6 5"/>
   <text x="308" y="285" class="cap">激活很小，算力用不满</text>
@@ -64,7 +64,7 @@
   <!-- 访存行 -->
   <text x="24" y="330" class="lab">访存</text>
   <rect x="120" y="312" width="192" height="28" fill="#bfb3e2"/>
-  <text x="216" y="331" fill="#241c44" font-size="13" text-anchor="middle">权重每步整份读一遍</text>
+  <text x="216" y="331" fill="#241c44" font-size="15.0" text-anchor="middle">权重每步整份读一遍</text>
   <rect x="316" y="312" width="26" height="28" fill="#a7651c"/>
   <text x="350" y="331" class="cap">KV 只追加 1 个 token</text>
 
