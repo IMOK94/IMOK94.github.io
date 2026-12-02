@@ -6,9 +6,9 @@
     .xs  { font-size: 15px; fill: #2d3a38; }
     .sc  { font-size: 18px; font-weight: 600; fill: #1a2a29; }
     .mlbl{ font-size: 15px; fill: #3a4744; }
-    .tl  { font-size: 13px; fill: #ffffff; }
+    .tl  { font-size: 14.5px; fill: #ffffff; }
     .block { stroke-width: 1.8; }
-    .tnum{ font-size: 13px; fill: #6b7a76; }
+    .tnum{ font-size: 14.5px; fill: #6b7a76; }
   ]]></style>
   <rect x="0" y="0" width="760" height="500" fill="#fbfcfa"/>
   <text x="24" y="38" font-size="21">模型按层切段后，流水线里留出气泡</text>
