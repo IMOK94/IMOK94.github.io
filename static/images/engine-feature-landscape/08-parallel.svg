@@ -82,10 +82,10 @@
     <rect x="546" y="272" width="20" height="20" rx="2" class="tokc"/><text x="556" y="287" class="tokl" text-anchor="middle">G</text>
     <rect x="570" y="272" width="20" height="20" rx="2" class="tokc"/><text x="580" y="287" class="tokl" text-anchor="middle">H</text>
   </g>
-  <text x="606" y="287" class="xs">本卡上的 token</text>
+  <text x="606" y="282" class="xs">本卡上的 token</text>
 
-  <text x="400" y="326" class="xs">路由是逐个 token 决定的，卡间负载天然不均</text>
-  <text x="400" y="350" class="xs">通信量：只在 token 涉及的卡之间搬数据</text>
+  <text x="400" y="330" class="xs">路由是逐个 token 决定的，卡间负载天然不均</text>
+  <text x="400" y="354" class="xs">通信量：只在 token 涉及的卡之间搬数据</text>
 
   <!-- 底部结论 -->
   <rect x="26" y="380" width="340" height="72" rx="8" fill="#f1efe6" stroke="#c9bfa3" stroke-width="2"/>
