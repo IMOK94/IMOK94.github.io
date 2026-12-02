@@ -18,7 +18,7 @@
 
   <rect x="0" y="0" width="760" height="480" fill="#fbfcfa"/>
   <text x="26" y="38">先分清时延还是显存，再看卡在哪一环</text>
-  <text x="26" y="62" class="s">每一格里的编号对应正文的专题章节</text>
+  <text x="26" y="62" class="s">同一现象先走左边看时延，还是走右边看显存，选出的特性完全不同</text>
 
   <!-- 顶点 -->
   <rect x="232" y="86" width="296" height="50" rx="9" fill="#172829" stroke="#172829" class="node"/>

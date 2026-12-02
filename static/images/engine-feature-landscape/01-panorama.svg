@@ -31,7 +31,7 @@
 
   <rect x="538" y="80" width="204" height="64" rx="8" fill="#efe7d6" stroke="#a8875a" class="card"/>
   <text x="552" y="106" class="card-t">请求级负载均衡</text>
-  <text x="552" y="130" class="card-s">入口路由 + EPLB</text>
+  <text x="552" y="130" class="card-s">入口按排队与 KV 余量分发</text>
 
   <!-- 2 调度 -->
   <rect x="18" y="154" width="300" height="64" rx="8" fill="#e6e7f1" stroke="#7b7f9e" class="band"/>
@@ -70,7 +70,7 @@
 
   <rect x="538" y="302" width="204" height="64" rx="8" fill="#f3f6fa" stroke="#8a9bad" class="card"/>
   <text x="552" y="328" class="card-t">EP / PP / 上下文并行</text>
-  <text x="552" y="352" class="card-s">专家 / 分段 / 序列</text>
+  <text x="552" y="352" class="card-s">专家 / 分段 / 序列 + EPLB</text>
 
   <!-- 5 单步 -->
   <rect x="18" y="376" width="300" height="64" rx="8" fill="#f1ebdd" stroke="#978b57" class="band"/>
