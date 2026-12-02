@@ -2,10 +2,10 @@
 title = '推理引擎特性全景：19 个特性分别省在哪一步'
 date = '2026-12-02T18:10:00+08:00'
 description = '把推理引擎的 19 个常用特性放回一个 decode 请求的执行路径，看清每个特性省的是计算、访存、通信还是等待，以及它换来了什么代价。'
-draft = true
+draft = false
 
 [params]
-  topic = '推理引擎'
+  topic = 'AI Infra 推理基础'
   readingOrder = 1
 +++
 
