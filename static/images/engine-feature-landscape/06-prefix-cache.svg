@@ -56,12 +56,12 @@
   <text x="396" y="199" class="tok" text-anchor="middle">更多</text>
   <text x="452" y="199" class="tok" text-anchor="middle">提问</text>
 
-  <text x="90"  y="232" class="xs" fill="#34663e">命中 M 个 token 的 KV：直接取用</text>
+  <text x="90"  y="234" class="xs" fill="#34663e">命中 M 个 token 的 KV：直接取用</text>
   <text x="314" y="232" class="xs" fill="#8a5314">未命中：只对这 3 个 token 做 prefill</text>
 
   <!-- 拼接 -->
   <path d="M372,212 L372,250 L400,250 L400,286" stroke="#556461" class="brk" marker-end="url(#p-ar)"/>
-  <text x="410" y="248" class="xs">KV 只接在最后一个命中的 token（第 M-1 个）之后</text>
+  <text x="410" y="256" class="xs">KV 只接在最后一个命中的 token（第 M-1 个）之后</text>
 
   <!-- 注意力 -->
   <rect x="96" y="290" width="60" height="184" rx="5" fill="#dff0e1" stroke="#407c4c" stroke-width="2.4"/>
