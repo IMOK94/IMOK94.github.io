@@ -1,85 +1,79 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" width="760" height="480" role="img">
-  <title>Decode 阶段的计算-搬运比低，沟通开销相对突出</title>
+  <title>Decode 一步的计算与访存：一个 token 逐层走完，权重却被整份读一遍</title>
   <style><![CDATA[
-    text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",sans-serif; font-size: 20px; fill: #172829; }
-    .s { font-size: 16px; fill: #556461; }
-    .xs { font-size: 13.5px; fill: #2d3a38; }
-    .sc { font-size: 17.5px; fill: #1a2a29; }
-    .card { stroke-width: 3; stroke-linejoin: round; }
-    .thin { stroke-width: 2; fill: none; }
-    .arrow { stroke-width: 3.2; fill: none; }
+    text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",sans-serif; font-size: 19px; fill: #172829; }
+    .s  { font-size: 16px; fill: #556461; }
+    .xs { font-size: 14px; fill: #2d3a38; }
+    .cap { font-size: 15px; fill: #556461; }
+    .lab { font-size: 14px; fill: #3a4744; }
     .dash { stroke-width: 2.2; fill: none; }
-    .on-purple { fill: #f0ebfa; }
-    .on-blue   { fill: #e9eff7; }
-    .on-grey   { fill: #eef2f5; }
-    .purple   { fill: #5d4aa0; }
-    .blue     { fill: #3f5b7a; }
-    .violet   { fill: #bfb3e2; }
-    .steel    { fill: #a9bccf; }
-    .note-bg  { fill: #f1efe6; }
-    .copper   { fill: #a7651c; }
+    .arrow { stroke-width: 3; fill: none; }
   ]]></style>
   <defs>
-    <marker id="t-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto"><path d="M0,0.8 L9.5,5 L0,9.2 z" fill="#556461"/></marker>
-    <marker id="t-ar-c" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0.8 L9.5,5 L0,9.2 z" fill="#a7651c"/></marker>
+    <marker id="f2-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0.8 L9.5,5 L0,9.2 z" fill="#556461"/></marker>
   </defs>
 
   <rect x="0" y="0" width="760" height="480" fill="#fbfcfa"/>
-  <text x="26" y="40">Decode 一步：一个 token 要走完所有层</text>
-  <text x="26" y="66" class="s">按原图口径：TPOT 为每 token 耗时，TPS 为每卡每秒 token 数</text>
 
-  <!-- A: token 流 -->
-  <text x="30" y="110" class="sc">逐层 > 每张卡只存一层</text>
-  <path d="M58,152 L690,152" stroke="#556461" class="arrow" marker-end="url(#t-ar)"/>
-  <path d="M58,152 L690,152" stroke="#33403d" stroke-width="2"/>
+  <text x="24" y="36">Decode 一步：一个 token 逐层走完</text>
+  <text x="24" y="60" class="cap">TPOT 是每 token 耗时，TPS 是每卡每秒 token 数</text>
 
-  <rect x="72"  y="126" width="42" height="30" rx="5" fill="#e7e4f1" stroke="#6e5da6" stroke-width="2.4"/>
-  <rect x="260" y="126" width="42" height="30" rx="5" fill="#e7e4f1" stroke="#6e5da6" stroke-width="2.4"/>
-  <rect x="448" y="126" width="42" height="30" rx="5" fill="#e7e4f1" stroke="#6e5da6" stroke-width="2.4"/>
-  <rect x="636" y="126" width="42" height="30" rx="5" fill="#e7e4f1" stroke="#6e5da6" stroke-width="2.4"/>
-  <text x="93"  y="104" class="s" text-anchor="middle">卡 0</text>
-  <text x="281" y="104" class="s" text-anchor="middle">卡 1</text>
-  <text x="469" y="104" class="s" text-anchor="middle">卡 2</text>
-  <text x="657" y="104" class="s" text-anchor="middle">卡 3</text>
-  <text x="93"  y="180" class="xs" text-anchor="middle">第 0-3 层</text>
-  <text x="281" y="180" class="xs" text-anchor="middle">第 4-7 层</text>
-  <text x="469" y="180" class="xs" text-anchor="middle">第 8-11 层</text>
-  <text x="657" y="180" class="xs" text-anchor="middle">第 12-15 层</text>
+  <!-- ============ A: 层分配 ============ -->
+  <text x="24" y="106">权重按层切开，四个 stage 各持一段</text>
 
-  <path d="M700,138 L722,142 L722,162 L700,166" class="dash" stroke="#2f7c70" stroke-width="2.2"/>
-  <text x="730" y="156" class="s" text-anchor="middle" fill="#2f7c70">循环</text>
+  <rect x="150" y="88"  width="96" height="34" rx="5" fill="#e7e4f1" stroke="#6e5da6" stroke-width="2.6"/>
+  <rect x="300" y="88"  width="96" height="34" rx="5" fill="#e7e4f1" stroke="#6e5da6" stroke-width="2.6"/>
+  <rect x="450" y="88"  width="96" height="34" rx="5" fill="#e7e4f1" stroke="#6e5da6" stroke-width="2.6"/>
+  <rect x="600" y="88"  width="96" height="34" rx="5" fill="#e7e4f1" stroke="#6e5da6" stroke-width="2.6"/>
+  <text x="198" y="111" class="lab" text-anchor="middle">第 0-3 层</text>
+  <text x="348" y="111" class="lab" text-anchor="middle">第 4-7 层</text>
+  <text x="498" y="111" class="lab" text-anchor="middle">第 8-11 层</text>
+  <text x="648" y="111" class="lab" text-anchor="middle">第 12-15 层</text>
 
-  <text x="30" y="222" class="s">每张卡都要读 NV、UH 两块输入：NV 是它负责的那段权重，UH 是这一步的激活；但它只把 UV 那一块激活交出去。</text>
-  <text x="30" y="246" class="s">同一段权重会在这张卡上被解析执行多次：一次只算一个 token。</text>
+  <path d="M96,105 L142,105" stroke="#556461" class="arrow" marker-end="url(#f2-ar)"/>
+  <path d="M254,105 L292,105" stroke="#556461" class="arrow" marker-end="url(#f2-ar)"/>
+  <path d="M404,105 L442,105" stroke="#556461" class="arrow" marker-end="url(#f2-ar)"/>
+  <path d="M554,105 L592,105" stroke="#556461" class="arrow" marker-end="url(#f2-ar)"/>
+  <path d="M704,105 L730,105" stroke="#556461" class="arrow" marker-end="url(#f2-ar)"/>
+  <text x="96" y="111" class="lab" text-anchor="end" font-size="13">输入</text>
+  <text x="736" y="84" class="cap" text-anchor="end">单步沿层推进</text>
 
-  <!-- B: HBM 切割 -->
-  <text x="30" y="290" class="sc">算力 vs 访存：同一条流水线里，两边各花多少时间</text>
+  <text x="24" y="152" class="s">每张卡读两份数据：本层权重段 + 本步激活</text>
+  <text x="24" y="176" class="s">但只有一段激活被交给下一张卡</text>
 
-  <rect x="40" y="310" width="510" height="120" rx="6" fill="#ffffff" stroke="#8c9a96" stroke-width="2.4"/>
-  <!-- compute row -->
-  <text x="40" y="300" class="xs">算力（每个 token）</text>
-  <rect x="40" y="310" width="70" height="120" fill="#f7f9fb" stroke="#8c9a96" stroke-width="0"/>
-  <rect x="142" y="330" width="82"  height="34" fill="#5d4aa0"/>
-  <text x="183" y="353" class="on-dark" fill="#ffffff" font-size="16" text-anchor="middle">L0</text>
-  <rect x="230" y="330" width="82"  height="34" fill="#5d4aa0"/>
-  <text x="271" y="353" fill="#ffffff" font-size="16" text-anchor="middle">L1</text>
-  <rect x="318" y="330" width="82"  height="34" fill="#5d4aa0"/>
-  <text x="359" y="353" fill="#ffffff" font-size="16" text-anchor="middle">L2</text>
-  <path d="M406,330 L440,330" stroke="#5d4aa0" stroke-width="2" stroke-dasharray="5 4"/>
-  <rect x="352" y="380" width="150" height="26" rx="4" fill="none" stroke="#a7651c" stroke-width="2" stroke-dasharray="6 4"/>
-  <text x="427" y="423" class="xs" fill="#a7651c" text-anchor="middle">层内矩阵乘被拆到多卡：卡间要汇总</text>
+  <!-- ============ B: 算力 vs 访存 ============ -->
+  <text x="24" y="216">算力与访存在一步里怎么分配</text>
 
-  <!-- bandwidth row -->
-  <text x="40" y="468" class="xs">访存（权重 + KV）</text>
-  <rect x="46"  y="436" width="498" height="26" rx="3" fill="#bfb3e2"/>
-  <text x="295" y="455" class="xs" text-anchor="middle" fill="#241c44">权重每步全读一遍；KV 这一步只追加 1 个 token</text>
+  <!-- 标尺：一层耗时 -->
+  <path d="M120,246 L300,246" stroke="#8a9793" stroke-width="1.6"/>
+  <path d="M120,240 L120,252" stroke="#8a9793" stroke-width="1.6"/>
+  <path d="M300,240 L300,252" stroke="#8a9793" stroke-width="1.6"/>
+  <text x="210" y="240" class="cap" text-anchor="middle">一层 = 1 个时间单位（相对示意）</text>
 
-  <!-- C: note -->
-  <rect x="566" y="300" width="170" height="170" rx="8" class="note-bg" stroke="#c9bfa3" stroke-width="2"/>
-  <text x="582" y="328" class="xs"><tspan class="b">两个方向</tspan></text>
-  <text x="582" y="352" class="xs">/ 合批：一步多算几个 token，摊薄访存</text>
-  <text x="582" y="380" class="xs">/ 抄近路：少搬权重</text>
-  <text x="592" y="402" class="xs">量化（12）</text>
-  <text x="592" y="424" class="xs">图模式（11）</text>
-  <text x="582" y="452" class="xs">/ 摊多卡：并行（4-7）要付通信</text>
+  <!-- 计算行 -->
+  <text x="24" y="284" class="lab">计算</text>
+  <g>
+    <rect x="120" y="266" width="34" height="28" fill="#5d4aa0"/><text x="137" y="285" fill="#ffffff" font-size="13" text-anchor="middle">L0</text>
+    <rect x="156" y="266" width="34" height="28" fill="#5d4aa0"/><text x="173" y="285" fill="#ffffff" font-size="13" text-anchor="middle">L1</text>
+    <rect x="192" y="266" width="34" height="28" fill="#5d4aa0"/><text x="209" y="285" fill="#ffffff" font-size="13" text-anchor="middle">L2</text>
+    <rect x="228" y="266" width="34" height="28" fill="#5d4aa0"/><text x="245" y="285" fill="#ffffff" font-size="13" text-anchor="middle">L3</text>
+  </g>
+  <path d="M264,280 L300,280" stroke="#5d4aa0" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="308" y="285" class="cap">激活很小，算力用不满</text>
+
+  <!-- 访存行 -->
+  <text x="24" y="330" class="lab">访存</text>
+  <rect x="120" y="312" width="192" height="28" fill="#bfb3e2"/>
+  <text x="216" y="331" fill="#241c44" font-size="13" text-anchor="middle">权重每步整份读一遍</text>
+  <rect x="316" y="312" width="26" height="28" fill="#a7651c"/>
+  <text x="350" y="331" class="cap">KV 只追加 1 个 token</text>
+
+  <text x="120" y="366" class="cap">两行一样长时，这一步就受访存限制；想让它快，要么一次多算几个 token，要么少读权重。</text>
+
+  <!-- ============ C: 两个方向 ============ -->
+  <rect x="24" y="388" width="712" height="76" rx="8" fill="#f1efe6" stroke="#c9bfa3" stroke-width="2"/>
+  <text x="40" y="412" class="xs">合批：一步多算几个 token，把访存摊薄</text>
+  <text x="40" y="438" class="xs">少读：权重量化、图模式减少下发</text>
+  <text x="400" y="412" class="xs">摊卡：TP / EP / PP 换通信</text>
+  <text x="400" y="438" class="xs">省 KV：量化、前缀缓存、池化</text>
 </svg>
