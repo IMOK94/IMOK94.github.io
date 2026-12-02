@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" width="760" height="480" role="img">
+  <title>KV 池化：命中范围停在 HBM 内，还是跨实例共享</title>
+  <style><![CDATA[
+    text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",sans-serif; font-size: 20px; fill: #172829; }
+    .s { font-size: 16px; fill: #556461; }
+    .xs { font-size: 13.5px; fill: #2d3a38; }
+    .sc { font-size: 17.5px; fill: #1a2a29; }
+    .lbl { font-size: 15px; fill: #ffffff; }
+    .arrow { stroke-width: 3.4; fill: none; }
+    .sk { stroke-width: 2.4; fill: none; }
+    .edge { stroke-width: 2; fill: none; }
+  ]]></style>
+  <defs>
+    <marker id="k-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto"><path d="M0,0.8 L9.5,5 L0,9.2 z" fill="#a7651c"/></marker>
+    <marker id="k-ar-t" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto"><path d="M0,0.8 L9.5,5 L0,9.2 z" fill="#2f7c70"/></marker>
+  </defs>
+
+  <rect x="0" y="0" width="760" height="480" fill="#fbfcfa"/>
+  <text x="26" y="40">命中范围决定要不要搬 KV</text>
+  <text x="26" y="66" class="s">左：前缀缓存只在一个实例内生效；右：多一层共享存储，命中可以跨实例</text>
+
+  <!-- 左 -->
+  <rect x="26" y="88" width="330" height="336" rx="10" fill="#f7f9f6" stroke="#b9c6bd" stroke-width="2.4"/>
+  <text x="44" y="116" class="sc">只有 HBM 缓存</text>
+
+  <rect x="48" y="132" width="286" height="272" rx="8" fill="#ffffff" stroke="#8a9793" stroke-width="2.2"/>
+  <text x="64" y="158" class="s">实例 0</text>
+  <rect x="64" y="170" width="254" height="76" rx="5" fill="#dddedd" stroke="#9aa5a1" stroke-width="2"/>
+  <text x="191" y="204" class="xs" text-anchor="middle" fill="#3a4744">HBM：KV 池</text>
+  <text x="191" y="228" class="xs" text-anchor="middle" fill="#5b6864">每个实例一份，满了就淘汰</text>
+
+  <rect x="48" y="272" width="286" height="54" rx="8" fill="#fbfaf7" stroke="#c3cbc6" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="191" y="296" class="xs" text-anchor="middle" fill="#6d7975">请求只能在这一个实例里命中</text>
+  <text x="191" y="316" class="xs" text-anchor="middle" fill="#6d7975">换实例 = 重算前半截</text>
+
+  <text x="48" y="360" class="xs">可容纳：</text>
+  <text x="120" y="360" class="xs"><tspan class="b">~ 单实例 HBM 中留给 KV 的部分</tspan></text>
+  <text x="48" y="386" class="xs">代价：命中不搬 KV，省掉解析开销</text>
+
+  <!-- 右 -->
+  <rect x="376" y="88" width="358" height="336" rx="10" fill="#f7f9f6" stroke="#b9c6bd" stroke-width="2.4"/>
+  <text x="394" y="116" class="sc">KV 池化到 DRAM / SSD</text>
+
+  <rect x="396" y="132" width="150" height="156" rx="8" fill="#ffffff" stroke="#8a9793" stroke-width="2.2"/>
+  <text x="410" y="156" class="s">实例 0</text>
+  <rect x="410" y="166" width="122" height="44" rx="5" fill="#dddedd" stroke="#9aa5a1" stroke-width="2"/>
+  <text x="471" y="193" class="xs" text-anchor="middle" fill="#3a4744">HBM KV 池</text>
+  <rect x="410" y="218" width="122" height="56" rx="5" fill="#efe7d6" stroke="#b08a65" stroke-width="2"/>
+  <text x="471" y="242" class="xs" text-anchor="middle" fill="#5a4423">DRAM（主机内存）</text>
+  <text x="471" y="262" class="xs" text-anchor="middle" fill="#6d5530">可回读</text>
+
+  <rect x="586" y="132" width="130" height="156" rx="8" fill="#ffffff" stroke="#8a9793" stroke-width="2.2"/>
+  <text x="598" y="156" class="s">实例 1</text>
+  <rect x="596" y="166" width="110" height="44" rx="5" fill="#dddedd" stroke="#9aa5a1" stroke-width="2"/>
+  <text x="651" y="193" class="xs" text-anchor="middle" fill="#3a4744">HBM KV 池</text>
+  <rect x="596" y="218" width="110" height="56" rx="5" fill="#efe7d6" stroke="#b08a65" stroke-width="2"/>
+  <text x="651" y="242" class="xs" text-anchor="middle" fill="#5a4423">DRAM</text>
+
+  <path d="M471,210 L471,218" stroke="#a7651c" class="arrow" marker-end="url(#k-ar)"/>
+  <path d="M651,210 L651,218" stroke="#a7651c" class="arrow" marker-end="url(#k-ar)"/>
+  <text x="686" y="232" class="xs" fill="#a7651c">写回 / 预取</text>
+
+  <rect x="396" y="300" width="320" height="52" rx="8" fill="#e3efe9" stroke="#2f7c70" stroke-width="2.4"/>
+  <text x="412" y="322" class="xs" fill="#1f5a50">共享 KV 存储（SSD / 分布式存储）</text>
+  <text x="412" y="342" class="xs" fill="#2f7c70">跨实例、跨节点命中都从这里取</text>
+  <path d="M471,274 L471,300" stroke="#2f7c70" class="sk" marker-end="url(#k-ar-t)"/>
+  <path d="M651,274 L651,300" stroke="#2f7c70" class="sk" marker-end="url(#k-ar-t)"/>
+
+  <text x="396" y="378" class="xs">可容纳：<tspan class="b">~ 所有实例 DRAM + 共享存储</tspan></text>
+  <text x="396" y="402" class="xs">代价：命中要经过一次搬运，带宽与延迟都要算进去</text>
+
+  <text x="26" y="452" class="s">判断口径：池化本身不压缩那份 KV；它的收益来自'命中率变高'和'实例间不必重复算'，不是来自'同一份 KV 变小'。</text>
+</svg>

@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" width="760" height="480" role="img">
+  <title>推理引擎特性全景：按请求生命周期分五层</title>
+  <style><![CDATA[
+    text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",sans-serif; font-size: 20px; fill: #172829; }
+    .s { font-size: 16px; fill: #556461; }
+    .xs { font-size: 13.5px; fill: #2d3a38; }
+    .on-dark-s { font-size: 16px; fill: #c9d5cf; }
+    .card-t { font-size: 18px; font-weight: 600; }
+    .card-s { font-size: 13.5px; fill: #4f5d59; }
+    .band { stroke-width: 2; }
+    .card { stroke-width: 3; stroke-linejoin: round; }
+    .arrow { stroke-width: 3.2; fill: none; }
+  ]]></style>
+  <defs>
+    <marker id="p-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0.8 L9.5,5 L0,9.2 z" fill="#556461"/></marker>
+  </defs>
+
+  <rect x="0" y="0" width="760" height="480" fill="#fbfcfa"/>
+
+  <text x="26" y="38">推理引擎特性全景：按请求生命周期分五层</text>
+  <text x="26" y="62" class="on-dark-s">左边一列是层，右边是这一层能选的特性；编号只在本图使用</text>
+
+  <!-- 1 服务化 -->
+  <rect x="18" y="80" width="300" height="64" rx="8" fill="#e2ebe5" stroke="#6f8a7c" class="band"/>
+  <text x="34" y="106" class="card-t">01 服务化</text>
+  <text x="34" y="132" class="s">请求怎么进来、放在哪</text>
+
+  <rect x="330" y="80" width="196" height="64" rx="8" fill="#f6f8fd" stroke="#8a93b0" class="card"/>
+  <text x="344" y="106" class="card-t">P/D 分离</text>
+  <text x="344" y="130" class="card-s">两组实例各管一段</text>
+
+  <rect x="538" y="80" width="204" height="64" rx="8" fill="#efe7d6" stroke="#a8875a" class="card"/>
+  <text x="552" y="106" class="card-t">请求级负载均衡</text>
+  <text x="552" y="130" class="card-s">入口路由 + EPLB</text>
+
+  <!-- 2 调度 -->
+  <rect x="18" y="154" width="300" height="64" rx="8" fill="#e6e7f1" stroke="#7b7f9e" class="band"/>
+  <text x="34" y="180" class="card-t">02 调度</text>
+  <text x="34" y="206" class="s">这一批算哪些请求</text>
+
+  <rect x="330" y="154" width="196" height="64" rx="8" fill="#f6f8fd" stroke="#8a93b0" class="card"/>
+  <text x="344" y="180" class="card-t">异步调度</text>
+  <text x="344" y="204" class="card-s">CPU 先备下一批</text>
+
+  <rect x="538" y="154" width="204" height="64" rx="8" fill="#f6f8fd" stroke="#8a93b0" class="card"/>
+  <text x="552" y="180" class="card-t">前缀缓存</text>
+  <text x="552" y="204" class="card-s">复用已算好的 KV</text>
+
+  <!-- 3 KV 驻留 -->
+  <rect x="18" y="228" width="300" height="64" rx="8" fill="#f3e7dd" stroke="#a67c55" class="band"/>
+  <text x="34" y="254" class="card-t">03 KV 驻留</text>
+  <text x="34" y="280" class="s">每步都要读的上下文放在哪</text>
+
+  <rect x="330" y="228" width="196" height="64" rx="8" fill="#fbf6f1" stroke="#b08a65" class="card"/>
+  <text x="344" y="254" class="card-t">KV Cache 量化</text>
+  <text x="344" y="278" class="card-s">低位宽存历史</text>
+
+  <rect x="538" y="228" width="204" height="64" rx="8" fill="#fbf6f1" stroke="#b08a65" class="card"/>
+  <text x="552" y="254" class="card-t">KV 池化</text>
+  <text x="552" y="278" class="card-s">命中跨实例</text>
+
+  <!-- 4 多卡 -->
+  <rect x="18" y="302" width="300" height="64" rx="8" fill="#e3eaf1" stroke="#62778c" class="band"/>
+  <text x="34" y="328" class="card-t">04 多卡</text>
+  <text x="34" y="354" class="s">权重和计算怎么摊到多卡</text>
+
+  <rect x="330" y="302" width="196" height="64" rx="8" fill="#f3f6fa" stroke="#8a9bad" class="card"/>
+  <text x="344" y="328" class="card-t">TP / DP</text>
+  <text x="344" y="352" class="card-s">切权重 / 多副本</text>
+
+  <rect x="538" y="302" width="204" height="64" rx="8" fill="#f3f6fa" stroke="#8a9bad" class="card"/>
+  <text x="552" y="328" class="card-t">EP / PP / 上下文并行</text>
+  <text x="552" y="352" class="card-s">专家 / 分段 / 序列</text>
+
+  <!-- 5 单步 -->
+  <rect x="18" y="376" width="300" height="64" rx="8" fill="#f1ebdd" stroke="#978b57" class="band"/>
+  <text x="34" y="402" class="card-t">05 单步执行</text>
+  <text x="34" y="428" class="s">一次迭代里算子怎么下发</text>
+
+  <rect x="330" y="376" width="196" height="64" rx="8" fill="#f4f2e6" stroke="#a99a63" class="card"/>
+  <text x="344" y="402" class="card-t">图模式 / 多流 / 量化</text>
+  <text x="344" y="426" class="card-s">下发、重叠、精度</text>
+
+  <rect x="538" y="376" width="204" height="64" rx="8" fill="#f4f2e6" stroke="#a99a63" class="card"/>
+  <text x="552" y="402" class="card-t">序列并行 / 低精度通信</text>
+  <text x="552" y="426" class="card-s">通信图样与字节数</text>
+
+  <!-- 箭头 -->
+  <path d="M312,112 L330,112" stroke="#556461" class="arrow" marker-end="url(#p-ar)"/>
+  <path d="M312,186 L330,186" stroke="#556461" class="arrow" marker-end="url(#p-ar)"/>
+  <path d="M312,260 L330,260" stroke="#556461" class="arrow" marker-end="url(#p-ar)"/>
+  <path d="M312,334 L330,334" stroke="#556461" class="arrow" marker-end="url(#p-ar)"/>
+  <path d="M312,408 L330,408" stroke="#556461" class="arrow" marker-end="url(#p-ar)"/>
+  <path d="M18,150 L18,154" stroke="#556461" class="arrow" marker-end="url(#p-ar)"/>
+  <path d="M18,224 L18,228" stroke="#556461" class="arrow" marker-end="url(#p-ar)"/>
+  <path d="M18,298 L18,302" stroke="#556461" class="arrow" marker-end="url(#p-ar)"/>
+  <path d="M18,372 L18,376" stroke="#556461" class="arrow" marker-end="url(#p-ar)"/>
+
+  <text x="18" y="462" class="xs">投机解码不占单独一层：它改的是每轮推进几个 token，放在多卡与单步执行之间讲。</text>
+</svg>

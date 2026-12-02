@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" width="760" height="480" role="img">
+  <title>流水线并行的气泡：同一时刻只有部分卡在算</title>
+  <style><![CDATA[
+    text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",sans-serif; font-size: 20px; fill: #172829; }
+    .s { font-size: 16px; fill: #556461; }
+    .xs { font-size: 13.5px; fill: #2d3a38; }
+    .sc { font-size: 17.5px; fill: #1a2a29; }
+    .mlbl { font-size: 16px; fill: #2d3a38; }
+    .tl { font-size: 12.5px; fill: #ffffff; }
+    .block { stroke-width: 2.2; }
+  ]]></style>
+  <rect x="0" y="0" width="760" height="480" fill="#fbfcfa"/>
+  <text x="26" y="40">模型按层切段后，流水线里留出气泡</text>
+  <text x="26" y="66" class="s">示意：4 个 stage、3 个微批。微批 0 的端到端时间反而被拉长，这是用吞吐换的</text>
+
+  <g class="mlbl">
+    <text x="26" y="132">stage 0</text>
+    <text x="26" y="196">stage 1</text>
+    <text x="26" y="260">stage 2</text>
+    <text x="26" y="324">stage 3</text>
+  </g>
+  <text x="26" y="364" class="s">第 0-3 层 / 4-7 层 / 8-11 层 / 12-15 层 分别放在 4 张卡上</text>
+
+  <!-- 时间轴 -->
+  <path d="M130,96 L726,96" stroke="#556461" stroke-width="2" fill="none"/>
+  <text x="726" y="84" class="xs" text-anchor="end">时间 ></text>
+  <path d="M130,96 L130,352" stroke="#d6dcd6" stroke-width="1.6" stroke-dasharray="4 5"/>
+  <path d="M130,352 L726,352" stroke="#d6dcd6" stroke-width="1.6"/>
+
+  <!-- 网格：7 个时间片，宽 85 -->
+  <!-- stage0: M0[t0], idle, M1[t2], idle, M2[t4], idle, idle -->
+  <g>
+    <!-- stage0 row y=112 h=44 -->
+    <rect x="132" y="112" width="84" height="44" class="block" fill="#3f5b7a" stroke="#3f5b7a"/><text x="174" y="140" class="tl" text-anchor="middle">微批 0</text>
+    <rect x="218" y="112" width="84" height="44" class="block" fill="#eef1f3" stroke="#b7c1c7" stroke-dasharray="5 4"/>
+    <rect x="304" y="112" width="84" height="44" class="block" fill="#3f5b7a" stroke="#3f5b7a"/><text x="346" y="140" class="tl" text-anchor="middle">微批 1</text>
+    <rect x="390" y="112" width="84" height="44" class="block" fill="#eef1f3" stroke="#b7c1c7" stroke-dasharray="5 4"/>
+    <rect x="476" y="112" width="84" height="44" class="block" fill="#3f5b7a" stroke="#3f5b7a"/><text x="518" y="140" class="tl" text-anchor="middle">微批 2</text>
+    <rect x="562" y="112" width="84" height="44" class="block" fill="#eef1f3" stroke="#b7c1c7" stroke-dasharray="5 4"/>
+    <rect x="648" y="112" width="76" height="44" class="block" fill="#eef1f3" stroke="#b7c1c7" stroke-dasharray="5 4"/>
+
+    <!-- stage1 row y=176 -->
+    <rect x="132" y="176" width="84" height="44" class="block" fill="#eef1f3" stroke="#b7c1c7" stroke-dasharray="5 4"/>
+    <rect x="218" y="176" width="84" height="44" class="block" fill="#3f5b7a" stroke="#3f5b7a"/><text x="260" y="204" class="tl" text-anchor="middle">微批 0</text>
+    <rect x="304" y="176" width="84" height="44" class="block" fill="#eef1f3" stroke="#b7c1c7" stroke-dasharray="5 4"/>
+    <rect x="390" y="176" width="84" height="44" class="block" fill="#3f5b7a" stroke="#3f5b7a"/><text x="432" y="204" class="tl" text-anchor="middle">微批 1</text>
+    <rect x="476" y="176" width="84" height="44" class="block" fill="#eef1f3" stroke="#b7c1c7" stroke-dasharray="5 4"/>
+    <rect x="562" y="176" width="84" height="44" class="block" fill="#3f5b7a" stroke="#3f5b7a"/><text x="604" y="204" class="tl" text-anchor="middle">微批 2</text>
+    <rect x="648" y="176" width="76" height="44" class="block" fill="#eef1f3" stroke="#b7c1c7" stroke-dasharray="5 4"/>
+
+    <!-- stage2 row y=240 -->
+    <rect x="132" y="240" width="84" height="44" class="block" fill="#eef1f3" stroke="#b7c1c7" stroke-dasharray="5 4"/>
+    <rect x="218" y="240" width="84" height="44" class="block" fill="#eef1f3" stroke="#b7c1c7" stroke-dasharray="5 4"/>
+    <rect x="304" y="240" width="84" height="44" class="block" fill="#3f5b7a" stroke="#3f5b7a"/><text x="346" y="268" class="tl" text-anchor="middle">微批 0</text>
+    <rect x="390" y="240" width="84" height="44" class="block" fill="#eef1f3" stroke="#b7c1c7" stroke-dasharray="5 4"/>
+    <rect x="476" y="240" width="84" height="44" class="block" fill="#3f5b7a" stroke="#3f5b7a"/><text x="518" y="268" class="tl" text-anchor="middle">微批 1</text>
+    <rect x="562" y="240" width="84" height="44" class="block" fill="#eef1f3" stroke="#b7c1c7" stroke-dasharray="5 4"/>
+    <rect x="648" y="240" width="76" height="44" class="block" fill="#3f5b7a" stroke="#3f5b7a"/><text x="686" y="268" class="tl" text-anchor="middle">微批 2</text>
+
+    <!-- stage3 row y=304 -->
+    <rect x="132" y="304" width="84" height="44" class="block" fill="#eef1f3" stroke="#b7c1c7" stroke-dasharray="5 4"/>
+    <rect x="218" y="304" width="84" height="44" class="block" fill="#eef1f3" stroke="#b7c1c7" stroke-dasharray="5 4"/>
+    <rect x="304" y="304" width="84" height="44" class="block" fill="#eef1f3" stroke="#b7c1c7" stroke-dasharray="5 4"/>
+    <rect x="390" y="304" width="84" height="44" class="block" fill="#3f5b7a" stroke="#3f5b7a"/><text x="432" y="332" class="tl" text-anchor="middle">微批 0</text>
+    <rect x="476" y="304" width="84" height="44" class="block" fill="#eef1f3" stroke="#b7c1c7" stroke-dasharray="5 4"/>
+    <rect x="562" y="304" width="84" height="44" class="block" fill="#3f5b7a" stroke="#3f5b7a"/><text x="604" y="332" class="tl" text-anchor="middle">微批 1</text>
+    <rect x="648" y="304" width="76" height="44" class="block" fill="#eef1f3" stroke="#b7c1c7" stroke-dasharray="5 4"/>
+  </g>
+
+  <!-- 虚线段标注 -->
+  <rect x="132" y="376" width="16" height="16" rx="3" fill="#3f5b7a"/><text x="154" y="390" class="xs">在算</text>
+  <rect x="210" y="376" width="16" height="16" rx="3" fill="#eef1f3" stroke="#b7c1c7" stroke-width="2" stroke-dasharray="4 3"/><text x="232" y="390" class="xs">等待（气泡）</text>
+
+  <!-- 气泡数量 -->
+  <text x="26" y="424" class="xs">第 0-3 时间片里，8 个空闲行，也就是 32% 的卡时闲着；微批 0 直到第 4 个时间片才结束。</text>
+  <text x="26" y="452" class="xs">这就是原图里那句话的来源：<tspan class="b">显存降下来了，单请求时延可能变长。</tspan></text>
+  <text x="26" y="472" class="xs">气泡大小由 stage 数、微批数以及各段是否等长共同决定。</text>
+</svg>

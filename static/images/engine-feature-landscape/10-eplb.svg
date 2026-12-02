@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" width="760" height="480" role="img">
+  <title>EPLB：把热专家复制成冗余副本并挪到别的卡上</title>
+  <style><![CDATA[
+    text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",sans-serif; font-size: 20px; fill: #172829; }
+    .s { font-size: 16px; fill: #556461; }
+    .xs { font-size: 13.5px; fill: #2d3a38; }
+    .sc { font-size: 17.5px; fill: #1a2a29; }
+    .exp { font-size: 15px; fill: #241c44; }
+    .expw { font-size: 15px; fill: #ffffff; }
+    .bar { font-size: 14px; fill: #2d3a38; }
+    .arrow { stroke-width: 3.4; fill: none; }
+  ]]></style>
+  <defs>
+    <marker id="l-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto"><path d="M0,0.8 L9.5,5 L0,9.2 z" fill="#556461"/></marker>
+  </defs>
+  <rect x="0" y="0" width="760" height="480" fill="#fbfcfa"/>
+  <text x="26" y="40">热点专家：复制一份，挪到别的卡上</text>
+  <text x="26" y="66" class="s">示意：每张卡两个专家，共 4 张卡；E3 收到的 token 远多于其他专家</text>
+
+  <!-- 左：失衡 -->
+  <text x="26" y="110" class="sc">调换之前</text>
+  <g>
+    <rect x="26" y="126" width="330" height="56" rx="6" fill="#ffffff" stroke="#8a9793" stroke-width="2.2"/>
+    <text x="40" y="160" class="s">卡 0</text>
+    <rect x="96" y="136" width="112" height="36" rx="4" fill="#e2ddf0" stroke="#6e5da6" stroke-width="2"/>
+    <text x="152" y="160" class="exp" text-anchor="middle">E0</text>
+    <rect x="216" y="136" width="112" height="36" rx="4" fill="#e2ddf0" stroke="#6e5da6" stroke-width="2"/>
+    <text x="272" y="160" class="exp" text-anchor="middle">E1</text>
+  </g>
+  <g>
+    <rect x="26" y="192" width="330" height="56" rx="6" fill="#ffffff" stroke="#8a9793" stroke-width="2.2"/>
+    <text x="40" y="226" class="s">卡 1</text>
+    <rect x="96" y="202" width="112" height="36" rx="4" fill="#e2ddf0" stroke="#6e5da6" stroke-width="2"/>
+    <text x="152" y="226" class="exp" text-anchor="middle">E2</text>
+    <rect x="216" y="202" width="112" height="36" rx="4" fill="#5d4aa0" stroke="#3f2f7a" stroke-width="2.6"/>
+    <text x="272" y="226" class="expw" text-anchor="middle">E3（热点）</text>
+  </g>
+  <g>
+    <rect x="26" y="258" width="330" height="56" rx="6" fill="#ffffff" stroke="#8a9793" stroke-width="2.2"/>
+    <text x="40" y="292" class="s">卡 2</text>
+    <rect x="96" y="268" width="112" height="36" rx="4" fill="#e2ddf0" stroke="#6e5da6" stroke-width="2"/>
+    <text x="152" y="292" class="exp" text-anchor="middle">E4</text>
+    <rect x="216" y="268" width="112" height="36" rx="4" fill="#e2ddf0" stroke="#6e5da6" stroke-width="2"/>
+    <text x="272" y="292" class="exp" text-anchor="middle">E5</text>
+  </g>
+  <g>
+    <rect x="26" y="324" width="330" height="56" rx="6" fill="#ffffff" stroke="#8a9793" stroke-width="2.2"/>
+    <text x="40" y="358" class="s">卡 3</text>
+    <rect x="96" y="334" width="112" height="36" rx="4" fill="#e2ddf0" stroke="#6e5da6" stroke-width="2"/>
+    <text x="152" y="358" class="exp" text-anchor="middle">E6</text>
+    <rect x="216" y="334" width="112" height="36" rx="4" fill="#e2ddf0" stroke="#6e5da6" stroke-width="2"/>
+    <text x="272" y="358" class="exp" text-anchor="middle">E7</text>
+  </g>
+
+  <text x="26" y="404" class="xs">每卡耗时（条长 = 本卡要处理的 token 数，示意）：</text>
+  <g>
+    <rect x="150" y="392" width="40"  height="18" rx="2" fill="#a9bccf"/><text x="196" y="407" class="bar">卡 0</text>
+    <rect x="150" y="416" width="196" height="18" rx="2" fill="#b3452f"/><text x="352" y="431" class="bar">卡 1 ← 等它</text>
+    <rect x="150" y="440" width="40"  height="18" rx="2" fill="#a9bccf"/><text x="196" y="455" class="bar">卡 2</text>
+  </g>
+
+  <path d="M378,240 L418,240" stroke="#556461" class="arrow" marker-end="url(#l-ar)"/>
+  <text x="398" y="224" class="xs" text-anchor="middle">复制 E3</text>
+
+  <!-- 右：均衡 -->
+  <text x="430" y="110" class="sc">调换之后</text>
+  <g>
+    <rect x="430" y="126" width="306" height="56" rx="6" fill="#ffffff" stroke="#8a9793" stroke-width="2.2"/>
+    <text x="444" y="160" class="s">卡 0</text>
+    <rect x="492" y="136" width="104" height="36" rx="4" fill="#e2ddf0" stroke="#6e5da6" stroke-width="2"/>
+    <text x="544" y="160" class="exp" text-anchor="middle">E0</text>
+    <rect x="602" y="136" width="122" height="36" rx="4" fill="#5d4aa0" stroke="#3f2f7a" stroke-width="2.6"/>
+    <text x="663" y="160" class="expw" text-anchor="middle">E6 / E3'</text>
+  </g>
+  <g>
+    <rect x="430" y="192" width="306" height="56" rx="6" fill="#ffffff" stroke="#8a9793" stroke-width="2.2"/>
+    <text x="444" y="226" class="s">卡 1</text>
+    <rect x="492" y="202" width="104" height="36" rx="4" fill="#e2ddf0" stroke="#6e5da6" stroke-width="2"/>
+    <text x="544" y="226" class="exp" text-anchor="middle">E2</text>
+    <rect x="602" y="202" width="122" height="36" rx="4" fill="#5d4aa0" stroke="#3f2f7a" stroke-width="2.6"/>
+    <text x="663" y="226" class="expw" text-anchor="middle">E3</text>
+  </g>
+  <g>
+    <rect x="430" y="258" width="306" height="56" rx="6" fill="#ffffff" stroke="#8a9793" stroke-width="2.2"/>
+    <text x="444" y="292" class="s">卡 2</text>
+    <rect x="492" y="268" width="104" height="36" rx="4" fill="#e2ddf0" stroke="#6e5da6" stroke-width="2"/>
+    <text x="544" y="292" class="exp" text-anchor="middle">E4</text>
+    <rect x="602" y="268" width="122" height="36" rx="4" fill="#e2ddf0" stroke="#6e5da6" stroke-width="2"/>
+    <text x="663" y="292" class="exp" text-anchor="middle">E5 / E7'</text>
+  </g>
+  <g>
+    <rect x="430" y="324" width="306" height="56" rx="6" fill="#ffffff" stroke="#8a9793" stroke-width="2.2"/>
+    <text x="444" y="358" class="s">卡 3</text>
+    <rect x="492" y="334" width="230" height="36" rx="4" fill="#5d4aa0" stroke="#3f2f7a" stroke-width="2.6"/>
+    <text x="607" y="358" class="expw" text-anchor="middle">E7（换成 E3 的另一份）</text>
+  </g>
+
+  <g>
+    <rect x="548" y="392" width="86" height="18" rx="2" fill="#a9bccf"/><text x="640" y="407" class="bar">卡 0</text>
+    <rect x="548" y="416" width="92" height="18" rx="2" fill="#a9bccf"/><text x="646" y="431" class="bar">卡 1</text>
+    <rect x="548" y="440" width="88" height="18" rx="2" fill="#a9bccf"/><text x="642" y="455" class="bar">卡 2</text>
+  </g>
+
+  <text x="430" y="474" class="xs">代价：多存了 E3 的权重；换专家要搬权重或重新加载。</text>
+</svg>

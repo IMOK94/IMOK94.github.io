@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" width="760" height="480" role="img">
+  <title>先分清时延还是显存，再看卡在等待、搬运、通信还是配比</title>
+  <style><![CDATA[
+    text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",sans-serif; font-size: 20px; fill: #172829; }
+    .s { font-size: 16px; fill: #556461; }
+    .xs { font-size: 13.5px; fill: #2d3a38; }
+    .sc { font-size: 17.5px; fill: #1a2a29; }
+    .card { stroke-width: 3; stroke-linejoin: round; }
+    .arrow { stroke-width: 3.2; fill: none; }
+    .edge { stroke-width: 2.2; fill: none; }
+    .node { stroke-width: 2.8; }
+    .leaf { font-size: 15px; fill: #24312f; }
+  ]]></style>
+  <defs>
+    <marker id="e-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto"><path d="M0,0.8 L9.5,5 L0,9.2 z" fill="#556461"/></marker>
+    <marker id="e-ar-dk" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0.8 L9.5,5 L0,9.2 z" fill="#2d3a38"/></marker>
+  </defs>
+
+  <rect x="0" y="0" width="760" height="480" fill="#fbfcfa"/>
+  <text x="26" y="38">先分清时延还是显存，再看卡在哪一环</text>
+  <text x="26" y="62" class="s">每一格里的编号对应正文的专题章节</text>
+
+  <!-- 顶点 -->
+  <rect x="232" y="86" width="296" height="50" rx="9" fill="#172829" stroke="#172829" class="node"/>
+  <text x="380" y="118" fill="#f3f5ee" font-size="20" text-anchor="middle">这一步慢了，或者显存不够</text>
+
+  <path d="M320,136 L182,180" stroke="#2d3a38" class="arrow" marker-end="url(#e-ar-dk)"/>
+  <path d="M440,136 L578,180" stroke="#2d3a38" class="arrow" marker-end="url(#e-ar-dk)"/>
+  <text x="214" y="162" class="xs" text-anchor="middle">看时延与吞吐</text>
+  <text x="546" y="162" class="xs" text-anchor="middle">看显存占用</text>
+
+  <rect x="52"  y="184" width="260" height="46" rx="8" fill="#ffffff" stroke="#7b7f9e" class="node"/>
+  <text x="182" y="213" font-size="17" text-anchor="middle">NPU 在逐步之间空转</text>
+  <rect x="448" y="184" width="260" height="46" rx="8" fill="#ffffff" stroke="#a67c55" class="node"/>
+  <text x="578" y="213" font-size="17" text-anchor="middle">权重、KV、中间激活占用的显存</text>
+
+  <path d="M182,230 L182,258" stroke="#556461" class="edge" marker-end="url(#e-ar)"/>
+  <path d="M578,230 L578,258" stroke="#556461" class="edge" marker-end="url(#e-ar)"/>
+
+  <rect x="52"  y="262" width="260" height="46" rx="8" fill="#ffffff" stroke="#7b7f9e" class="node"/>
+  <text x="182" y="291" font-size="17" text-anchor="middle">每层都慢，且耗时随卡数变</text>
+  <rect x="448" y="262" width="260" height="46" rx="8" fill="#ffffff" stroke="#a67c55" class="node"/>
+  <text x="578" y="291" font-size="17" text-anchor="middle">能不能少放一点</text>
+
+  <path d="M182,308 L182,336" stroke="#556461" class="edge" marker-end="url(#e-ar)"/>
+  <path d="M578,308 L578,336" stroke="#556461" class="edge" marker-end="url(#e-ar)"/>
+
+  <rect x="52"  y="340" width="260" height="46" rx="8" fill="#ffffff" stroke="#b3452f" class="node"/>
+  <text x="182" y="369" font-size="17" text-anchor="middle">通信挤占了计算</text>
+  <rect x="448" y="340" width="260" height="46" rx="8" fill="#ffffff" stroke="#a7651c" class="node"/>
+  <text x="578" y="369" font-size="17" text-anchor="middle">两阶段资源配比失调</text>
+
+  <!-- 叶子 -->
+  <path d="M112,386 L112,402" stroke="#556461" class="edge" marker-end="url(#e-ar)"/>
+  <path d="M252,386 L252,402" stroke="#556461" class="edge" marker-end="url(#e-ar)"/>
+  <path d="M508,386 L508,402" stroke="#556461" class="edge" marker-end="url(#e-ar)"/>
+  <path d="M648,386 L648,402" stroke="#556461" class="edge" marker-end="url(#e-ar)"/>
+
+  <rect x="28"  y="404" width="168" height="42" rx="6" fill="#f6f8fd" stroke="#8a93b0" stroke-width="2.4"/>
+  <text x="112" y="431" class="leaf" text-anchor="middle">调度与下发：异步、图模式</text>
+  <rect x="206" y="404" width="184" height="42" rx="6" fill="#f6f8fd" stroke="#8a93b0" stroke-width="2.4"/>
+  <text x="298" y="431" class="leaf" text-anchor="middle">并行：TP、EP、PP、上下文</text>
+  <rect x="404" y="404" width="196" height="42" rx="6" fill="#fbf6f1" stroke="#b08a65" stroke-width="2.4"/>
+  <text x="502" y="431" class="leaf" text-anchor="middle">KV 量化、KV 池化、激活省显存</text>
+  <rect x="614" y="404" width="128" height="42" rx="6" fill="#fbf6f1" stroke="#b08a65" stroke-width="2.4"/>
+  <text x="678" y="431" class="leaf" text-anchor="middle">P/D 分离配比</text>
+
+  <text x="26" y="468" class="xs">先看 TPOT 的分布（均值之外还要看长尾），再看显存峰值；两边都正常时，再怀疑调度与通信。</text>
+</svg>
