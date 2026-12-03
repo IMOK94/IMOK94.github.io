@@ -1,0 +1,17 @@
+{{ define "main" }}
+  <div class="container page-shell">
+    <a class="text-link back-link" href="{{ "skills-notes/" | relURL }}">全部 Skills</a>
+    <header class="page-heading"><h1>核心规则</h1><p>完整规则、参考材料与 worked examples。</p></header>
+    <div class="article-layout">
+      <div class="article-main">
+        {{ with .Content }}<div class="article-body prose">{{ . }}</div>{{ end }}
+        <ol class="series-list rule-list">
+          {{ range .Pages.ByTitle }}
+            <li><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ with .Description }}<p>{{ . }}</p>{{ end }}</li>
+          {{ end }}
+        </ol>
+      </div>
+    </div>
+  </div>
+{{ end }}
+
