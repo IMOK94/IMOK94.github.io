@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" width="100%" style="height:auto" role="img">
   <title>MLP 的 TP 写法与序列并行写法：中间激活从全量降到按卡分片</title>
   <style><![CDATA[
-    text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",sans-serif; font-size: 20px; fill: #172829; }
+    svg { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",sans-serif; font-size: 20px; fill: #172829; }
     .s { font-size: 16px; fill: #556461; }
     .xs { font-size: 15.0px; fill: #2d3a38; }
     .sc { font-size: 17.5px; fill: #1a2a29; }
@@ -34,7 +34,7 @@
   <text x="42" y="304" class="xs">每层一次 AllReduce，输出 S 行 x 隐藏维</text>
   <text x="42" y="328" class="xs">GeLU 作用在降维后的切片上，激活宽度是 h / N</text>
   <path d="M42,340 L350,340" stroke="#d6dcd6" stroke-width="1.6"/>
-  <text x="42" y="358" class="xs" fill="#a7651c">显存峰值落在 AllReduce 的输入上</text>
+  <text x="42" y="358" class="xs" style="fill:#a7651c">显存峰值落在 AllReduce 的输入上</text>
 
   <!-- 右 -->
   <rect x="394" y="80" width="340" height="286" rx="9" fill="#ffffff" stroke="#8a9793" stroke-width="2.4"/>
@@ -53,12 +53,12 @@
   <text x="410" y="296" class="xs">通信：ReduceScatter + AllGather 两步</text>
 
   <path d="M410,312 L732,312" stroke="#d6dcd6" stroke-width="1.6"/>
-  <text x="410" y="334" class="xs" fill="#2f7c70">GeLU 这一步也能在分片输入上算</text>
-  <text x="410" y="356" class="xs" fill="#a7651c">代价：多一步通信，网络要撑得住</text>
+  <text x="410" y="334" class="xs" style="fill:#2f7c70">GeLU 这一步也能在分片输入上算</text>
+  <text x="410" y="356" class="xs" style="fill:#a7651c">代价：多一步通信，网络要撑得住</text>
 
   <!-- 底部结论 -->
   <rect x="26" y="382" width="708" height="82" rx="8" fill="#f1efe6" stroke="#c9bfa3" stroke-width="2"/>
-  <text x="42" y="406" class="xs">两个前提值得先确认：GeLU 能否作用在 W1 的降维切片上，以及 W2 的激活维度是否按同一个 N 切开。</text>
+  <text x="42" y="406" class="xs">两个前提值得先确认：GeLU 能否作用在 W1 的降维切片上，W2 的激活维度是否按同一个 N 切开。</text>
   <text x="42" y="430" class="xs">若两者都成立，AllReduce 就能拆成 ReduceScatter + AllGather，中间激活从 S 行降到 S/N 行。</text>
   <text x="42" y="454" class="xs">显存收益取决于中间激活原本占多少；通信收益取决于网络能否便宜地完成这两步。</text>
 </svg>

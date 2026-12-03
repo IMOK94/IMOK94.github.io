@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" width="100%" style="height:auto" role="img">
   <title>流水线并行的气泡：同一时刻只有部分卡在算</title>
   <style><![CDATA[
-    text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",sans-serif; font-size: 20px; fill: #172829; }
+    svg { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",sans-serif; font-size: 20px; fill: #172829; }
     .s   { font-size: 16px; fill: #556461; }
     .xs  { font-size: 15px; fill: #2d3a38; }
     .sc  { font-size: 18px; font-weight: 600; fill: #1a2a29; }
@@ -12,21 +12,19 @@
   ]]></style>
   <rect x="0" y="0" width="760" height="500" fill="#fbfcfa"/>
   <text x="24" y="38" font-size="21">模型按层切段后，流水线里留出气泡</text>
-  <text x="24" y="66" class="s">示意：4 个 stage、3 个微批，共 8 个时间片</text>
+  <text x="24" y="66" class="s">示意：4 个 stage、3 个微批，共 6 个时间片</text>
 
   <!-- 时间刻度 -->
   <g class="tnum">
-    <text x="150" y="96" text-anchor="middle">t0</text>
-    <text x="222" y="96" text-anchor="middle">t1</text>
-    <text x="294" y="96" text-anchor="middle">t2</text>
-    <text x="366" y="96" text-anchor="middle">t3</text>
-    <text x="438" y="96" text-anchor="middle">t4</text>
-    <text x="510" y="96" text-anchor="middle">t5</text>
-    <text x="582" y="96" text-anchor="middle">t6</text>
-    <text x="654" y="96" text-anchor="middle">t7</text>
+    <text x="158" y="96" text-anchor="middle">t0</text>
+    <text x="248" y="96" text-anchor="middle">t1</text>
+    <text x="338" y="96" text-anchor="middle">t2</text>
+    <text x="428" y="96" text-anchor="middle">t3</text>
+    <text x="518" y="96" text-anchor="middle">t4</text>
+    <text x="608" y="96" text-anchor="middle">t5</text>
   </g>
-  <path d="M114,102 L690,102" stroke="#b6c1bd" stroke-width="1.6"/>
-  <text x="700" y="106" class="s">时间</text>
+  <path d="M114,102 L652,102" stroke="#b6c1bd" stroke-width="1.6"/>
+  <text x="662" y="106" class="s">时间</text>
 
   <!-- stage 标签 -->
   <text x="24" y="140" class="mlbl">stage 0</text>
@@ -34,47 +32,39 @@
   <text x="24" y="248" class="mlbl">stage 2</text>
   <text x="24" y="302" class="mlbl">stage 3</text>
 
-  <!-- 网格：8 列，每列 72 宽，起点 114 -->
-  <!-- stage0: busy t0,t2,t4 -->
+  <!-- 网格：6 列，每列 90 宽，起点 114 -->
+  <!-- stage0: busy t0,t1,t2 -->
   <g>
-    <rect x="114" y="116" width="70" height="36" rx="3" class="block" fill="#3f5b7a" stroke="#2c435c"/><text x="149" y="139" class="tl" text-anchor="middle">M0</text>
-    <rect x="186" y="116" width="70" height="36" rx="3" class="block" fill="#eef1f3" stroke="#c3ccd1" stroke-dasharray="4 3"/>
-    <rect x="258" y="116" width="70" height="36" rx="3" class="block" fill="#3f5b7a" stroke="#2c435c"/><text x="293" y="139" class="tl" text-anchor="middle">M1</text>
-    <rect x="330" y="116" width="70" height="36" rx="3" class="block" fill="#eef1f3" stroke="#c3ccd1" stroke-dasharray="4 3"/>
-    <rect x="402" y="116" width="70" height="36" rx="3" class="block" fill="#3f5b7a" stroke="#2c435c"/><text x="437" y="139" class="tl" text-anchor="middle">M2</text>
-    <rect x="474" y="116" width="70" height="36" rx="3" class="block" fill="#eef1f3" stroke="#c3ccd1" stroke-dasharray="4 3"/>
-    <rect x="546" y="116" width="70" height="36" rx="3" class="block" fill="#eef1f3" stroke="#c3ccd1" stroke-dasharray="4 3"/>
-    <rect x="618" y="116" width="70" height="36" rx="3" class="block" fill="#eef1f3" stroke="#c3ccd1" stroke-dasharray="4 3"/>
+    <rect x="114" y="116" width="88" height="36" rx="3" class="block" fill="#3f5b7a" stroke="#2c435c"/><text x="158" y="139" class="tl" text-anchor="middle">M0</text>
+    <rect x="204" y="116" width="88" height="36" rx="3" class="block" fill="#3f5b7a" stroke="#2c435c"/><text x="248" y="139" class="tl" text-anchor="middle">M1</text>
+    <rect x="294" y="116" width="88" height="36" rx="3" class="block" fill="#3f5b7a" stroke="#2c435c"/><text x="338" y="139" class="tl" text-anchor="middle">M2</text>
+    <rect x="384" y="116" width="88" height="36" rx="3" class="block" fill="#eef1f3" stroke="#c3ccd1" stroke-dasharray="4 3"/>
+    <rect x="474" y="116" width="88" height="36" rx="3" class="block" fill="#eef1f3" stroke="#c3ccd1" stroke-dasharray="4 3"/>
+    <rect x="564" y="116" width="88" height="36" rx="3" class="block" fill="#eef1f3" stroke="#c3ccd1" stroke-dasharray="4 3"/>
 
-    <!-- stage1: busy t1,t3,t5 -->
-    <rect x="114" y="170" width="70" height="36" rx="3" class="block" fill="#eef1f3" stroke="#c3ccd1" stroke-dasharray="4 3"/>
-    <rect x="186" y="170" width="70" height="36" rx="3" class="block" fill="#3f5b7a" stroke="#2c435c"/><text x="221" y="193" class="tl" text-anchor="middle">M0</text>
-    <rect x="258" y="170" width="70" height="36" rx="3" class="block" fill="#eef1f3" stroke="#c3ccd1" stroke-dasharray="4 3"/>
-    <rect x="330" y="170" width="70" height="36" rx="3" class="block" fill="#3f5b7a" stroke="#2c435c"/><text x="365" y="193" class="tl" text-anchor="middle">M1</text>
-    <rect x="402" y="170" width="70" height="36" rx="3" class="block" fill="#eef1f3" stroke="#c3ccd1" stroke-dasharray="4 3"/>
-    <rect x="474" y="170" width="70" height="36" rx="3" class="block" fill="#3f5b7a" stroke="#2c435c"/><text x="509" y="193" class="tl" text-anchor="middle">M2</text>
-    <rect x="546" y="170" width="70" height="36" rx="3" class="block" fill="#eef1f3" stroke="#c3ccd1" stroke-dasharray="4 3"/>
-    <rect x="618" y="170" width="70" height="36" rx="3" class="block" fill="#eef1f3" stroke="#c3ccd1" stroke-dasharray="4 3"/>
+    <!-- stage1: busy t1,t2,t3 -->
+    <rect x="114" y="170" width="88" height="36" rx="3" class="block" fill="#eef1f3" stroke="#c3ccd1" stroke-dasharray="4 3"/>
+    <rect x="204" y="170" width="88" height="36" rx="3" class="block" fill="#3f5b7a" stroke="#2c435c"/><text x="248" y="193" class="tl" text-anchor="middle">M0</text>
+    <rect x="294" y="170" width="88" height="36" rx="3" class="block" fill="#3f5b7a" stroke="#2c435c"/><text x="338" y="193" class="tl" text-anchor="middle">M1</text>
+    <rect x="384" y="170" width="88" height="36" rx="3" class="block" fill="#3f5b7a" stroke="#2c435c"/><text x="428" y="193" class="tl" text-anchor="middle">M2</text>
+    <rect x="474" y="170" width="88" height="36" rx="3" class="block" fill="#eef1f3" stroke="#c3ccd1" stroke-dasharray="4 3"/>
+    <rect x="564" y="170" width="88" height="36" rx="3" class="block" fill="#eef1f3" stroke="#c3ccd1" stroke-dasharray="4 3"/>
 
-    <!-- stage2: busy t2,t4,t6 -->
-    <rect x="114" y="224" width="70" height="36" rx="3" class="block" fill="#eef1f3" stroke="#c3ccd1" stroke-dasharray="4 3"/>
-    <rect x="186" y="224" width="70" height="36" rx="3" class="block" fill="#eef1f3" stroke="#c3ccd1" stroke-dasharray="4 3"/>
-    <rect x="258" y="224" width="70" height="36" rx="3" class="block" fill="#3f5b7a" stroke="#2c435c"/><text x="293" y="247" class="tl" text-anchor="middle">M0</text>
-    <rect x="330" y="224" width="70" height="36" rx="3" class="block" fill="#eef1f3" stroke="#c3ccd1" stroke-dasharray="4 3"/>
-    <rect x="402" y="224" width="70" height="36" rx="3" class="block" fill="#3f5b7a" stroke="#2c435c"/><text x="437" y="247" class="tl" text-anchor="middle">M1</text>
-    <rect x="474" y="224" width="70" height="36" rx="3" class="block" fill="#eef1f3" stroke="#c3ccd1" stroke-dasharray="4 3"/>
-    <rect x="546" y="224" width="70" height="36" rx="3" class="block" fill="#3f5b7a" stroke="#2c435c"/><text x="581" y="247" class="tl" text-anchor="middle">M2</text>
-    <rect x="618" y="224" width="70" height="36" rx="3" class="block" fill="#eef1f3" stroke="#c3ccd1" stroke-dasharray="4 3"/>
+    <!-- stage2: busy t2,t3,t4 -->
+    <rect x="114" y="224" width="88" height="36" rx="3" class="block" fill="#eef1f3" stroke="#c3ccd1" stroke-dasharray="4 3"/>
+    <rect x="204" y="224" width="88" height="36" rx="3" class="block" fill="#eef1f3" stroke="#c3ccd1" stroke-dasharray="4 3"/>
+    <rect x="294" y="224" width="88" height="36" rx="3" class="block" fill="#3f5b7a" stroke="#2c435c"/><text x="338" y="247" class="tl" text-anchor="middle">M0</text>
+    <rect x="384" y="224" width="88" height="36" rx="3" class="block" fill="#3f5b7a" stroke="#2c435c"/><text x="428" y="247" class="tl" text-anchor="middle">M1</text>
+    <rect x="474" y="224" width="88" height="36" rx="3" class="block" fill="#3f5b7a" stroke="#2c435c"/><text x="518" y="247" class="tl" text-anchor="middle">M2</text>
+    <rect x="564" y="224" width="88" height="36" rx="3" class="block" fill="#eef1f3" stroke="#c3ccd1" stroke-dasharray="4 3"/>
 
-    <!-- stage3: busy t3,t5,t7 -->
-    <rect x="114" y="278" width="70" height="36" rx="3" class="block" fill="#eef1f3" stroke="#c3ccd1" stroke-dasharray="4 3"/>
-    <rect x="186" y="278" width="70" height="36" rx="3" class="block" fill="#eef1f3" stroke="#c3ccd1" stroke-dasharray="4 3"/>
-    <rect x="258" y="278" width="70" height="36" rx="3" class="block" fill="#eef1f3" stroke="#c3ccd1" stroke-dasharray="4 3"/>
-    <rect x="330" y="278" width="70" height="36" rx="3" class="block" fill="#3f5b7a" stroke="#2c435c"/><text x="365" y="301" class="tl" text-anchor="middle">M0</text>
-    <rect x="402" y="278" width="70" height="36" rx="3" class="block" fill="#eef1f3" stroke="#c3ccd1" stroke-dasharray="4 3"/>
-    <rect x="474" y="278" width="70" height="36" rx="3" class="block" fill="#3f5b7a" stroke="#2c435c"/><text x="509" y="301" class="tl" text-anchor="middle">M1</text>
-    <rect x="546" y="278" width="70" height="36" rx="3" class="block" fill="#eef1f3" stroke="#c3ccd1" stroke-dasharray="4 3"/>
-    <rect x="618" y="278" width="70" height="36" rx="3" class="block" fill="#3f5b7a" stroke="#2c435c"/><text x="653" y="301" class="tl" text-anchor="middle">M2</text>
+    <!-- stage3: busy t3,t4,t5 -->
+    <rect x="114" y="278" width="88" height="36" rx="3" class="block" fill="#eef1f3" stroke="#c3ccd1" stroke-dasharray="4 3"/>
+    <rect x="204" y="278" width="88" height="36" rx="3" class="block" fill="#eef1f3" stroke="#c3ccd1" stroke-dasharray="4 3"/>
+    <rect x="294" y="278" width="88" height="36" rx="3" class="block" fill="#eef1f3" stroke="#c3ccd1" stroke-dasharray="4 3"/>
+    <rect x="384" y="278" width="88" height="36" rx="3" class="block" fill="#3f5b7a" stroke="#2c435c"/><text x="428" y="301" class="tl" text-anchor="middle">M0</text>
+    <rect x="474" y="278" width="88" height="36" rx="3" class="block" fill="#3f5b7a" stroke="#2c435c"/><text x="518" y="301" class="tl" text-anchor="middle">M1</text>
+    <rect x="564" y="278" width="88" height="36" rx="3" class="block" fill="#3f5b7a" stroke="#2c435c"/><text x="608" y="301" class="tl" text-anchor="middle">M2</text>
   </g>
 
   <!-- 图例 -->
@@ -86,7 +76,7 @@
   <!-- 说明 -->
   <text x="24" y="380" class="xs">M0 / M1 / M2 是三个微批。每格一个时间片，同一格里有且只有一张卡在算。</text>
   <rect x="24" y="396" width="712" height="88" rx="8" fill="#f1efe6" stroke="#c9bfa3" stroke-width="2"/>
-  <text x="44" y="422" class="xs">4 个 stage × 3 个微批，总共要 8 个时间片才走完。</text>
-  <text x="44" y="448" class="xs">4 张卡 × 8 个时间片 = 32 格，其中只有 12 格在算，62% 的卡时耗在气泡上。</text>
+  <text x="44" y="422" class="xs">4 个 stage × 3 个微批，总共要 6 个时间片才走完。</text>
+  <text x="44" y="448" class="xs">4 张卡 × 6 个时间片 = 24 格，其中只有 12 格在算，50% 的卡时耗在气泡上。</text>
   <text x="44" y="474" class="xs">气泡由 stage 数、微批数决定；微批越多，气泡占比越小，但每批的算力效率会降。</text>
 </svg>

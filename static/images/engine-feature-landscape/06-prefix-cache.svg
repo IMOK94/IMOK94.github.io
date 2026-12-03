@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" width="100%" style="height:auto" role="img">
   <title>前缀命中时复用已算好的 KV，并接在最后一个命中 token 之后</title>
   <style><![CDATA[
-    text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",sans-serif; font-size: 20px; fill: #172829; }
+    svg { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",sans-serif; font-size: 20px; fill: #172829; }
     .s { font-size: 16px; fill: #556461; }
     .xs { font-size: 15.0px; fill: #2d3a38; }
     .sc { font-size: 17.5px; fill: #1a2a29; }
@@ -56,18 +56,18 @@
   <text x="396" y="199" class="tok" text-anchor="middle">更多</text>
   <text x="452" y="199" class="tok" text-anchor="middle">提问</text>
 
-  <text x="90"  y="234" class="xs" fill="#34663e">命中 M 个 token 的 KV：直接取用</text>
-  <text x="314" y="232" class="xs" fill="#8a5314">未命中：只对这 3 个 token 做 prefill</text>
+  <text x="90"  y="234" class="xs" style="fill:#34663e">命中 M 个 token：前 M-1 个 KV 可复用</text>
+  <text x="90"  y="254" class="xs" style="fill:#8a5314">未命中：3 个新 + 第 M-1 个重算</text>
 
   <!-- 拼接 -->
   <path d="M372,212 L372,250 L400,250 L400,286" stroke="#556461" class="brk" marker-end="url(#p-ar)"/>
   <text x="410" y="256" class="xs">KV 只接在最后一个命中的 token（第 M-1 个）之后</text>
 
-  <!-- 注意力 -->
-  <rect x="96" y="290" width="60" height="184" rx="5" fill="#dff0e1" stroke="#407c4c" stroke-width="2.4"/>
-  <rect x="96" y="342" width="60" height="132" rx="5" fill="#f2e3cf" stroke="#a7651c" stroke-width="2.4"/>
-  <text x="126" y="318" class="xs" text-anchor="middle">已缓存 KV</text>
-  <text x="126" y="376" class="xs" text-anchor="middle">新算 KV</text>
+  <!-- 注意力：只有 M-2 可直接复用，M-1 起都要重算 -->
+  <rect x="96" y="292" width="60" height="30" rx="5" fill="#dff0e1" stroke="#407c4c" stroke-width="2.4"/>
+  <rect x="96" y="322" width="60" height="152" rx="5" fill="#f2e3cf" stroke="#a7651c" stroke-width="2.4"/>
+  <text x="126" y="311" font-size="13" text-anchor="middle">已缓存</text>
+  <text x="126" y="400" class="xs" text-anchor="middle">新算 KV</text>
 
   <g fill="#2d3a38" font-size="15.0">
     <text x="22" y="308">第 M-2</text>
@@ -77,16 +77,15 @@
     <text x="22" y="428">第 M+2</text>
   </g>
 
-  <path d="M176,322 L330,322" stroke="#407c4c" stroke-width="2.2" fill="none" marker-end="url(#p-ar)"/>
-  <path d="M176,350 L330,350" stroke="#407c4c" stroke-width="2.2" fill="none" marker-end="url(#p-ar)"/>
-  <path d="M176,380 L330,380" stroke="#a7651c" stroke-width="2.2" fill="none" marker-end="url(#p-ar)"/>
-  <path d="M176,408 L330,408" stroke="#a7651c" stroke-width="2.2" fill="none" marker-end="url(#p-ar)"/>
-  <path d="M176,436 L330,436" stroke="#a7651c" stroke-width="2.2" fill="none" marker-end="url(#p-ar)"/>
+  <path d="M176,308 L330,308" stroke="#407c4c" stroke-width="2.2" fill="none" marker-end="url(#p-ar)"/>
+  <path d="M176,336 L330,336" stroke="#a7651c" stroke-width="2.2" fill="none" marker-end="url(#p-ar)"/>
+  <path d="M176,368 L330,368" stroke="#a7651c" stroke-width="2.2" fill="none" marker-end="url(#p-ar)"/>
+  <path d="M176,398 L330,398" stroke="#a7651c" stroke-width="2.2" fill="none" marker-end="url(#p-ar)"/>
+  <path d="M176,428 L330,428" stroke="#a7651c" stroke-width="2.2" fill="none" marker-end="url(#p-ar)"/>
 
-  <rect x="336" y="306" width="34" height="64" rx="4" fill="#ffffff" stroke="#556461" stroke-width="2.4"/>
-  <text x="353" y="296" class="xs" text-anchor="middle">Q</text>
-  <path d="M370,322 L560,322" stroke="#556461" stroke-width="2" fill="none" marker-end="url(#p-ar)"/>
-  <path d="M370,350 L560,350" stroke="#556461" stroke-width="2" fill="none" marker-end="url(#p-ar)"/>
+  <rect x="336" y="292" width="34" height="182" rx="4" fill="#ffffff" stroke="#556461" stroke-width="2.4"/>
+  <text x="353" y="284" class="xs" text-anchor="middle">Q</text>
+  <path d="M370,330 L560,330" stroke="#556461" stroke-width="2" fill="none" marker-end="url(#p-ar)"/>
 
   <!-- 收益 -->
   <text x="410" y="312" class="xs">注意力要做两件事：</text>

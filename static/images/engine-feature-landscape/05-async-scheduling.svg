@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" width="100%" style="height:auto" role="img">
   <title>同步调度与异步调度：CPU 准备下一批与 NPU 计算是否重叠</title>
   <style><![CDATA[
-    text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",sans-serif; font-size: 20px; fill: #172829; }
+    svg { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",sans-serif; font-size: 20px; fill: #172829; }
     .s   { font-size: 16px; fill: #556461; }
     .xs  { font-size: 15px; fill: #2d3a38; }
     .sc  { font-size: 18px; font-weight: 600; fill: #1a2a29; }
@@ -24,30 +24,30 @@
   <text x="24" y="144" class="row">CPU</text>
   <text x="24" y="200" class="row">NPU</text>
 
-  <!-- 同步：CPU 准备 B0..B2 -->
+  <!-- 同步：CPU 准备 B0..B2，每批准备完立刻计算 -->
   <g>
-    <rect x="90"  y="126" width="96" height="26" rx="3" fill="#5d4aa0"/>
-    <text x="138" y="144" class="lab" text-anchor="middle">准备 B0</text>
-    <rect x="266" y="126" width="96" height="26" rx="3" fill="#5d4aa0"/>
-    <text x="314" y="144" class="lab" text-anchor="middle">准备 B1</text>
-    <rect x="442" y="126" width="96" height="26" rx="3" fill="#5d4aa0"/>
-    <text x="490" y="144" class="lab" text-anchor="middle">准备 B2</text>
+    <rect x="90"  y="126" width="72" height="26" rx="3" fill="#5d4aa0"/>
+    <text x="126" y="144" class="lab" text-anchor="middle">准备 B0</text>
+    <rect x="298" y="126" width="72" height="26" rx="3" fill="#5d4aa0"/>
+    <text x="334" y="144" class="lab" text-anchor="middle">准备 B1</text>
+    <rect x="506" y="126" width="72" height="26" rx="3" fill="#5d4aa0"/>
+    <text x="542" y="144" class="lab" text-anchor="middle">准备 B2</text>
   </g>
 
   <!-- 同步：NPU 计算，紧跟其后 -->
   <g>
-    <rect x="186" y="182" width="176" height="32" rx="3" fill="#3f5b7a"/>
-    <text x="274" y="203" class="lab" text-anchor="middle">计算 B0</text>
-    <rect x="362" y="182" width="176" height="32" rx="3" fill="#3f5b7a"/>
-    <text x="450" y="203" class="lab" text-anchor="middle">计算 B1</text>
-    <rect x="538" y="182" width="176" height="32" rx="3" fill="#3f5b7a"/>
-    <text x="626" y="203" class="lab" text-anchor="middle">计算 B2</text>
+    <rect x="162" y="182" width="136" height="32" rx="3" fill="#3f5b7a"/>
+    <text x="230" y="203" class="lab" text-anchor="middle">计算 B0</text>
+    <rect x="370" y="182" width="136" height="32" rx="3" fill="#3f5b7a"/>
+    <text x="438" y="203" class="lab" text-anchor="middle">计算 B1</text>
+    <rect x="578" y="182" width="136" height="32" rx="3" fill="#3f5b7a"/>
+    <text x="646" y="203" class="lab" text-anchor="middle">计算 B2</text>
   </g>
   <!-- 同步段：热路径标记 -->
   <path d="M90,232 L714,232" stroke="#a7651c" stroke-width="2"/>
   <path d="M90,226 L90,238" stroke="#a7651c" stroke-width="2"/>
   <path d="M714,226 L714,238" stroke="#a7651c" stroke-width="2"/>
-  <text x="90" y="252" class="xs" fill="#8a5314">总时长 = 准备 + 计算，逐批累加</text>
+  <text x="90" y="252" class="xs" style="fill:#8a5314">总时长 = 准备 + 计算，逐批累加</text>
 
   <!-- ============ 异步调度 ============ -->
   <text x="24" y="296" class="sc">异步调度</text>
@@ -56,27 +56,29 @@
   <text x="24" y="336" class="row">CPU</text>
   <text x="24" y="392" class="row">NPU</text>
 
-  <!-- 异步：CPU 准备 B1 落在 B0 计算期间，准备 B2 落在 B1 计算期间 -->
+  <!-- 异步：准备 B1 完整落在计算 B0 期间，准备 B2 完整落在计算 B1 期间 -->
   <g>
-    <rect x="250" y="318" width="96" height="26" rx="3" fill="#a7651c"/>
-    <text x="298" y="336" class="lab" text-anchor="middle">准备 B1</text>
-    <rect x="426" y="318" width="96" height="26" rx="3" fill="#a7651c"/>
-    <text x="474" y="336" class="lab" text-anchor="middle">准备 B2</text>
+    <rect x="130" y="318" width="96" height="26" rx="3" fill="#a7651c"/>
+    <text x="178" y="336" class="lab" text-anchor="middle">准备 B1</text>
+    <rect x="338" y="318" width="96" height="26" rx="3" fill="#a7651c"/>
+    <text x="386" y="336" class="lab" text-anchor="middle">准备 B2</text>
   </g>
 
   <!-- 异步：NPU 计算铺满，没有空档 -->
   <g>
-    <rect x="90"  y="374" width="176" height="32" rx="3" fill="#3f5b7a"/>
-    <text x="178" y="395" class="lab" text-anchor="middle">计算 B0</text>
-    <rect x="266" y="374" width="176" height="32" rx="3" fill="#3f5b7a"/>
-    <text x="354" y="395" class="lab" text-anchor="middle">计算 B1</text>
-    <rect x="442" y="374" width="176" height="32" rx="3" fill="#3f5b7a"/>
-    <text x="530" y="395" class="lab" text-anchor="middle">计算 B2</text>
+    <rect x="90"  y="374" width="208" height="32" rx="3" fill="#3f5b7a"/>
+    <text x="194" y="395" class="lab" text-anchor="middle">计算 B0</text>
+    <rect x="298" y="374" width="208" height="32" rx="3" fill="#3f5b7a"/>
+    <text x="402" y="395" class="lab" text-anchor="middle">计算 B1</text>
+    <rect x="506" y="374" width="208" height="32" rx="3" fill="#3f5b7a"/>
+    <text x="610" y="395" class="lab" text-anchor="middle">计算 B2</text>
   </g>
-  <!-- 对齐虚线：准备 B1 与计算 B0 重叠 -->
-  <path d="M250,344 L250,374" stroke="#b6c1bd" stroke-width="1.4" stroke-dasharray="3 3"/>
-  <path d="M426,344 L426,374" stroke="#b6c1bd" stroke-width="1.4" stroke-dasharray="3 3"/>
-  <text x="90" y="424" class="xs" fill="#2f7c70">NPU 不再等 CPU：总时长由计算决定</text>
+  <!-- 对齐虚线：标出准备块完整落在对应计算块内 -->
+  <path d="M130,344 L130,374" stroke="#b6c1bd" stroke-width="1.4" stroke-dasharray="3 3"/>
+  <path d="M226,344 L226,374" stroke="#b6c1bd" stroke-width="1.4" stroke-dasharray="3 3"/>
+  <path d="M338,344 L338,374" stroke="#b6c1bd" stroke-width="1.4" stroke-dasharray="3 3"/>
+  <path d="M434,344 L434,374" stroke="#b6c1bd" stroke-width="1.4" stroke-dasharray="3 3"/>
+  <text x="90" y="424" class="xs" style="fill:#2f7c70">NPU 不再等 CPU：总时长由计算决定</text>
 
   <!-- ============ 图例 ============ -->
   <g>
