@@ -176,6 +176,7 @@ img { max-width: 100%; display: block; }
 .article-body :not(pre) > code { background: #e9ede6; color: #34534b; border-radius: .25rem; padding: .15em .34em; font: .89em var(--mono); }
 .article-body pre { max-width: 100%; overflow-x: auto; margin: 0; padding: 1.05rem 1.25rem; border-radius: 7px; background: var(--dark); color: #e7eee6; font: .9rem/1.75 var(--mono); }
 .article-body pre code { font: inherit; }
+.article-body .katex-display { overflow-x: auto; overflow-y: hidden; padding: .2rem 0; }
 .article-body table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: .95rem; }
 .article-body th, .article-body td { border: 1px solid var(--rule); padding: .43rem .75rem; text-align: left; }
 .article-body th { background: var(--tint); }
