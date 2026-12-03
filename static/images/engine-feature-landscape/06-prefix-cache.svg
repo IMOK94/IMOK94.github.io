@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" width="100%" style="height:auto" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 510" width="100%" style="height:auto" role="img">
   <title>前缀命中时复用已算好的 KV，并接在最后一个命中 token 之后</title>
   <style><![CDATA[
     svg { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",sans-serif; font-size: 20px; fill: #172829; }
@@ -14,7 +14,7 @@
     <marker id="p-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto"><path d="M0,0.8 L9.5,5 L0,9.2 z" fill="#556461"/></marker>
   </defs>
 
-  <rect x="0" y="0" width="760" height="480" fill="#fbfcfa"/>
+  <rect x="0" y="0" width="760" height="510" fill="#fbfcfa"/>
   <text x="26" y="40">前缀缓存：命中后只算后半截</text>
   <text x="26" y="66" class="s">token 只是占位示意，实际以块为单位匹配</text>
 
@@ -95,5 +95,5 @@
   <text x="424" y="426" class="xs">显存：命中部分不重复存，但长期占缓存块</text>
   <text x="424" y="450" class="xs">收益：省掉约 M 个 token 的 prefill</text>
 
-  <text x="26" y="472" class="xs">注意：第一个 token 看不到自己，所以只复用前 M-1 个位置的 KV，最后一个命中 token 要和后面一起重算。</text>
+  <text x="26" y="500" class="xs">注意：第一个 token 看不到自己，所以只复用前 M-1 个位置的 KV，最后一个命中 token 要和后面一起重算。</text>
 </svg>

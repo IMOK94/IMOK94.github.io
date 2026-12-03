@@ -46,7 +46,7 @@
   <rect x="410" y="166" width="122" height="44" rx="5" fill="#dddedd" stroke="#9aa5a1" stroke-width="2"/>
   <text x="471" y="193" class="xs" text-anchor="middle" style="fill:#3a4744">HBM KV 池</text>
   <rect x="410" y="218" width="122" height="56" rx="5" fill="#efe7d6" stroke="#b08a65" stroke-width="2"/>
-  <text x="471" y="242" class="xs" text-anchor="middle" style="fill:#5a4423">DRAM（主机内存）</text>
+  <text x="471" y="242" class="xs" text-anchor="middle" style="fill:#5a4423">DRAM（内存）</text>
   <text x="471" y="262" class="xs" text-anchor="middle" style="fill:#6d5530">可回读</text>
 
   <rect x="586" y="132" width="130" height="156" rx="8" fill="#ffffff" stroke="#8a9793" stroke-width="2.2"/>

@@ -9,7 +9,7 @@
     .arrow { stroke-width: 3.2; fill: none; }
     .edge { stroke-width: 2.2; fill: none; }
     .node { stroke-width: 2.8; }
-    .leaf { font-size: 15px; fill: #24312f; }
+    .leaf { font-size: 13px; fill: #24312f; }
   ]]></style>
   <defs>
     <marker id="e-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto"><path d="M0,0.8 L9.5,5 L0,9.2 z" fill="#556461"/></marker>
