@@ -9,7 +9,7 @@ type = 'skill'
   skill = 'vllm-ascend-pr-reviewer'
 +++
 
-> v0.1：以 SGLang PR Reviewer 的 Invariant / Evidence / Scope 骨架为底，换成 vllm-ascend 特有的三处硬约束——上游契约、双分支与双版本、Patch 生命周期。
+> v0.1：以 Invariant / Evidence / Scope 为骨架，叠加 vllm-ascend 特有的三处硬约束——上游契约、双分支与双版本、Patch 生命周期。
 
 ## 目标与边界
 
