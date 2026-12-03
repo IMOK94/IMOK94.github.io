@@ -14,7 +14,7 @@
     <marker id="l-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto"><path d="M0,0.8 L9.5,5 L0,9.2 z" fill="#556461"/></marker>
   </defs>
   <rect x="0" y="0" width="760" height="480" fill="#fbfcfa"/>
-  <text x="26" y="40">热点专家：复制一份，挪到别的卡上</text>
+  <text x="26" y="40">EPLB：把热点专家复制一份，挪到别的卡上</text>
   <text x="26" y="66" class="s">示意：每张卡两个专家，共 4 张卡；E3 收到的 token 远多于其他专家</text>
 
   <!-- 左：失衡 -->

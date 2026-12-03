@@ -60,7 +60,7 @@ decode 有一个特点值得先记住：一步算出来的激活很小，但权�
 
 为什么能消除抢占，把两段放在一起就清楚了。Prefill 是一大块连续算力，一波长输入进来，正在 decode 的请求全被挤到后面，ITL（相邻 token 的间隔时间）出现毛刺，严重时像卡住。分开以后，两段各走各的队列。
 
-代价是明确的：两段之间得真把 KV 搬过去。KV 的大小跟模型层数、注意力维度和上下文长度有关，长上下文下可以到几十 GB 量级，这段传输值不值得，取决于互联带宽和两边的配比。配比做不好，分离反而多出一段等 KV 的时间——原表把"最优配比"和收益写在同一句里，是有意为之。
+代价是明确的：两段之间得真把 KV 搬过去。KV 的大小跟模型层数、注意力维度、上下文长度和 KV 精度都有关，长上下文下单个请求的 KV 就能到 GB 量级，这段传输值不值得，取决于互联带宽和两边的配比。配比做不好，分离反而多出一段等 KV 的时间——原表把"最优配比"和收益写在同一句里，说的就是这件事。
 
 ### 请求级负载均衡（DPLB）
 
@@ -116,13 +116,13 @@ decode 有一个特点值得先记住：一步算出来的激活很小，但权�
 
 把不同实例的 KV 从单卡 HBM 解耦，纳入共享缓存服务，扩展到 DRAM、SSD 或跨节点共享。收益写得很克制："提高 Cache 命中率，降低整体推理集群的算力消耗和硬件成本，但需搬运 KV；池化本身不压缩设备上的单份 KV。"
 
-后半句是它和 KV 量化的分界线。池化扩大的是**命中范围**：以前只能命中同一实例 HBM 里的前缀，现在可以命中别的实例、别的节点的；而单份 KV 在设备上占多少字节，池化一点没少。SGLang 的 HiCache 把这件事做成了三级：HBM 作 L1、主机内存作 L2、存储后端作 L3，L1/L2 属于单实例，L3 才在集群内共享。
+后半句是它和 KV 量化的分界线。池化扩大的是**命中范围**：以前只能命中同一实例 HBM 里的前缀，现在可以命中别的实例、别的节点的；而单份 KV 在设备上占多少字节，池化一点没少。SGLang 的 HiCache 把这件事做成了三级：GPU 显存作 L1、主机内存作 L2、分布式存储作 L3；L1 和 L2 对每个推理实例私有（文档原话：L2 是 node-local 且 instance-private，同节点两个实例也不互相读），只有 L3 在集群内共享（[HiCache 设计文档](https://github.com/sgl-project/sglang/blob/main/docs/docs/advanced_features/hicache_design.mdx)）。
 
 ![左侧只有 HBM 缓存，命中不跨实例；右侧 KV 池化到 DRAM 和共享存储，命中可跨实例](/images/engine-feature-landscape/07-kv-tiering.svg)
 
 *图 7：命中范围与搬运的取舍。每多一层缓存，就多一次搬运要算进延迟。*
 
-所以启用前要算的不只是"命中率提高了多少"，还有"每次命中要搬多少字节、从哪搬到哪"。几十 GB 的 KV 从远端存储拉回来，可能比重新算一遍还慢；小规模、短上下文、前缀变化明显的负载，池化基本没有收益。
+所以启用前要算的不只是"命中率提高了多少"，还有"每次命中要搬多少字节、从哪搬到哪"。一个请求的 KV 从远端存储拉回来，可能比重新算一遍还慢；小规模、短上下文、前缀变化明显的负载，池化基本没有收益。
 
 ## 多卡层：权重怎么摊到多卡
 
@@ -136,7 +136,7 @@ decode 有一个特点值得先记住：一步算出来的激活很小，但权�
 
 把同一层的大矩阵拆给多张卡一起计算，再通信汇总结果。收益是"分摊单卡权重，可支持更大模型；计算变快的收益可能被卡间通信抵消"，显存"↓"，时延"↓"。
 
-这个表述很准确。TP 的通信是固定的 AllReduce：按元素个数乘以卡数增长，而且发生在每一层、每一步。TP 变大，单卡上的计算时间理论上缩短，但通信量随卡数增加，还要看卡间是不是高带宽互联。所以 TP 通常限制在同一台机器内，跨机更多用 PP 或 EP。
+TP 的通信是固定的 AllReduce：按元素个数乘以卡数增长，而且发生在每一层、每一步。TP 变大，单卡上的计算时间理论上缩短，但通信量随卡数增加，还要看卡间是不是高带宽互联。所以 TP 通常限制在同一台机器内，跨机更多用 PP 或 EP。
 
 ### 数据并行（DP）
 
@@ -168,9 +168,9 @@ MoE 的显存问题很好理解：总参数很大，但一个 token 只激活其
 
 这两个特性经常被放在一起，因为它们的名字几乎对称，但切的东西不一样。
 
-**Prefill 上下文并行（PCP）**：长输入按序列拆给多张卡协同处理，缩短完整输入读完前的计算等待，收益是"长输入更易缩短 TTFT；KV 布局需结合具体实现"。它切的是**这次新增的 token**。SGLang 的 PCP 文档给了两种切法：zigzag 把每次新增的 token 切成 2C 块，第 r 个 rank 拿第 r 块和第 2C-1-r 块，用"前段便宜、后段贵"的配对平衡因果注意力的工作量；interleave 则让 rank r 拿索引 r, r+C, r+2C……交错分配。两者都要让每张卡看到完整的因果历史，所以在 KV 一侧要做 AllGather。
+**Prefill 上下文并行（PCP）**：长输入按序列拆给多张卡协同处理，缩短完整输入读完前的计算等待，收益是"长输入更易缩短 TTFT；KV 布局需结合具体实现"。它切的是**这次新增的 token**。SGLang 的 PCP 文档给了两种切法：zigzag 把每次新增的 token 切成 2C 块，第 r 个 rank 拿第 r 块和第 2C-1-r 块，用"前段便宜、后段贵"的配对平衡因果注意力的工作量；interleave 则让 rank r 拿索引 r, r+C, r+2C……交错分配。两者都要让每张卡看到完整的因果历史，所以在 KV 一侧要做 AllGather。（[Prefill CP 文档](https://github.com/sgl-project/sglang/blob/main/docs/docs/advanced_features/prefill_cp.mdx) 原文："split each request's newly extended tokens into `2C` contiguous blocks. Rank `r` receives block `r` and block `2C - 1 - r`"）
 
-**Decode 上下文并行（DCP）**：对 KV Cache 做序列切分，分到不同卡存放，生成新 token 时协同读取并完成注意力。收益是"减少单卡 KV 和冗余存储，支持更长上下文，提升吞吐；需计入通信开销"。它切的是**已有的 KV**。SGLang 的做法是按位置交错：DCP 大小为 c 时，位置 p 归 rank (p mod c)，每张卡约存 1/c。代价是每张卡只看得到一截上下文，算出的注意力结果是部分的，需要把部分输出和 LSE 合并才能得到精确结果，默认走一次打包的 All-to-All。
+**Decode 上下文并行（DCP）**：对 KV Cache 做序列切分，分到不同卡存放，生成新 token 时协同读取并完成注意力。收益是"减少单卡 KV 和冗余存储，支持更长上下文，提升吞吐；需计入通信开销"。它切的是**已有的 KV**。SGLang 的做法是按位置交错：DCP 大小为 c 时，位置 p 归 rank (p mod c)，每张卡约存 1/c。代价是每张卡只看得到一截上下文，算出的注意力结果是部分的，需要把部分输出和 LSE 合并才能得到精确结果，默认走一次打包的 All-to-All。（[DCP 文档](https://github.com/sgl-project/sglang/blob/main/docs/docs/advanced_features/dcp.mdx) 原文："With DCP size `c`, rank `r` owns position `p` when `p mod c = r`… returns a partial output and log-sum-exp (LSE), exchanges both in one packed all-to-all"）
 
 放一起看，分工很清楚：PCP 缩短"输入读完"的时间，DCP 扩大"能装下"的上下文；前者调 TTFT，后者调吞吐和上下文上限。
 
@@ -196,13 +196,17 @@ MoE 的显存问题很好理解：总参数很大，但一个 token 只激活其
 
 逐个比对过去，假设 d1…dj 都对、d(j+1) 被拒。这时**第 j+1 组 logits 已经算出来了**——它本来是给 d(j+1) 做检验用的，而现在直接拿它采样一个新 token，就得到了本轮额外"白拿"的那个。d(j+1) 之后的位置全部作废，因为它们的计算都以被拒的猜测为输入。所以**接受 j 个草稿，推进 j+1 个 token**，上限是 k+1。
 
-注意这里有个容易混淆的地方：j=0（第一个草稿就被拒）时仍然推进 1 个 token，也就是那个赠送 token，不是 0 个。SGLang 的指标 `spec_accept_length = completion_tokens / verify_ct` 算的就是这个含赠送 token 的平均推进数。
+注意这里有个容易混淆的地方：j=0（第一个草稿就被拒）时仍然推进 1 个 token，也就是那个赠送 token，不是 0 个。SGLang 用 `spec_accept_length = completion_tokens / verify_ct` 统计平均推进数，源码注释写明这个值包含赠送 token（[`spec_decoding_metrics.py`](https://github.com/sgl-project/sglang/blob/main/python/sglang/srt/speculative/spec_decoding_metrics.py)：`# accept_length: completion_tokens / verify_ct (includes bonus token).`）；同处的 `spec_accept_rate` 则不含赠送，是 `num_correct_drafts / num_proposed_drafts`。两个指标别混着用。
 
 ![草稿提出四个候选，目标模型一次验证，第一个正确、第二个被拒并额外得到一个赠送 token，剩下的作废](/images/engine-feature-landscape/11-specdecode.svg)
 
 *图 11：一轮投机解码。k=4、只有 d1 正确时，本轮推进 2 个 token（1 个正确的草稿 + 1 个赠送）。*
 
-几种草稿方式的区别在"草稿从哪来"。DeepSeek-V3 的 MTP 是随模型一起训练的：一个接近完整 Transformer 层的附加结构（`enorm`、`hnorm`、`eh_proj` 加一层 attention/MLP，共享 embedding 与输出头），官方权重文档给出的数字是 1 个模块、11.5B 独立参数、激活 2.4B——这是额外的显存。EAGLE 系列用单独的草稿模型，SGLang 文档把 EAGLE-3 标为速度与质量的首选，EAGLE-2 作为兼容性更广的默认；DFlash 是"线性块验证"的草稿模型；DSpark 和 DFlash 同属 SGLang 的 DFlash 家族，草稿侧走 Markov head；vLLM 里 DeepSeek 的 MTP 层也做了单独处理（草稿步单独算 indexer、跨迭代复用 top-k）。
+几种草稿方式的区别在"草稿从哪来"。
+
+DeepSeek-V3 的 MTP 是随模型一起训练的：官方权重文档写明，开源权重里含 **1 个 MTP 模块**，结构上是一个独立的 Transformer 层（`enorm`、`hnorm`、`eh_proj` 加 attention/MLP），embedding 与输出头跟主模型共享；参数量是 **11.5B 独立参数**（不含共享的 0.9B embedding 和 0.9B head），激活 **2.4B**——这部分是额外显存（[`README_WEIGHTS.md`](https://github.com/deepseek-ai/DeepSeek-V3/blob/main/README_WEIGHTS.md)）。
+
+EAGLE 系列用单独的草稿模型。SGLang 文档的建议是：追求速度/质量用 **EAGLE-3**（`--speculative-algorithm EAGLE3`），要兼容性广用 **EAGLE-2**（`--speculative-algorithm EAGLE`）。文档把投机解码选项列为 EAGLE-2/EAGLE-3、MTP、UNO、DFLASH、经典草稿模型和 NGRAM 变体；其中 DFLASH 与 DSPARK 同属 DFlash 家族（原文 "the DFlash family (`DFLASH` and `DSPARK`"），DSpark 的草稿走 Markov 采样（源码里有 `dspark_markov_walk.cuh`）（[投机解码文档](https://github.com/sgl-project/sglang/blob/main/docs/docs/advanced_features/speculative_decoding.mdx)）。
 
 收益和代价是解耦的：收益取决于**接受长度**，代价是草稿与验证两部分的额外计算和显存。接受长度低的时候，一轮推进得不比不投机多，但验证开销一分没少。
 
@@ -228,7 +232,7 @@ MoE 的显存问题很好理解：总参数很大，但一个 token 只激活其
 
 原表的含义：用较少的比特保存权重，部分方案也降低激活精度，再用匹配的低精度算子计算。收益是"减少权重内存与数据搬运；加速依赖硬件和算子，需要验证精度是否受损"。
 
-放到 decode 的坐标图上看就很好理解：权重是每步都要完整读一遍的那块，压缩它直接减少访存。但这不是白拿的——"加速依赖硬件和算子"说明两件事要同时成立：硬件有对应的低精度计算单元，算子库真的用上了。否则权重是省了，换算回高精度反而多一道开销。DeepSeek-V3 的开源权重就是一个具体例子：FP8（e4m3）、128×128 分块缩放，激活用 dynamic per-token 量化。
+放到 decode 的坐标图上看就很好理解：权重是每步都要完整读一遍的那块，压缩它直接减少访存。但这不是白拿的——"加速依赖硬件和算子"说明两件事要同时成立：硬件有对应的低精度计算单元，算子库真的用上了。否则权重是省了，换算回高精度反而多一道开销。DeepSeek-V3 的开源权重就是一个具体例子：`quantization_config` 里 `fmt` 是 `e4m3`、`weight_block_size` 是 `[128, 128]`、`activation_scheme` 是 `dynamic`（[`README_WEIGHTS.md`](https://github.com/deepseek-ai/DeepSeek-V3/blob/main/README_WEIGHTS.md)）。
 
 ### 低精度通信
 
@@ -244,7 +248,7 @@ MoE 的显存问题很好理解：总参数很大，但一个 token 只激活其
 
 静态按预先统计布置专家；动态持续观察专家热度，并周期性调整专家分布。收益是"缓解所有卡等待热点专家的问题；采用冗余专家时增加权重，迁移也有开销"。
 
-DeepSeek 开源的 EPLB 把这个算法写成了可复现的实现：采用冗余专家策略，复制高负载的专家，再启发式地把副本打包到各 GPU。策略有两种——节点数能整除专家组数时用分层策略，利用 DeepSeek-V3 的 group-limited routing，先把专家组均衡地放到节点上，再在节点内复制，最后打包到 GPU；否则用全局策略，不看分组，全局复制。前者适合 EP 较小、偏 prefill 的场景，后者适合 EP 较大、偏 decode 的场景。
+DeepSeek 开源的 EPLB 把这个算法写成了可复现的实现：采用冗余专家策略，复制高负载的专家，再启发式地把副本打包到各 GPU。策略有两种——节点数能整除专家组数时用分层策略，利用 DeepSeek-V3 的 group-limited routing，先把专家组均衡地放到节点上，再在节点内复制，最后打包到 GPU；否则用全局策略，不看分组，全局复制。文档明确了两者的适用场景：分层策略用于 prefill 阶段配较小的 EP，全局策略用于 decode 阶段配较大的 EP（[EPLB README](https://github.com/deepseek-ai/EPLB/blob/main/README.md)）。
 
 ![左边 E3 热点专家压在一张卡上导致其他卡等待；右边复制 E3 并挪到其他卡后各卡耗时接近](/images/engine-feature-landscape/10-eplb.svg)
 
