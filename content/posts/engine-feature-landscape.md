@@ -180,9 +180,9 @@ MoE 的显存问题很好理解：总参数很大，但一个 token 只激活其
 
 ### 序列并行与融合（Sequence Parallelism）
 
-序列并行是这个概念下最常被引用的一种实现：将 AllReduce（全员汇总）拆分为 ReduceScatter（分散归约）和 AllGather（全量收集）两部分，把部分中间激活按序列分摊，结合量化和通信计算融合，减少搬运与计算量。括号里的 FlashComm1 是 DeepSeek 发布的一个公开实现，专门讲"TP 通信里的 AllReduce 可以拆成 ReduceScatter + AllGather"这件事。
+序列并行的核心动作是：将 AllReduce（全员汇总）拆分为 ReduceScatter（分散归约）和 AllGather（全量收集）两部分，把部分中间激活按序列分摊，减少搬运与计算量。
 
-为什么拆了反而少？下面这一步是并行策略里的标准分解，属于公开的通用推理。一个 MLP 层在 TP 下的常见写法是 `Y = AllReduce( GeLU(X*W1) W2 )`：W1 按列切成 h/N，W2 按行切成 h/N。改写成两段后，第一段 `Z = ReduceScatter( GeLU(X*W1) )` 把激活按序列压回 S/N 行，第二段 `Y = AllGather( Z*W2 )` 再算出全量结果。中间激活就从 S 行降到 S/N 行。
+为什么拆了反而少？一个 MLP 层在 TP 下的常见写法是 `Y = AllReduce( GeLU(X*W1) W2 )`：W1 按列切成 h/N，W2 按行切成 h/N。改写成两段后，第一段 `Z = ReduceScatter( GeLU(X*W1) )` 把激活按序列压回 S/N 行，第二段 `Y = AllGather( Z*W2 )` 再算出全量结果。中间激活就从 S 行降到 S/N 行。
 
 ![写法 A 一次 AllReduce，中间激活是全量 S 行；写法 B 拆成 ReduceScatter 加 AllGather，中间激活降到 S/N 行](/images/engine-feature-landscape/12-sp-split.svg)
 
@@ -190,7 +190,15 @@ MoE 的显存问题很好理解：总参数很大，但一个 token 只激活其
 
 收益要看两件事：网络能不能把 AllReduce 便宜地拆成两步，以及中间激活原本占多少。这层收益具体是减少部分重复激活、消除冗余计算、减少通信量，显存占用同样会降。
 
-vLLM-Ascend 上的 SP 分两条路径，对应两类模型：**SP MoE** 针对 MoE 模型——attention 的 `o_proj` 以一次 TP all-reduce 结尾，导致输入在每个 TP rank 上都是全量副本，直接喂给专家会在 EP 下重复算、重复通信；SP MoE 让专家输入按序列分片，在 MoE 输出边界再还原布局。**Dense SP** 针对没有专家可切的稠密模型，把整个 decoder stack 的 hidden states 和 residual 在层间保持序列分片，attention 前 all-gather 全序列、输出投影 reduce-scatter 回分片，稠密 MLP 也做同样的 all-gather/reduce-scatter 配对——每次 TP all-reduce 就被拆成了 reduce-scatter + all-gather 一对，从而压低 prefill 的通信延迟（[Sequence Parallelism 文档](https://github.com/vllm-project/vllm-ascend/blob/main/docs/source/user_guide/feature_guide/sequence_parallelism.md)）。
+vLLM-Ascend 上的 SP 分两条路径，对应两类模型，两者都由同一个开关 `--additional-config '{"enable_flashcomm1": true}'` 打开。
+
+**SP MoE** 针对 MoE 模型：attention 的 `o_proj` 以一次 TP all-reduce 结尾，输入在每个 TP rank 上都是全量副本，直接喂给专家会在 EP 下重复算、重复通信；SP MoE 让专家输入按序列分片，在 MoE 输出边界再还原布局。它的启用条件是 `tensor_parallel_size > 1` 且设了 `enable_expert_parallel`。
+
+**Dense SP** 针对没有专家可切的稠密模型（目前是 Qwen3.5 dense 系列）：把整个 decoder stack 的 hidden states 和 residual 在层间保持序列分片，attention 前 all-gather 全序列、输出投影 reduce-scatter 回分片，稠密 MLP 也做同样的配对。
+
+两者有一个容易忽略的区别：**Dense SP 不会消除任何重复计算**，每个 rank 仍然跑全 token 的 GEMM。它的收益机制是另一件事——每层的 TP all-reduce 变成 reduce-scatter + all-gather 一对，**通信总量并没有减少**，缩小的是 elementwise 工作和层间激活：RMSNorm 和 residual add 只在 rank 本地的 token 分片上跑，层间激活按 TP 倍数 shrinking。所以 Dense SP 的收益比 SP MoE 温和得多，而且高度依赖负载：它瞄准的是 prefill 偏重的场景，**decode 为主、小 batch 的服务可能收效甚微甚至小幅倒退**（每层集合通信次数翻倍，加上按 TP 对齐的 batch padding），这种负载下应当保持关闭。
+
+另外两个约束：Dense SP 要求 `pipeline_parallel_size == 1`，PP 和 LoRA 部署仍走默认 all-reduce 布局；想要更大收益需要把行并行 GEMM 与 reduce-scatter 融合（如 `fuse_gemm_comms`），并且要先在目标硬件上验证（[Sequence Parallelism 文档](https://github.com/vllm-project/vllm-ascend/blob/main/docs/source/user_guide/feature_guide/sequence_parallelism.md)）。
 
 ## 投机解码：每轮推进几个 token
 
@@ -285,7 +293,7 @@ DPLB 和服务化一节的入口路由是同一个东西，只是放在两个不
 | 流水线并行 | 单请求时延 ↑ | ↓ | 层间 | 单卡权重与层 KV | 流水线气泡 |
 | Prefill 上下文并行 | TTFT ↓ | KV 侧需汇总，视实现 | prefill | 长输入的 TTFT | KV 侧 AllGather |
 | Decode 上下文并行 | 吞吐 ↑ | ↓（降到 1/c） | decode 注意力 | 单卡 KV 容量 | 部分结果合并的通信 |
-| 序列并行 | 通信量 ↓，时延视网络 | ↓ | 每层通信 | 中间激活与通信量 | 依赖网络与算子支持 |
+| 序列并行 | 时延 ↓（prefill 为主） | ↓ | 每层通信 | 中间激活与 elementwise 工作 | 通信总量不变；decode 小 batch 可能倒退 |
 | 图模式（ACL Graph） | TPOT ↓ | ↑ | 算子下发 | decode 调度开销 | 额外缓冲与预热 |
 | 多流重叠 | 时延 ↓ | ↑ | 算子间 | 串行等待 | 中间结果峰值 |
 | 权重/激活量化 | 时延 ↓（访存） | ↓ | 访存 | 权重读取量与内存 | 硬件与算子依赖，精度风险 |
