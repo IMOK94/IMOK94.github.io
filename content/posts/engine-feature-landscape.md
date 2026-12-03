@@ -116,7 +116,9 @@ decode 有一个特点值得先记住：一步算出来的激活很小，但权�
 
 把不同实例的 KV 从单卡 HBM 解耦，纳入共享缓存服务，扩展到 DRAM、SSD 或跨节点共享。收益写得很克制："提高 Cache 命中率，降低整体推理集群的算力消耗和硬件成本，但需搬运 KV；池化本身不压缩设备上的单份 KV。"
 
-后半句是它和 KV 量化的分界线。池化扩大的是**命中范围**：以前只能命中同一实例 HBM 里的前缀，现在可以命中别的实例、别的节点的；而单份 KV 在设备上占多少字节，池化一点没少。SGLang 的 HiCache 把这件事做成了三级：GPU 显存作 L1、主机内存作 L2、分布式存储作 L3；L1 和 L2 对每个推理实例私有（文档原话：L2 是 node-local 且 instance-private，同节点两个实例也不互相读），只有 L3 在集群内共享（[HiCache 设计文档](https://github.com/sgl-project/sglang/blob/main/docs/docs/advanced_features/hicache_design.mdx)）。
+后半句是它和 KV 量化的分界线。池化扩大的是**命中范围**：以前只能命中同一实例 HBM 里的前缀，现在可以命中别的实例、别的节点的；而单份 KV 在设备上占多少字节，池化一点没少。
+
+vLLM-Ascend 里的对应特性是 **KV Cache Pool（Ascend Store）**：通过 `AscendStoreConnector` 把 KV 写到外部存储后端（Mooncake / Memcache / Yuanrong），与 PD 分离架构配合，实现跨实例的 KV 共享复用；同一套框架下还有 KV Cache CPU Offload，把不活跃的 KV 块从 NPU 下放到 CPU 内存，NPU 侧未命中而 CPU 上有数据时再异步搬回。两者解决的都是"KV 放在哪"，不是"单份 KV 多大"（[KV Cache Pool 文档](https://github.com/vllm-project/vllm-ascend/blob/main/docs/source/user_guide/feature_guide/kv_cache_pool_ascend_store.md)、[KV Cache CPU Offload 文档](https://github.com/vllm-project/vllm-ascend/blob/main/docs/source/user_guide/feature_guide/kv_cache_cpu_offload.md)）。
 
 ![左侧只有 HBM 缓存，命中不跨实例；右侧 KV 池化到 DRAM 和共享存储，命中可跨实例](/images/engine-feature-landscape/07-kv-tiering.svg)
 
@@ -168,9 +170,11 @@ MoE 的显存问题很好理解：总参数很大，但一个 token 只激活其
 
 这两个特性经常被放在一起，因为它们的名字几乎对称，但切的东西不一样。
 
-**Prefill 上下文并行（PCP）**：长输入按序列拆给多张卡协同处理，缩短完整输入读完前的计算等待，收益是"长输入更易缩短 TTFT；KV 布局需结合具体实现"。它切的是**这次新增的 token**。SGLang 的 PCP 文档给了两种切法：zigzag 把每次新增的 token 切成 2C 块，第 r 个 rank 拿第 r 块和第 2C-1-r 块，用"前段便宜、后段贵"的配对平衡因果注意力的工作量；interleave 则让 rank r 拿索引 r, r+C, r+2C……交错分配。两者都要让每张卡看到完整的因果历史，所以在 KV 一侧要做 AllGather。（[Prefill CP 文档](https://github.com/sgl-project/sglang/blob/main/docs/docs/advanced_features/prefill_cp.mdx) 原文："split each request's newly extended tokens into `2C` contiguous blocks. Rank `r` receives block `r` and block `2C - 1 - r`"）
+**Prefill 上下文并行（PCP）**：长输入按序列拆给多张卡协同处理，缩短完整输入读完前的计算等待，收益是"长输入更易缩短 TTFT；KV 布局需结合具体实现"。它切的是**这次新增的 token**。在 vLLM-Ascend 里由 `--prefill-context-parallel-size` 控制，每个 rank 算序列的一段；要注意它**额外增加 rank**：`world_size_with_pcp = prefill_context_parallel_size × original_world_size`，这是它和 DCP 拉开差距的地方——DCP 复用已有的 TP/PCP 组内 rank，PCP 是实打实多要卡（[Context Parallel 文档](https://github.com/vllm-project/vllm-ascend/blob/main/docs/source/user_guide/feature_guide/context_parallel.md)）。
 
-**Decode 上下文并行（DCP）**：对 KV Cache 做序列切分，分到不同卡存放，生成新 token 时协同读取并完成注意力。收益是"减少单卡 KV 和冗余存储，支持更长上下文，提升吞吐；需计入通信开销"。它切的是**已有的 KV**。SGLang 的做法是按位置交错：DCP 大小为 c 时，位置 p 归 rank (p mod c)，每张卡约存 1/c。代价是每张卡只看得到一截上下文，算出的注意力结果是部分的，需要把部分输出和 LSE 合并才能得到精确结果，默认走一次打包的 All-to-All。（[DCP 文档](https://github.com/sgl-project/sglang/blob/main/docs/docs/advanced_features/dcp.mdx) 原文："With DCP size `c`, rank `r` owns position `p` when `p mod c = r`… returns a partial output and log-sum-exp (LSE), exchanges both in one packed all-to-all"）
+**Decode 上下文并行（DCP）**：对 KV Cache 做序列切分，分到不同卡存放，生成新 token 时协同读取并完成注意力。收益是"减少单卡 KV 和冗余存储，支持更长上下文，提升吞吐；需计入通信开销"。它切的是**已有的 KV**。由 `--decode-context-parallel-size` 控制，切分单位是 KV cache，因此每张卡只看到一截上下文，注意力结果需要合并。
+
+这里有一个 vLLM-Ascend 特有的边界值得单独记：**GQA 模型的 DCP 支持已被移除**，GQA 草稿模型在目标 DCP 下保持原生 TP 切分；DCP 目前完整支持的是 MLA 和 SFA 两类注意力后端（[文档中的 warning](https://github.com/vllm-project/vllm-ascend/blob/main/docs/source/user_guide/feature_guide/context_parallel.md)）。所以"要不要开 DCP"的第一问不是上下文多长，而是**模型用的是哪种注意力**。
 
 放一起看，分工很清楚：PCP 缩短"输入读完"的时间，DCP 扩大"能装下"的上下文；前者调 TTFT，后者调吞吐和上下文上限。
 
@@ -186,6 +190,8 @@ MoE 的显存问题很好理解：总参数很大，但一个 token 只激活其
 
 收益要看两件事：网络能不能把 AllReduce 便宜地拆成两步，以及中间激活原本占多少。这层收益具体是减少部分重复激活、消除冗余计算、减少通信量，显存占用同样会降。
 
+vLLM-Ascend 上的 SP 分两条路径，对应两类模型：**SP MoE** 针对 MoE 模型——attention 的 `o_proj` 以一次 TP all-reduce 结尾，导致输入在每个 TP rank 上都是全量副本，直接喂给专家会在 EP 下重复算、重复通信；SP MoE 让专家输入按序列分片，在 MoE 输出边界再还原布局。**Dense SP** 针对没有专家可切的稠密模型，把整个 decoder stack 的 hidden states 和 residual 在层间保持序列分片，attention 前 all-gather 全序列、输出投影 reduce-scatter 回分片，稠密 MLP 也做同样的 all-gather/reduce-scatter 配对——每次 TP all-reduce 就被拆成了 reduce-scatter + all-gather 一对，从而压低 prefill 的通信延迟（[Sequence Parallelism 文档](https://github.com/vllm-project/vllm-ascend/blob/main/docs/source/user_guide/feature_guide/sequence_parallelism.md)）。
+
 ## 投机解码：每轮推进几个 token
 
 投机解码不属于某一层，它改的是"一步生成几个 token"。
@@ -196,7 +202,9 @@ MoE 的显存问题很好理解：总参数很大，但一个 token 只激活其
 
 逐个比对过去，假设 d1…dj 都对、d(j+1) 被拒。这时**第 j+1 组 logits 已经算出来了**——它本来是给 d(j+1) 做检验用的，而现在直接拿它采样一个新 token，就得到了本轮额外"白拿"的那个。d(j+1) 之后的位置全部作废，因为它们的计算都以被拒的猜测为输入。所以**接受 j 个草稿，推进 j+1 个 token**，上限是 k+1。
 
-注意这里有个容易混淆的地方：j=0（第一个草稿就被拒）时仍然推进 1 个 token，也就是那个赠送 token，不是 0 个。SGLang 用 `spec_accept_length = completion_tokens / verify_ct` 统计平均推进数，源码注释写明这个值包含赠送 token（[`spec_decoding_metrics.py`](https://github.com/sgl-project/sglang/blob/main/python/sglang/srt/speculative/spec_decoding_metrics.py)：`# accept_length: completion_tokens / verify_ct (includes bonus token).`）；同处的 `spec_accept_rate` 则不含赠送，是 `num_correct_drafts / num_proposed_drafts`。两个指标别混着用。
+注意这里有个容易混淆的地方：j=0（第一个草稿就被拒）时仍然推进 1 个 token，也就是那个赠送 token，不是 0 个。所以要衡量效果时，得看清指标算不算这个赠送 token——"每轮推进的 token 数"含赠送，"正确草稿占比"不含，两个数不能直接比。
+
+vLLM-Ascend 的投机解码走 **proposer-verifier** 架构：草稿侧在 `vllm_ascend/worker/v2/spec_decode/` 生成 draft token，再由 rejection sampler 对照目标模型输出做接受/拒绝判定，block 验证方式通过 `speculative_config.rejection_sample_method` 配置（[投机解码文档](https://github.com/vllm-project/vllm-ascend/blob/main/docs/source/user_guide/feature_guide/speculative_decoding.md)）。
 
 ![草稿提出四个候选，目标模型一次验证，第一个正确、第二个被拒并额外得到一个赠送 token，剩下的作废](/images/engine-feature-landscape/11-specdecode.svg)
 
@@ -206,7 +214,7 @@ MoE 的显存问题很好理解：总参数很大，但一个 token 只激活其
 
 DeepSeek-V3 的 MTP 是随模型一起训练的：官方权重文档写明，开源权重里含 **1 个 MTP 模块**，结构上是一个独立的 Transformer 层（`enorm`、`hnorm`、`eh_proj` 加 attention/MLP），embedding 与输出头跟主模型共享；参数量是 **11.5B 独立参数**（不含共享的 0.9B embedding 和 0.9B head），激活 **2.4B**——这部分是额外显存（[`README_WEIGHTS.md`](https://github.com/deepseek-ai/DeepSeek-V3/blob/main/README_WEIGHTS.md)）。
 
-EAGLE 系列用单独的草稿模型。SGLang 文档的建议是：追求速度/质量用 **EAGLE-3**（`--speculative-algorithm EAGLE3`），要兼容性广用 **EAGLE-2**（`--speculative-algorithm EAGLE`）。文档把投机解码选项列为 EAGLE-2/EAGLE-3、MTP、UNO、DFLASH、经典草稿模型和 NGRAM 变体；其中 DFLASH 与 DSPARK 同属 DFlash 家族（原文 "the DFlash family (`DFLASH` and `DSPARK`"），DSpark 的草稿走 Markov 采样（源码里有 `dspark_markov_walk.cuh`）（[投机解码文档](https://github.com/sgl-project/sglang/blob/main/docs/docs/advanced_features/speculative_decoding.mdx)）。
+vLLM-Ascend 把可选的投机解码方法列成了一张表，覆盖了上面这几类：`ngram`（从 prompt 里匹配 n-gram）、`medusa`（嵌在目标模型里的多头）、`eagle` / `eagle3`（EAGLE 系列草稿模型）、`mtp`（共享 embedding 头的多 token 预测）、`dflash`（基于块扩散的并行草稿）、`dspark`（半自回归块式草稿，配一个顺序 Markov logit-bias 头）、`draft_model`（通用外部草稿模型）。统一通过 `speculative_config.method` 选择，每轮草稿数由 `speculative_config.num_speculative_tokens` 指定（[投机解码文档](https://github.com/vllm-project/vllm-ascend/blob/main/docs/source/user_guide/feature_guide/speculative_decoding.md)）。
 
 收益和代价是解耦的：收益取决于**接受长度**，代价是草稿与验证两部分的额外计算和显存。接受长度低的时候，一轮推进得不比不投机多，但验证开销一分没少。
 
@@ -256,6 +264,8 @@ DeepSeek 开源的 EPLB 把这个算法写成了可复现的实现：采用冗�
 
 代价也在这张图里：多一份专家权重就多一份显存，迁移本身还会打断正在算的请求。这两点都是冗余专家策略的固有开销，不是配置没调好。
 
+vLLM-Ascend 的 EPLB 复用上游 vLLM 的 controller、load window 与重排生命周期，文档给的门槛很具体：P 节点输入短于 1024 token 时不建议开；D 节点每 die 专家数超过 8（950DT 产品上超过 16）、或每 die 负载低于 128 token 时也不建议开——这些情况下均衡收益抵不过重排开销，每 die 约 8 个专家时收益和开销可能相当，要以实测为准（[EPLB 文档](https://github.com/vllm-project/vllm-ascend/blob/main/docs/source/user_guide/feature_guide/expert_parallelism_load_balancer.md)）。所以 EPLB 不是"开了就有收益"的开关，它有自己的适用区间。
+
 ### 请求级：DPLB
 
 DPLB 和服务化一节的入口路由是同一个东西，只是放在两个不同的视角下说：服务化一节把它当作"请求怎么进来"的入口路由，这里把它放在负载均衡里讲。两处强调的侧重点不同——前者强调根据排队长度、请求长度、KV 余量分配，后者强调减少实例之间的过载差异，并明确"不减少单请求所需 KV"。合起来就是它的边界：它改变请求落到哪里，不改变请求本身要占多少显存。
@@ -300,4 +310,4 @@ DPLB 和服务化一节的入口路由是同一个东西，只是放在两个不
 
 文章里的图都按示意重画，标了"示意"的图不代表任何实测数值；图 6 的切分比例是示意，不是某张卡的真实占用。
 
-文中涉及具体实现的部分，出处都直接给在对应段落里，指向实际读到的公开文档或源码位置：SGLang 的 PCP / DCP / HiCache / 投机解码文档与 `spec_decoding_metrics.py`，DeepSeek 的 EPLB README 与 V3 权重说明。这些内容随版本变化，引用以写作时的 `main` 分支为准；其余没有标出处的判断是通用机制推演，不是某个引擎的实现事实。
+文中涉及具体实现的部分，出处都直接给在对应段落里，指向实际读到的公开文档或源码位置：vLLM-Ascend 的 Context Parallel / Sequence Parallelism / KV Cache Pool / KV Cache CPU Offload / 投机解码 / EPLB / 图模式文档，DeepSeek 的 EPLB README 与 V3 权重说明。这些内容随版本变化（文中引用的 vLLM-Ascend 行为以 v0.23.0 及之后的文档为准），其余没有标出处的判断是通用机制推演，不是某个引擎的实现事实。
