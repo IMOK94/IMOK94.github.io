@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" width="1000" height="470" font-family="'Noto Sans SC','Microsoft YaHei',system-ui,sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#4b5563"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#b91c1c"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="470" fill="#ffffff"/>
+
+  <text x="30" y="34" font-size="17" font-weight="700" fill="#111827">(a) 期望趋势：并发升高，吞吐先升后趋平台，队列保持低位</text>
+  <text x="530" y="34" font-size="17" font-weight="700" fill="#111827">(b) 该栈实测示意：吞吐在甜点处达峰后回落，队列指数上升</text>
+
+  <!-- (a) axes -->
+  <line x1="90" y1="240" x2="460" y2="240" stroke="#4b5563" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="90" y1="240" x2="90" y2="70" stroke="#4b5563" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="240" y="268" font-size="12.5" fill="#374151" text-anchor="middle">并发（in-flight streams）→</text>
+  <text x="60" y="160" font-size="12.5" fill="#374151" text-anchor="middle" transform="rotate(-90 60 160)">吞吐 →</text>
+  <g font-size="11.5" fill="#6b7280">
+    <text x="90" y="258" text-anchor="middle">1</text>
+    <text x="190" y="258" text-anchor="middle">2</text>
+    <text x="290" y="258" text-anchor="middle">4</text>
+    <text x="400" y="258" text-anchor="middle">6</text>
+  </g>
+
+  <path d="M 90 238 C 150 205 210 168 290 152 C 340 143 400 138 440 134" fill="none" stroke="#2563eb" stroke-width="2.6"/>
+  <path d="M 90 239 L 190 238 L 290 236 L 400 234" fill="none" stroke="#16a34a" stroke-width="2.2" stroke-dasharray="6 4"/>
+  <g font-size="12" fill="#1f2937">
+    <rect x="120" y="84" width="12" height="4" fill="#2563eb"/>
+    <text x="140" y="91">聚合吞吐</text>
+    <rect x="120" y="104" width="12" height="4" fill="#16a34a"/>
+    <text x="140" y="111">等待队列深度（低位）</text>
+  </g>
+  <text x="290" y="292" font-size="11.5" fill="#6b7280" text-anchor="middle">平台区：继续加并发，吞吐几乎不再增长</text>
+
+  <!-- (b) axes -->
+  <line x1="590" y1="240" x2="960" y2="240" stroke="#4b5563" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="590" y1="240" x2="590" y2="70" stroke="#4b5563" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="590" y1="240" x2="590" y2="240" />
+  <text x="780" y="268" font-size="12.5" fill="#374151" text-anchor="middle">并发（in-flight streams）→</text>
+  <text x="558" y="160" font-size="12.5" fill="#374151" text-anchor="middle" transform="rotate(-90 558 160)">吞吐 / 队列 →</text>
+  <g font-size="11.5" fill="#6b7280">
+    <text x="600" y="258" text-anchor="middle">1</text>
+    <text x="690" y="258" text-anchor="middle">2</text>
+    <text x="790" y="258" text-anchor="middle">4</text>
+    <text x="900" y="258" text-anchor="middle">6</text>
+  </g>
+
+  <path d="M 600 236 C 650 200 700 176 790 160 C 840 168 870 196 900 232" fill="none" stroke="#b91c1c" stroke-width="2.6"/>
+  <path d="M 600 239 L 700 238 L 790 236 C 840 226 870 190 900 122" fill="none" stroke="#ea580c" stroke-width="2.4" stroke-dasharray="6 4"/>
+  <g font-size="12" fill="#1f2937">
+    <rect x="616" y="84" width="12" height="4" fill="#b91c1c"/>
+    <text x="636" y="91">聚合吞吐：非单调</text>
+    <rect x="616" y="104" width="12" height="4" fill="#ea580c"/>
+    <text x="636" y="111">等待队列深度：饱和后爆发</text>
+  </g>
+  <text x="790" y="152" font-size="11.5" fill="#b91c1c" text-anchor="middle">甜点 ≈ 并发 4</text>
+  <text x="906" y="300" font-size="11.5" fill="#b91c1c" text-anchor="middle">并发 6：吞吐回落</text>
+
+  <!-- bottom note -->
+  <rect x="90" y="330" width="860" height="106" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="110" y="356" font-size="13" font-weight="700" fill="#991b1b">读图要点</text>
+  <text x="110" y="380" font-size="12.5" fill="#7f1d1d">· 该形态来自论文 2607.08215 在昇腾 910 上对 vLLM-Ascend 的观测：并发越过甜点后，队列积压、解析/超时报错上升，聚合吞吐反而下降。</text>
+  <text x="110" y="402" font-size="12.5" fill="#7f1d1d">· 这是示意趋势图，纵轴无数值刻度；论文正文只给出“峰值约在并发 4”与“并发 6 时单流吞吐下降约 5 倍”等定性/同比描述。</text>
+  <text x="110" y="424" font-size="12.5" fill="#7f1d1d">· 工程含义：不要按 CUDA 上的容量直觉放大并发；应以真实流量压测确定甜点，并配合外部 watchdog 与就绪超时。</text>
+</svg>
