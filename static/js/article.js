@@ -145,6 +145,7 @@
     var originX = 0;
     var originY = 0;
     var lastFocus = null;
+    var pressTarget = null;
     var pointers = new Map();
     var pinchStartDistance = 0;
     var pinchStartScale = 1;
@@ -152,10 +153,24 @@
     var MAX_SCALE = 6;
     var STEP = 1.5;
 
+    function canPan() {
+      return scale > 1 ||
+        lbImage.offsetWidth * scale > lbStage.clientWidth + 1 ||
+        lbImage.offsetHeight * scale > lbStage.clientHeight + 1;
+    }
+
+    function clampOffsets() {
+      var maxX = Math.max(0, (lbImage.offsetWidth * scale - lbStage.clientWidth) / 2);
+      var maxY = Math.max(0, (lbImage.offsetHeight * scale - lbStage.clientHeight) / 2);
+      offsetX = Math.min(maxX, Math.max(-maxX, offsetX));
+      offsetY = Math.min(maxY, Math.max(-maxY, offsetY));
+    }
+
     function applyTransform(animate) {
+      clampOffsets();
       lbImage.style.transition = animate && !reduceMotion ? "transform .16s ease" : "none";
       lbImage.style.transform = "translate(" + offsetX + "px," + offsetY + "px) scale(" + scale + ")";
-      lbImage.style.cursor = scale > 1 ? "grab" : "zoom-in";
+      lbImage.style.cursor = canPan() ? "grab" : "zoom-in";
     }
 
     function setScale(next, animate) {
@@ -223,12 +238,12 @@
       setScale(scale * Math.exp(-event.deltaY * 0.0015), false);
     }, { passive: false });
 
-    lbStage.addEventListener("click", function (event) {
+    lbStage.addEventListener("click", function () {
       if (dragged) {
         dragged = false;
         return;
       }
-      if (event.target !== lbImage) closeLightbox();
+      if (pressTarget !== lbImage) closeLightbox();
     });
 
     lbStage.addEventListener("dblclick", function (event) {
@@ -243,6 +258,7 @@
     }
 
     lbStage.addEventListener("pointerdown", function (event) {
+      pressTarget = event.target;
       pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
       if (lbStage.setPointerCapture) {
         try { lbStage.setPointerCapture(event.pointerId); } catch (error) { /* 忽略无效指针 */ }
@@ -254,7 +270,7 @@
         pinchStartScale = scale;
         return;
       }
-      if (scale <= 1 || event.button !== 0) return;
+      if (!canPan() || event.button !== 0) return;
       dragging = true;
       dragged = false;
       dragStartX = event.clientX;
@@ -286,7 +302,7 @@
       if (pointers.size < 2) pinchStartDistance = 0;
       if (!dragging) return;
       dragging = false;
-      lbImage.style.cursor = scale > 1 ? "grab" : "zoom-in";
+      lbImage.style.cursor = canPan() ? "grab" : "zoom-in";
       if (lbStage.releasePointerCapture) {
         try { lbStage.releasePointerCapture(event.pointerId); } catch (error) { /* 忽略无效指针 */ }
       }
