@@ -4,7 +4,7 @@
   <channel>
     <title>IMOK94 的工程手记</title>
     <link>{{ site.Home.Permalink }}</link>
-    <description>配置格式、静态博客与发布流程。</description>
+    <description>AI Infra 推理、模型结构与推理引擎的中文技术笔记。</description>
     <language>zh-CN</language>
     {{ with .OutputFormats.Get "RSS" }}<atom:link href="{{ .Permalink }}" rel="self" type="application/rss+xml" />{{ end }}
     {{ range $posts }}
