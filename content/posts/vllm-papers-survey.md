@@ -7,7 +7,7 @@ math = true
 
 [params]
   topic = 'AI Infra 推理基础'
-  readingOrder = 4
+  readingOrder = 3
 +++
 
 调研时间 2026-12-04。范围是 arXiv 与已发表会议论文，检索走 arXiv export API 加论文 HTML 正文，没有用网页搜索接口。文中数字都标了出处论文和实验条件；摘要与正文没写清的地方直接标“未核实”或“仅示意”。

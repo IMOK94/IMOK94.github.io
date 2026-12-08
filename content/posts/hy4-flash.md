@@ -6,8 +6,8 @@ draft = false
 math = true
 
 [params]
-  topic = 'AI Infra 推理基础'
-  readingOrder = 2
+  topic = '模型结构'
+  readingOrder = 1
 +++
 
 

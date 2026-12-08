@@ -2,7 +2,7 @@
 title = '从 git push 到 GitHub Pages'
 date = '2026-11-30T09:10:00+08:00'
 description = '跟着仓库里的工作流，从一次推送追到生成的 HTML，再定位线上文章没有更新的原因。'
-draft = false
+draft = true
 
 [params]
   topic = '博客搭建'

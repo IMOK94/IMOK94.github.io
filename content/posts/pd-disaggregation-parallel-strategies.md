@@ -7,7 +7,7 @@ math = true
 
 [params]
   topic = 'AI Infra 推理基础'
-  readingOrder = 3
+  readingOrder = 2
 +++
 
 在大模型推理的 **PD 分离（Prefill-Decode Disaggregation）** 场景下，P 和 D 阶段由于计算特点、显存需求、通信开销以及性能优化目标不同，适合采用不同的并行策略。

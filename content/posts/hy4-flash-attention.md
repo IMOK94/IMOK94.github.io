@@ -6,8 +6,8 @@ draft = false
 math = true
 
 [params]
-  topic = 'AI Infra 推理基础'
-  readingOrder = 5
+  topic = '模型结构'
+  readingOrder = 3
 +++
 
 HY4-Flash 的注意力改动，一句话概括是：把 HY4 每层都做的 Gated DSA，拆成两种视野交替——12 层负责在全历史里找相关片段，30 层只看最近 512 个 Token。累计注意力访问范围因此降到 HY4 的约 25%。

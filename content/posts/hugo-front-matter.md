@@ -2,7 +2,7 @@
 title = '用 Hugo 写第一篇文章'
 date = '2026-11-30T09:00:00+08:00'
 description = '从一个 Markdown 文件开始，用两次本地预览确认文章何时会出现在站点上。'
-draft = false
+draft = true
 
 [params]
   topic = '博客搭建'
