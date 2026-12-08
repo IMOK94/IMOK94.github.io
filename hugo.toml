@@ -14,3 +14,4 @@ disableKinds = ['taxonomy', 'term']
   enable = true
   [markup.goldmark.extensions.passthrough.delimiters]
     block = [['$$', '$$'], ['\[', '\]']]
+    inline = [['$', '$'], ['\(', '\)']]
