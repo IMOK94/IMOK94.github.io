@@ -291,9 +291,8 @@ html[data-theme="dark"] .reading-progress span { background: linear-gradient(90d
 body.lightbox-open { overflow: hidden; }
 .lightbox {
   position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column;
-  background: rgba(248, 249, 246, .88); backdrop-filter: blur(6px);
+  background: transparent;
 }
-html[data-theme="dark"] .lightbox { background: rgba(15, 23, 22, .9); }
 .lightbox-toolbar {
   position: absolute; top: clamp(.8rem, 2vw, 1.4rem); right: clamp(.8rem, 2vw, 1.4rem);
   z-index: 2; display: flex; gap: .45rem;
@@ -318,12 +317,14 @@ html[data-theme="dark"] .lightbox { background: rgba(15, 23, 22, .9); }
 }
 .lightbox-caption {
   position: absolute; left: 50%; bottom: clamp(.8rem, 2vw, 1.4rem); transform: translateX(-50%);
-  max-width: min(90vw, 60rem); margin: 0; color: var(--ink);
-  font-size: .86rem; line-height: 1.6; text-align: center;
+  max-width: min(90vw, 60rem); margin: 0; padding: .25rem .7rem;
+  border: 1px solid var(--rule); border-radius: 6px; background: var(--paper);
+  color: var(--ink); font-size: .86rem; line-height: 1.6; text-align: center;
 }
 .lightbox-hint {
   position: absolute; left: clamp(.8rem, 2vw, 1.4rem); bottom: clamp(.8rem, 2vw, 1.4rem);
-  margin: 0; color: var(--muted); font-size: .75rem;
+  margin: 0; padding: .15rem .55rem; border: 1px solid var(--rule); border-radius: 999px;
+  background: var(--paper); color: var(--muted); font-size: .75rem;
 }
 .not-found { min-height: min(65vh, 40rem); }
 
