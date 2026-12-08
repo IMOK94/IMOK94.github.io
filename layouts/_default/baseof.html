@@ -3,11 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#172126">
+  <meta name="theme-color" content="#f8f9f6">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem("theme");
+        var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = stored || (dark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", theme === "dark" ? "#0f1716" : "#f8f9f6");
+      } catch (error) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
   <title>{{ if not .IsHome }}{{ .Title }} · {{ end }}IMOK94 的工程手记</title>
   <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}关于配置格式、静态博客和发布流程的中文技术笔记。{{ end }}">
   <link rel="canonical" href="{{ .Permalink }}">
   <link rel="stylesheet" href="{{ "css/site.css" | relURL }}">
+  <script src="{{ "js/theme.js" | relURL }}" defer></script>
   <link rel="alternate" type="application/rss+xml" title="IMOK94 的工程手记" href="{{ "index.xml" | relURL }}">
   {{ block "extrahead" . }}{{ end }}
 </head>
@@ -24,6 +39,10 @@
         <a href="{{ "posts/" | relURL }}"{{ if eq .Section "posts" }} aria-current="{{ if .IsPage }}location{{ else }}page{{ end }}"{{ end }}>文章</a>
         <a href="{{ "series/" | relURL }}"{{ if eq .Section "series" }} aria-current="page"{{ end }}>阅读路线</a>
         <a href="{{ "skills-notes/" | relURL }}"{{ if eq .Section "skills-notes" }} aria-current="{{ if .IsPage }}location{{ else }}page{{ end }}"{{ end }}>Skills</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换到深色模式" title="切换到深色模式">
+          <span class="theme-icon theme-icon-moon" aria-hidden="true">{{ partial "icon.html" "moon" }}</span>
+          <span class="theme-icon theme-icon-sun" aria-hidden="true">{{ partial "icon.html" "sun" }}</span>
+        </button>
         <a class="github-link" href="https://github.com/IMOK94">{{ partial "icon.html" "github" }}<span>GitHub</span></a>
       </nav>
     </div>
