@@ -101,6 +101,193 @@
     pre.appendChild(button);
   });
 
+  /* 图片放大查看 */
+  var zoomImages = Array.prototype.slice.call(body.querySelectorAll("img")).filter(function (img) {
+    return !img.closest("a") && !img.classList.contains("no-lightbox");
+  });
+
+  if (zoomImages.length) {
+    var lightbox = document.createElement("div");
+    lightbox.className = "lightbox";
+    lightbox.hidden = true;
+    lightbox.setAttribute("role", "dialog");
+    lightbox.setAttribute("aria-modal", "true");
+    lightbox.setAttribute("aria-label", "图片查看");
+    lightbox.innerHTML = [
+      '<div class="lightbox-toolbar">',
+      '<button type="button" data-lightbox-zoom-out aria-label="缩小">−</button>',
+      '<button type="button" data-lightbox-reset aria-label="恢复原始大小">1:1</button>',
+      '<button type="button" data-lightbox-zoom-in aria-label="放大">+</button>',
+      '<button type="button" data-lightbox-close aria-label="关闭图片查看">×</button>',
+      "</div>",
+      '<div class="lightbox-stage" data-lightbox-stage><img data-lightbox-image alt=""></div>',
+      '<p class="lightbox-caption" data-lightbox-caption></p>',
+      '<p class="lightbox-hint">滚轮或点击放大，放大后可拖动</p>',
+    ].join("");
+    document.body.appendChild(lightbox);
+
+    var lbImage = lightbox.querySelector("[data-lightbox-image]");
+    var lbStage = lightbox.querySelector("[data-lightbox-stage]");
+    var lbCaption = lightbox.querySelector("[data-lightbox-caption]");
+    var zoomOut = lightbox.querySelector("[data-lightbox-zoom-out]");
+    var zoomReset = lightbox.querySelector("[data-lightbox-reset]");
+    var zoomIn = lightbox.querySelector("[data-lightbox-zoom-in]");
+    var closeButton = lightbox.querySelector("[data-lightbox-close]");
+    var focusables = [zoomOut, zoomReset, zoomIn, closeButton];
+
+    var scale = 1;
+    var offsetX = 0;
+    var offsetY = 0;
+    var dragging = false;
+    var dragged = false;
+    var dragStartX = 0;
+    var dragStartY = 0;
+    var originX = 0;
+    var originY = 0;
+    var lastFocus = null;
+    var MIN_SCALE = 1;
+    var MAX_SCALE = 6;
+    var STEP = 1.5;
+
+    function applyTransform(animate) {
+      lbImage.style.transition = animate && !reduceMotion ? "transform .16s ease" : "none";
+      lbImage.style.transform = "translate(" + offsetX + "px," + offsetY + "px) scale(" + scale + ")";
+      lbImage.style.cursor = scale > 1 ? "grab" : "zoom-in";
+    }
+
+    function setScale(next, animate) {
+      scale = Math.max(MIN_SCALE, Math.min(MAX_SCALE, next));
+      if (scale === 1) {
+        offsetX = 0;
+        offsetY = 0;
+      }
+      applyTransform(animate);
+    }
+
+    function resetView(animate) {
+      scale = 1;
+      offsetX = 0;
+      offsetY = 0;
+      applyTransform(animate);
+    }
+
+    function openLightbox(img) {
+      lastFocus = document.activeElement;
+      lbImage.src = img.currentSrc || img.src;
+      lbImage.alt = img.alt || "";
+      lbCaption.textContent = img.alt || "";
+      lbCaption.hidden = !img.alt;
+      resetView(false);
+      lightbox.hidden = false;
+      document.body.classList.add("lightbox-open");
+      closeButton.focus();
+    }
+
+    function closeLightbox() {
+      lightbox.hidden = true;
+      document.body.classList.remove("lightbox-open");
+      lbImage.removeAttribute("src");
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+
+    zoomImages.forEach(function (img) {
+      img.classList.add("zoomable-image");
+      img.setAttribute("tabindex", "0");
+      img.setAttribute("role", "button");
+      img.setAttribute("aria-label", "放大查看" + (img.alt ? "：" + img.alt : ""));
+      img.addEventListener("click", function () {
+        openLightbox(img);
+      });
+      img.addEventListener("keydown", function (event) {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openLightbox(img);
+        }
+      });
+    });
+
+    zoomIn.addEventListener("click", function () { setScale(scale * STEP, true); });
+    zoomOut.addEventListener("click", function () { setScale(scale / STEP, true); });
+    zoomReset.addEventListener("click", function () { resetView(true); });
+    closeButton.addEventListener("click", closeLightbox);
+
+    lightbox.addEventListener("click", function (event) {
+      if (event.target === lightbox) closeLightbox();
+    });
+
+    lbStage.addEventListener("wheel", function (event) {
+      event.preventDefault();
+      setScale(scale * Math.exp(-event.deltaY * 0.0015), false);
+    }, { passive: false });
+
+    lbStage.addEventListener("click", function () {
+      if (dragged) {
+        dragged = false;
+        return;
+      }
+      if (scale === 1) setScale(2.5, true);
+    });
+
+    lbStage.addEventListener("pointerdown", function (event) {
+      if (scale <= 1 || event.button !== 0) return;
+      dragging = true;
+      dragged = false;
+      dragStartX = event.clientX;
+      dragStartY = event.clientY;
+      originX = offsetX;
+      originY = offsetY;
+      lbImage.style.cursor = "grabbing";
+      if (lbStage.setPointerCapture) lbStage.setPointerCapture(event.pointerId);
+    });
+
+    lbStage.addEventListener("pointermove", function (event) {
+      if (!dragging) return;
+      var dx = event.clientX - dragStartX;
+      var dy = event.clientY - dragStartY;
+      if (Math.abs(dx) + Math.abs(dy) > 3) dragged = true;
+      offsetX = originX + dx;
+      offsetY = originY + dy;
+      applyTransform(false);
+    });
+
+    function endDrag(event) {
+      if (!dragging) return;
+      dragging = false;
+      lbImage.style.cursor = scale > 1 ? "grab" : "zoom-in";
+      if (lbStage.releasePointerCapture) lbStage.releasePointerCapture(event.pointerId);
+    }
+
+    lbStage.addEventListener("pointerup", endDrag);
+    lbStage.addEventListener("pointercancel", endDrag);
+
+    document.addEventListener("keydown", function (event) {
+      if (lightbox.hidden) return;
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeLightbox();
+      } else if (event.key === "+" || event.key === "=") {
+        event.preventDefault();
+        setScale(scale * STEP, true);
+      } else if (event.key === "-") {
+        event.preventDefault();
+        setScale(scale / STEP, true);
+      } else if (event.key === "0") {
+        event.preventDefault();
+        resetView(true);
+      } else if (event.key === "Tab") {
+        var first = focusables[0];
+        var last = focusables[focusables.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    });
+  }
+
   /* 回到顶部 */
   var topButton = document.createElement("button");
   topButton.type = "button";
