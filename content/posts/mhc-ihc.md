@@ -7,8 +7,8 @@ math = true
 mermaid = true
 
 [params]
-  topic = 'AI Infra 推理基础'
-  readingOrder = 4
+  topic = '模型结构'
+  readingOrder = 2
 +++
 
 ## 一、什么是 mHC 和 iHC？
@@ -279,10 +279,12 @@ alpha.shape = [3]
 
 ```mermaid
 flowchart LR
- subgraph "iHC：8 个映射系数"
+ subgraph ihc["iHC 8 个映射系数"]
+ direction LR
  A[Pre 4] --- B[Post 4]
  end
- subgraph "mHC：24 个映射系数"
+ subgraph mhc["mHC 24 个映射系数"]
+ direction LR
  C[Pre 4] --- D[Post 4] --- E[Res 16]
  end
 ```
