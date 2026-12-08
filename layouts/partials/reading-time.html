@@ -1,0 +1,7 @@
+{{- /* 估算阅读时间：中文按 400 字/分钟，英文与数字按 220 词/分钟。 */ -}}
+{{- $plain := .Plain -}}
+{{- $han := len (findRE `\p{Han}` $plain) -}}
+{{- $latin := len (findRE `[A-Za-z0-9]+` $plain) -}}
+{{- $minutes := add (div (float $han) 400.0) (div (float $latin) 220.0) -}}
+{{- $minutes = math.Max 1.0 (math.Ceil $minutes) -}}
+{{- return (printf "约 %d 分钟" (int $minutes)) -}}

@@ -13,7 +13,7 @@
           <p class="series-description">{{ .description }}</p>
           <ol class="series-list">
             {{ range sort $pages "Params.readingorder" "asc" }}
-              <li><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ with .Description }}<p>{{ . }}</p>{{ end }}</li>
+              <li><a href="{{ .RelPermalink }}">{{ .Title }}</a><span class="series-meta">{{ partial "reading-time.html" . }}</span>{{ with .Description }}<p>{{ . }}</p>{{ end }}</li>
             {{ end }}
           </ol>
         </section>
