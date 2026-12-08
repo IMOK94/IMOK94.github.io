@@ -122,7 +122,7 @@
       "</div>",
       '<div class="lightbox-stage" data-lightbox-stage><img data-lightbox-image alt=""></div>',
       '<p class="lightbox-caption" data-lightbox-caption></p>',
-      '<p class="lightbox-hint">滚轮、点击或双指缩放，放大后可拖动</p>',
+      '<p class="lightbox-hint">双击或双指缩放，放大后可拖动</p>',
     ].join("");
     document.body.appendChild(lightbox);
 
@@ -223,12 +223,18 @@
       setScale(scale * Math.exp(-event.deltaY * 0.0015), false);
     }, { passive: false });
 
-    lbStage.addEventListener("click", function () {
+    lbStage.addEventListener("click", function (event) {
       if (dragged) {
         dragged = false;
         return;
       }
-      if (scale === 1) setScale(2.5, true);
+      if (event.target !== lbImage) closeLightbox();
+    });
+
+    lbStage.addEventListener("dblclick", function (event) {
+      if (event.target !== lbImage) return;
+      event.preventDefault();
+      setScale(scale > 1.05 ? 1 : 2.5, true);
     });
 
     function pointerDistance() {
