@@ -11,7 +11,7 @@ mermaid = true
   readingOrder = 4
 +++
 
-# 一、什么是 mHC 和 iHC？
+## 一、什么是 mHC 和 iHC？
 
 在大模型推理开发中，mHC 和 iHC 都属于 **Hyper-Connections（超连接）机制**，主要用于改进 Transformer 中传统的残差连接（Residual Connection）。
 
@@ -19,7 +19,7 @@ mermaid = true
 
 要理解这两种机制，需要先理解传统残差连接、HC，再理解 mHC 和 iHC。
 
-## 1. 传统残差连接（Residual Connection）
+### 1. 传统残差连接（Residual Connection）
 
 传统 Transformer 中，Attention 和 FFN/MoE 子层通常都具有残差连接。
 
@@ -43,7 +43,7 @@ flowchart TD
 
 传统残差连接可以理解为只有一条主干信息通道，每个子层计算完成后，将计算结果与原始输入相加。
 
-## 2. HC（Hyper-Connections，超连接）
+### 2. HC（Hyper-Connections，超连接）
 
 HC 将传统的单条残差通道扩展为多条残差通道，并通过可学习的映射控制不同通道之间的信息交互。
 
@@ -75,9 +75,9 @@ flowchart TB
 
 mHC 和 iHC 都是在超连接思想基础上发展出来的机制，但对残差通道之间的交互采用了不同的设计。
 
-# 二、mHC 和 iHC 的核心区别
+## 二、mHC 和 iHC 的核心区别
 
-## 1. mHC（Manifold-Constrained Hyper-Connections）
+### 1. mHC（Manifold-Constrained Hyper-Connections）
 
 中文名称：流形约束超连接，由 DeepSeek 提出。
 
@@ -109,7 +109,7 @@ mHC 原始方案使用 Sinkhorn-Knopp 迭代实现这一约束。
 
 这样既允许残差通道之间进行信息交互，又能够限制信号在多层传递过程中出现过度放大。
 
-## 2. iHC（Identity Hyper-Connections）
+### 2. iHC（Identity Hyper-Connections）
 
 中文名称：恒等超连接。
 
@@ -131,7 +131,7 @@ $$x_{l+1}=x_l+H_l^{post}F(H_l^{pre}x_l)$$
 
 需要注意，iHC 并不是完全取消通道之间的信息交互。通过 Pre 阶段的融合以及 Post 阶段的结果分配，不同残差通道仍然可以间接交换信息。
 
-## 3. mHC 与 iHC 结构对比图
+### 3. mHC 与 iHC 结构对比图
 
 ```mermaid
 flowchart TB
@@ -150,7 +150,7 @@ flowchart TB
 
 核心区别在于右侧残差主路径，而不是 Attention 或 MoE 本身
 
-## 4. 两者区别汇总
+### 4. 两者区别汇总
 
 | 对比维度 | mHC | iHC |
 |---|---|---|
@@ -169,11 +169,11 @@ flowchart TB
 
 从推理开发角度来看，iHC 的残差主路径更简单，因此有机会减少计算、访存以及算子下发开销。但整网实际性能仍取决于具体算子实现和硬件。
 
-# 三、HY4 和 HY4-Flash 分别使用哪个？
+## 三、HY4 和 HY4-Flash 分别使用哪个？
 
 根据腾讯混元官方公开的模型文档，**HY4 和 HY4-Flash 均使用 iHC，而不是 mHC，并且均采用 4 条残差通道。**
 
-## 1. 模型结构对比
+### 1. 模型结构对比
 
 | 模型参数 | HY4 | HY4-Flash |
 |---|---|---|
@@ -192,7 +192,7 @@ flowchart TB
 
 HY4-Flash 虽然对 Attention、MoE 和记忆机制进行了较大的修改，但保留了 iHC 残差连接机制。
 
-## 2. iHC 在 HY4 模型结构中的位置
+### 2. iHC 在 HY4 模型结构中的位置
 
 ```mermaid
 flowchart TD
@@ -205,18 +205,18 @@ flowchart TD
 
 因此，iHC 算子优化并不是仅针对 Attention 层，也不是仅针对 MoE 层，而是针对贯穿模型主干的残差连接机制。
 
-# 四、从 Tensor Shape 角度理解 iHC
+## 四、从 Tensor Shape 角度理解 iHC
 
 假设当前推理步骤处理 32 个 Token，即 `T=32`。
 
-## 1. HY4 的 iHC 数据流
+### 1. HY4 的 iHC 数据流
 
 ```mermaid
 flowchart TD
  A[原始多通道 Hidden States：32,4,6144] --> B[iHC Pre：4 条残差通道加权融合] --> C[32,6144] --> D[Attention / MoE：正常的子层计算 32,6144] --> E[iHC Post：分配计算结果并更新原始残差] --> F[输出多通道 Hidden States：32,4,6144]
 ```
 
-## 2. HY4 与 HY4-Flash 的 Shape 对比
+### 2. HY4 与 HY4-Flash 的 Shape 对比
 
 | 计算阶段 | HY4 | HY4-Flash |
 |---|---|---|
@@ -230,7 +230,7 @@ flowchart TD
 
 例如 HY4 的 `[32,4,6144]` 也可能表示为 `[32,24576]`。
 
-## 3. 残差张量的显存开销
+### 3. 残差张量的显存开销
 
 假设残差张量采用 BF16，每个元素占用 2 Bytes。
 
@@ -247,9 +247,9 @@ flowchart TD
 
 这也是为什么 HC、mHC 和 iHC 的算子优化通常比较关注访存开销。
 
-# 五、从推理算子开发角度理解 mHC 和 iHC
+## 五、从推理算子开发角度理解 mHC 和 iHC
 
-## 1. 为什么 iHC 的 alpha Shape 为 [2]，mHC 的 alpha Shape 为 [3]？
+### 1. 为什么 iHC 的 alpha Shape 为 [2]，mHC 的 alpha Shape 为 [3]？
 
 在推理算子适配过程中，你可能会遇到以下参数：
 
@@ -291,7 +291,7 @@ flowchart LR
 
 这也是两种机制在算子输入参数、权重 Shape 和计算流图上可能存在差异的原因。
 
-## 2. HY4 能不能使用 mhcpre 算子？
+### 2. HY4 能不能使用 mhcpre 算子？
 
 **可以考虑复用，但不能直接认为两者完全兼容。**
 
@@ -316,7 +316,7 @@ _mhcpost
 
 在实际进行算子替换时，应当重点检查输入输出 Shape、alpha 参数、残差映射计算逻辑以及精度对齐结果，而不是仅根据算子名称判断。
 
-## 3. 在 Profiling 中主要关注哪些计算？
+### 3. 在 Profiling 中主要关注哪些计算？
 
 | 计算操作 | iHC | mHC | 优化方向 |
 |---|---|---|---|
@@ -331,7 +331,7 @@ _mhcpost
 
 对于 HY4 和 HY4-Flash 的推理性能优化，可以重点关注 iHC Pre/Post 的融合、RMSNorm 融合、中间张量访存以及 Kernel 下发次数。
 
-# 六、如何通过代码确认模型使用的是 iHC 还是 mHC？
+## 六、如何通过代码确认模型使用的是 iHC 还是 mHC？
 
 在 Linux 服务器上，可以先查看模型权重目录下的 `config.json`。
 
@@ -377,7 +377,7 @@ grep -RinE 'ihc|mhc' \
 
 重点查看 `__init__()` 中的参数定义和 `forward()` 中的实际计算流程。
 
-# 七、总结
+## 七、总结
 
 ```mermaid
 flowchart TD
@@ -394,7 +394,7 @@ flowchart TD
 - **HY4 和 HY4-Flash：** 均使用 4 通道 iHC。
 - **算子优化：** iHC 与 mHC 存在部分计算复用的可能，但需要验证算子兼容性。
 
-# 八、官方参考资料
+## 八、官方参考资料
 
 | 资料 | 链接 |
 |---|---|
