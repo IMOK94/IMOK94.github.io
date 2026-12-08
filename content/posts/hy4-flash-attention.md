@@ -1,6 +1,6 @@
 +++
 title = '拆开 HY4-Flash 的混合注意力：从 MLA、Gated DSA 到 IndexPool + SWA'
-date = '2026-12-08T18:00:00+08:00'
+date = '2026-12-08T17:20:00+08:00'
 description = '按张量形状和数据流拆解 HY4-Flash 的注意力改造：MLA 为什么只缓存 576 维，Gated DSA 的三条分支各自做什么，42 层怎样交替 IndexPool 与 SWA，以及 25% 累计访问范围是怎么算出来的。'
 draft = false
 math = true
