@@ -122,7 +122,7 @@
       "</div>",
       '<div class="lightbox-stage" data-lightbox-stage><img data-lightbox-image alt=""></div>',
       '<p class="lightbox-caption" data-lightbox-caption></p>',
-      '<p class="lightbox-hint">双击或双指缩放，放大后可拖动</p>',
+      '<p class="lightbox-hint">滚轮、双击或双指缩放，放大后可拖动</p>',
     ].join("");
     document.body.appendChild(lightbox);
 
@@ -148,7 +148,7 @@
     var pointers = new Map();
     var pinchStartDistance = 0;
     var pinchStartScale = 1;
-    var MIN_SCALE = 1;
+    var MIN_SCALE = 0.5;
     var MAX_SCALE = 6;
     var STEP = 1.5;
 
@@ -160,7 +160,7 @@
 
     function setScale(next, animate) {
       scale = Math.max(MIN_SCALE, Math.min(MAX_SCALE, next));
-      if (scale === 1) {
+      if (scale <= 1) {
         offsetX = 0;
         offsetY = 0;
       }
