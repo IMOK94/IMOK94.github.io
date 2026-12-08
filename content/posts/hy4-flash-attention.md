@@ -56,7 +56,7 @@ $$
 
 其中 $t$ 是当前 Query，$s$ 是历史 Token，$H_I$ 是 Indexer 头数（HY4 为 32），$w_{t,j}$ 是第 $j$ 个头的权重。ReLU 把负相关压到 0，所以这个分数只表达“有多相关”，不表达“有多不相关”。
 
-实现上有两个细节。第一，Indexer 的 Query 会先量化到 FP8，`q_scale`、`softmax_scale` 和 $1/\sqrt{H_I}$ 一起预先乘进 `weights`，kernel 里不再重复缩放。第二，Indexer 的 K 有自己独立的缓存，和 MLA 的 576 维 KV Cache 分开存。这意味着 DSA 省的是正式 attention 的读取量，但 Indexer 自己也占一份显存。
+实现上有两个细节。第一，Indexer 的 Query 由 `q_c` 经 `wq_b` 投影得到，并先量化到 FP8；`q_scale`、`softmax_scale` 和 $1/\sqrt{H_I}$ 一起预先乘进 `weights`，kernel 里不再重复缩放。第二，Indexer 的 K 有自己独立的缓存，和 MLA 的 576 维 KV Cache 分开存。这意味着 DSA 省的是正式 attention 的读取量，但 Indexer 自己也占一份显存。
 
 ### 2.2 Top-K 与 IndexCache
 
@@ -86,7 +86,7 @@ $$
 \mathrm{denom}=\sum_{s\in \mathrm{selected}} e^{score_s-m}+e^{sink-m}
 $$
 
-其中 $m=\max(\max_s score_s, sink)$。如果所有历史 Token 都不重要，模型可以把注意力分给 sink，让输出趋近 0，而不是强行分配给某个不相关的 Token。昇腾上的实现不是直接改 softmax，而是拿到 logsumexp 后乘一个 `sigmoid(lse - sink)`，数学上等价。
+其中 $m=\max(\max_s score_s, sink)$。如果所有历史 Token 都不重要，模型可以把注意力分给 sink，让输出趋近 0，而不是强行分配给某个不相关的 Token。HY4 的 sink 是每个头一个可学习标量；昇腾上的实现不是直接改 softmax，而是拿到 logsumexp 后乘一个 `sigmoid(lse - sink)`，数学上等价。
 
 **Output Gate** 是另一条并行分支：用 `hidden_states` 过一个线性层再取 Sigmoid，得到门控系数，与 attention 输出逐元素相乘。粒度可以是 elementwise（每个特征通道一个门，形状 `[T, 64×256]`），也可以是 headwise（每个头一个门，形状 `[T, 64]`）。注意 gate 的输入是 `hidden_states`，不是 attention 输出，所以它和 attention 是并行计算的，最后才汇合。
 
