@@ -3,15 +3,26 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false},{left:'$',right:'$',display:false}],throwOnError:false});"></script>
 {{ end }}{{ if .Params.mermaid }}
+  <style>
+    .article-body .mermaid-diagram { max-width: 100%; overflow-x: auto; }
+    .article-body .mermaid-diagram svg { display: block; height: auto; }
+  </style>
   <script type="module">
     import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
-    document.querySelectorAll('pre > code.language-mermaid').forEach((code) => {
-      const div = document.createElement('div');
-      div.className = 'mermaid';
-      div.textContent = code.textContent;
-      code.parentElement.replaceWith(div);
-    });
-    mermaid.initialize({ startOnLoad: true, theme: 'neutral' });
+    mermaid.initialize({ startOnLoad: false, theme: 'neutral', flowchart: { useMaxWidth: false } });
+    const sources = Array.from(document.querySelectorAll('pre > code.language-mermaid'));
+    for (const [index, code] of sources.entries()) {
+      const source = code.textContent;
+      const container = document.createElement('div');
+      container.className = 'mermaid-diagram';
+      code.parentElement.replaceWith(container);
+      try {
+        const { svg } = await mermaid.render(`mermaid-diagram-${index}`, source);
+        container.innerHTML = svg;
+      } catch (error) {
+        container.textContent = `Mermaid 渲染失败：${error.message}`;
+      }
+    }
   </script>
 {{ end }}<script src="{{ "js/article.js" | relURL }}" defer></script>{{ end }}
 {{ define "main" }}

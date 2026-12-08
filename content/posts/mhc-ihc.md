@@ -48,11 +48,13 @@ flowchart TD
 HC 将传统的单条残差通道扩展为多条残差通道，并通过可学习的映射控制不同通道之间的信息交互。
 
 ```mermaid
-flowchart TD
+flowchart TB
  subgraph 传统残差连接
+ direction TB
  A[子层] --> B[子层] --> C[子层]
  end
  subgraph HC 超连接
+ direction TB
  D[四条残差通道] --> E[融合与计算] --> F[四条残差通道] --> G[融合与计算] --> H[四条残差通道]
  end
 ```
@@ -132,12 +134,15 @@ $$x_{l+1}=x_l+H_l^{post}F(H_l^{pre}x_l)$$
 ## 3. mHC 与 iHC 结构对比图
 
 ```mermaid
-flowchart TD
+flowchart TB
  subgraph mHC
+ direction TB
  A[4 条残差通道输入] --> B[Pre 通道融合] --> C[Attention 或 MoE] --> D[Post 结果分配] --> E((+)) --> F[4 条残差通道输出]
  A --> G[残差主路径：双随机矩阵混合] --> E
  end
+ F ~~~ H
  subgraph iHC
+ direction TB
  H[4 条残差通道输入] --> I[Pre 通道融合] --> J[Attention 或 MoE] --> K[Post 结果分配] --> L((+)) --> M[4 条残差通道输出]
  H --> N[残差主路径：恒等映射] --> L
  end
@@ -274,10 +279,10 @@ alpha.shape = [3]
 
 ```mermaid
 flowchart LR
- subgraph iHC：8 个映射系数
+ subgraph "iHC：8 个映射系数"
  A[Pre 4] --- B[Post 4]
  end
- subgraph mHC：24 个映射系数
+ subgraph "mHC：24 个映射系数"
  C[Pre 4] --- D[Post 4] --- E[Res 16]
  end
 ```
