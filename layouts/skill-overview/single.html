@@ -1,3 +1,4 @@
+{{ define "extrahead" }}<script src="{{ "js/article.js" | relURL }}" defer></script>{{ end }}
 {{ define "main" }}
   <div class="container page-shell article-shell">
     <a class="text-link back-link" href="{{ "skills-notes/" | relURL }}">全部 Skills</a>
@@ -16,7 +17,7 @@
         </nav>
       </article>
       {{ if findRE "<h2" .Content }}
-        <aside class="article-toc" aria-labelledby="toc-label"><h2 id="toc-label">本页目录</h2>{{ .TableOfContents }}</aside>
+        <aside class="article-toc" data-toc aria-labelledby="toc-label"><h2 id="toc-label">本页目录</h2>{{ .TableOfContents }}</aside>
       {{ end }}
     </div>
   </div>

@@ -122,7 +122,7 @@
       "</div>",
       '<div class="lightbox-stage" data-lightbox-stage><img data-lightbox-image alt=""></div>',
       '<p class="lightbox-caption" data-lightbox-caption></p>',
-      '<p class="lightbox-hint">滚轮或点击放大，放大后可拖动</p>',
+      '<p class="lightbox-hint">滚轮、点击或双指缩放，放大后可拖动</p>',
     ].join("");
     document.body.appendChild(lightbox);
 
@@ -145,6 +145,9 @@
     var originX = 0;
     var originY = 0;
     var lastFocus = null;
+    var pointers = new Map();
+    var pinchStartDistance = 0;
+    var pinchStartScale = 1;
     var MIN_SCALE = 1;
     var MAX_SCALE = 6;
     var STEP = 1.5;
@@ -228,7 +231,23 @@
       if (scale === 1) setScale(2.5, true);
     });
 
+    function pointerDistance() {
+      var points = Array.from(pointers.values());
+      return Math.hypot(points[0].x - points[1].x, points[0].y - points[1].y);
+    }
+
     lbStage.addEventListener("pointerdown", function (event) {
+      pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      if (lbStage.setPointerCapture) {
+        try { lbStage.setPointerCapture(event.pointerId); } catch (error) { /* 忽略无效指针 */ }
+      }
+      if (pointers.size === 2) {
+        dragging = false;
+        dragged = true;
+        pinchStartDistance = pointerDistance();
+        pinchStartScale = scale;
+        return;
+      }
       if (scale <= 1 || event.button !== 0) return;
       dragging = true;
       dragged = false;
@@ -237,10 +256,16 @@
       originX = offsetX;
       originY = offsetY;
       lbImage.style.cursor = "grabbing";
-      if (lbStage.setPointerCapture) lbStage.setPointerCapture(event.pointerId);
     });
 
     lbStage.addEventListener("pointermove", function (event) {
+      if (pointers.has(event.pointerId)) {
+        pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      }
+      if (pointers.size === 2 && pinchStartDistance > 0) {
+        setScale(pinchStartScale * pointerDistance() / pinchStartDistance, false);
+        return;
+      }
       if (!dragging) return;
       var dx = event.clientX - dragStartX;
       var dy = event.clientY - dragStartY;
@@ -251,10 +276,14 @@
     });
 
     function endDrag(event) {
+      pointers.delete(event.pointerId);
+      if (pointers.size < 2) pinchStartDistance = 0;
       if (!dragging) return;
       dragging = false;
       lbImage.style.cursor = scale > 1 ? "grab" : "zoom-in";
-      if (lbStage.releasePointerCapture) lbStage.releasePointerCapture(event.pointerId);
+      if (lbStage.releasePointerCapture) {
+        try { lbStage.releasePointerCapture(event.pointerId); } catch (error) { /* 忽略无效指针 */ }
+      }
     }
 
     lbStage.addEventListener("pointerup", endDrag);
