@@ -44,7 +44,7 @@ MLA 决定“每个 Token 存多少”，DSA 决定“每个 Query 看多少”�
 
 ![Gated DSA 的三条分支](images/02-gated-dsa.png)
 
-*图 2：Indexer 分支负责选 Token，QKV 分支负责算注意力，Gate 分支负责控制输出通过量。*
+*图 2：Indexer 分支负责选 Token，索引写入 IndexCache 供后续层复用；QKV 分支从 KV Cache 取 K/V 算注意力；Gate 分支控制输出通过量。*
 
 ### 2.1 Indexer：轻量打分器
 

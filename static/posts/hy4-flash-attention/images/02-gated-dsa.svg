@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="800" viewBox="0 0 1480 800">
+  <defs>
+    <marker id="ar-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9CA3AF"/>
+    </marker>
+    <marker id="ar-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#FB923C"/>
+    </marker>
+    <marker id="ar-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#60A5FA"/>
+    </marker>
+    <marker id="ar-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#A78BFA"/>
+    </marker>
+    <marker id="ar-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4ADE80"/>
+    </marker>
+  </defs>
+
+  <style>
+    text { font-family: "Microsoft YaHei", "Noto Sans SC", "Segoe UI", sans-serif; }
+    .title { font-size: 30px; font-weight: 700; fill: #1F2937; }
+    .subtitle { font-size: 16px; fill: #6B7280; }
+    .t { font-size: 16px; font-weight: 700; }
+    .s { font-size: 12.5px; fill: #6B7280; }
+    .lbl { font-size: 12px; }
+    .note { font-size: 13px; fill: #6B7280; }
+    .grp { font-size: 13px; fill: #7C3AED; }
+  </style>
+
+  <rect x="0" y="0" width="1480" height="800" fill="#FFFFFF"/>
+
+  <text class="title" x="740" y="44" text-anchor="middle">Gated DSA 的三条分支：选 Token、算注意力、控输出</text>
+  <text class="subtitle" x="740" y="76" text-anchor="middle">QKV 分支负责算，Indexer 分支负责选，Gate 分支负责放行多少</text>
+
+  <!-- Indexer 分支分组（只包住真正按层执行的部分） -->
+  <rect x="400" y="104" width="380" height="100" rx="14" fill="none" stroke="#C4B5FD" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text class="grp" x="410" y="98">Indexer 分支：只在部分层执行（HY4 约 21/78 层）</text>
+
+  <!-- ===== 顶部 Indexer 行 ===== -->
+  <!-- Index-K Cache（独立缓存，不属于按层执行的分支） -->
+  <rect x="204" y="120" width="150" height="64" rx="10" fill="#FFF4E8" stroke="#FDBA74" stroke-width="1.5"/>
+  <text class="t" x="279" y="148" text-anchor="middle" fill="#9A3412">Index-K Cache</text>
+  <text class="s" x="279" y="168" text-anchor="middle">独立 FP8 + scale</text>
+
+  <!-- Lightning Indexer -->
+  <rect x="420" y="120" width="160" height="64" rx="10" fill="#FFF4E8" stroke="#FDBA74" stroke-width="1.5"/>
+  <text class="t" x="500" y="148" text-anchor="middle" fill="#9A3412">Lightning Indexer</text>
+  <text class="s" x="500" y="168" text-anchor="middle">32 个头，轻量打分</text>
+
+  <!-- Top-K -->
+  <rect x="620" y="120" width="140" height="64" rx="10" fill="#FFF4E8" stroke="#FDBA74" stroke-width="1.5"/>
+  <text class="t" x="690" y="148" text-anchor="middle" fill="#9A3412">Top-K = 2048</text>
+  <text class="s" x="690" y="168" text-anchor="middle">输出位置索引</text>
+
+  <!-- IndexCache -->
+  <rect x="800" y="120" width="176" height="64" rx="10" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="1.5"/>
+  <text class="t" x="888" y="148" text-anchor="middle" fill="#1F2937">IndexCache</text>
+  <text class="s" x="888" y="168" text-anchor="middle">int32 索引，跨层共享</text>
+
+  <!-- ===== 左侧输入 ===== -->
+  <rect x="30" y="330" width="150" height="84" rx="10" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="1.5"/>
+  <text class="t" x="105" y="364" text-anchor="middle" fill="#1F2937">hidden_states</text>
+  <text class="s" x="105" y="386" text-anchor="middle">[B, T, 6144]</text>
+
+  <!-- ===== 中部 QKV / 注意力行 ===== -->
+  <!-- MLA 投影 -->
+  <rect x="204" y="330" width="166" height="84" rx="10" fill="#EAF2FE" stroke="#93C5FD" stroke-width="1.5"/>
+  <text class="t" x="287" y="366" text-anchor="middle" fill="#1E40AF">MLA 投影</text>
+  <text class="s" x="287" y="388" text-anchor="middle">q / kv_c / k_pe</text>
+
+  <!-- KV Cache -->
+  <rect x="204" y="470" width="166" height="76" rx="10" fill="#EAF2FE" stroke="#93C5FD" stroke-width="1.5"/>
+  <text class="t" x="287" y="504" text-anchor="middle" fill="#1E40AF">KV Cache</text>
+  <text class="s" x="287" y="524" text-anchor="middle">每层 576 维 = 512 + 64</text>
+
+  <!-- Sparse MLA -->
+  <rect x="800" y="330" width="176" height="84" rx="10" fill="#EAF2FE" stroke="#93C5FD" stroke-width="1.5"/>
+  <text class="t" x="888" y="366" text-anchor="middle" fill="#1E40AF">Sparse MLA</text>
+  <text class="s" x="888" y="388" text-anchor="middle">只对选中的 K/V 做 attention</text>
+
+  <!-- ⊙ -->
+  <rect x="1008" y="347" width="50" height="50" rx="10" fill="#F5EDFF" stroke="#C4B5FD" stroke-width="1.5"/>
+  <text x="1033" y="382" text-anchor="middle" font-size="26" fill="#5B21B6">⊙</text>
+
+  <!-- o_proj -->
+  <rect x="1096" y="330" width="170" height="84" rx="10" fill="#EAF2FE" stroke="#93C5FD" stroke-width="1.5"/>
+  <text class="t" x="1181" y="366" text-anchor="middle" fill="#1E40AF">o_proj</text>
+  <text class="s" x="1181" y="388" text-anchor="middle">→ [B, T, 6144]</text>
+  <text class="s" x="1181" y="442" text-anchor="middle">output [B, T, 6144]</text>
+
+  <!-- ===== 底部 Gate 行 ===== -->
+  <rect x="204" y="640" width="186" height="76" rx="10" fill="#F5EDFF" stroke="#C4B5FD" stroke-width="1.5"/>
+  <text class="t" x="297" y="674" text-anchor="middle" fill="#5B21B6">linear_gate</text>
+  <text class="s" x="297" y="694" text-anchor="middle">Sigmoid 后逐元素 / 逐头</text>
+
+  <!-- ===== 连线 ===== -->
+  <!-- hidden_states 主干：向上给 Indexer 的 Q -->
+  <path d="M105 330 L105 300 L500 300 L500 120" fill="none" stroke="#9CA3AF" stroke-width="2" marker-end="url(#ar-gray)"/>
+  <!-- 主干分支到 Index-K Cache -->
+  <path d="M279 300 L279 184" fill="none" stroke="#9CA3AF" stroke-width="2" marker-end="url(#ar-gray)"/>
+  <circle cx="279" cy="300" r="3.5" fill="#9CA3AF"/>
+
+  <!-- Index-K Cache -> Lightning Indexer -->
+  <path d="M354 152 L420 152" fill="none" stroke="#FB923C" stroke-width="2" marker-end="url(#ar-orange)"/>
+  <!-- Lightning Indexer -> Top-K -->
+  <path d="M580 152 L620 152" fill="none" stroke="#FB923C" stroke-width="2" marker-end="url(#ar-orange)"/>
+  <!-- Top-K -> IndexCache（写） -->
+  <path d="M760 152 L800 152" fill="none" stroke="#FB923C" stroke-width="2" marker-end="url(#ar-orange)"/>
+  <text class="lbl" x="780" y="142" text-anchor="middle" fill="#9A3412">写</text>
+
+  <!-- Top-K -> Sparse MLA（本层现算） -->
+  <path d="M688 184 L688 286 L806 286 L806 330" fill="none" stroke="#FB923C" stroke-width="2" marker-end="url(#ar-orange)"/>
+  <text class="lbl" x="696" y="272" fill="#9A3412">本层现算</text>
+
+  <!-- IndexCache -> Sparse MLA（复用层读取） -->
+  <path d="M888 184 L888 330" fill="none" stroke="#FB923C" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ar-orange)"/>
+  <text class="lbl" x="898" y="250" fill="#9A3412">复用层读取</text>
+
+  <!-- hidden_states -> MLA 投影 -->
+  <path d="M180 372 L204 372" fill="none" stroke="#9CA3AF" stroke-width="2" marker-end="url(#ar-gray)"/>
+
+  <!-- MLA 投影 -> Sparse MLA（Q） -->
+  <path d="M370 372 L800 372" fill="none" stroke="#60A5FA" stroke-width="2" marker-end="url(#ar-blue)"/>
+  <text class="lbl" x="585" y="362" text-anchor="middle" fill="#1E40AF">Q</text>
+
+  <!-- MLA 投影 -> KV Cache（写 kv_c / k_pe） -->
+  <path d="M287 414 L287 470" fill="none" stroke="#60A5FA" stroke-width="2" marker-end="url(#ar-blue)"/>
+  <text class="lbl" x="297" y="448" fill="#1E40AF">kv_c / k_pe</text>
+
+  <!-- KV Cache -> Sparse MLA（gather） -->
+  <path d="M370 508 L700 508 L700 404 L800 404" fill="none" stroke="#60A5FA" stroke-width="2" marker-end="url(#ar-blue)"/>
+  <text class="lbl" x="480" y="500" fill="#1E40AF">gather 576 维</text>
+
+  <!-- Sparse MLA -> ⊙ -->
+  <path d="M976 372 L1008 372" fill="none" stroke="#60A5FA" stroke-width="2" marker-end="url(#ar-blue)"/>
+  <!-- ⊙ -> o_proj -->
+  <path d="M1058 372 L1096 372" fill="none" stroke="#A78BFA" stroke-width="2" marker-end="url(#ar-purple)"/>
+
+  <!-- hidden_states -> linear_gate -->
+  <path d="M105 414 L105 678 L204 678" fill="none" stroke="#9CA3AF" stroke-width="2" marker-end="url(#ar-gray)"/>
+  <!-- linear_gate -> ⊙ -->
+  <path d="M390 678 L1033 678 L1033 397" fill="none" stroke="#A78BFA" stroke-width="2" marker-end="url(#ar-purple)"/>
+  <text class="lbl" x="700" y="668" fill="#5B21B6">gate</text>
+
+  <!-- Attention Sink 注解（挂在 Sparse MLA 上，不是串行模块） -->
+  <rect x="800" y="470" width="200" height="92" rx="10" fill="#EAF7EF" stroke="#86EFAC" stroke-width="1.5"/>
+  <text class="t" x="900" y="498" text-anchor="middle" fill="#166534" font-size="15">Attention Sink</text>
+  <text class="s" x="900" y="520" text-anchor="middle">softmax 分母加 e^(sink−m)</text>
+  <text class="s" x="900" y="540" text-anchor="middle">实现：attn × sigmoid(lse − sink)</text>
+  <path d="M888 414 L888 470" fill="none" stroke="#4ADE80" stroke-width="1.6" stroke-dasharray="4 4"/>
+
+  <!-- 底部注释 -->
+  <text class="note" x="740" y="748" text-anchor="middle">Indexer 的 K 使用独立缓存（FP8 + scale），与 MLA 的 576 维 KV Cache 分开；</text>
+  <text class="note" x="740" y="774" text-anchor="middle">Sink 等价于在 softmax 里加一个 value 为 0 的虚拟位置，所有历史都不重要时输出趋近 0。</text>
+</svg>
