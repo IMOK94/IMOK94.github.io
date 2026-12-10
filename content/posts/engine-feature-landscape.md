@@ -5,7 +5,7 @@ description = '把推理引擎的 19 个常用特性放回一个 decode 请求�
 draft = false
 
 [params]
-  topic = 'AI Infra 推理基础'
+  topic = 'AI Infra 推理'
   readingOrder = 1
 +++
 

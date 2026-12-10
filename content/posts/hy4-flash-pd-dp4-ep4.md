@@ -6,7 +6,7 @@ draft = false
 math = true
 
 [params]
-  topic = 'AI Infra 推理基础'
+  topic = 'AI Infra 推理'
   readingOrder = 4
 +++
 
