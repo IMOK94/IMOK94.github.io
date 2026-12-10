@@ -56,7 +56,7 @@ $$
 
 | 模块 | 放法 | 单卡量（FP8 估算） |
 |---|---|---:|
-| Attention（42 层 MLA + Indexer） | 复制 4 份 | 约 5B |
+| Attention（42 层 MLA，12 层带 Indexer） | 复制 4 份 | 约 5B |
 | Embedding / LM Head | 复制 4 份 | 约 0.7B |
 | Dense FFN + Shared Expert + Router + Latent 投影 | 复制 4 份 | 约 1B |
 | MTP / ViT / DFly2 | 复制 4 份 | 约 1.5B |
@@ -78,7 +78,7 @@ $$
 
 按 FP8 每参数 1 字节算，单卡专家权重约 37.1 GB。这个数字很关键：它决定了 EP 不能关，也决定了权重量化不能省。
 
-Attention 则是另一种账。TP=1 意味着 42 层的 MLA、Indexer、Q/KV 投影、输出投影在每张卡上都有一份完整副本。这样做的好处是 decode 时没有 TP 的 All-Reduce，坏处是 4 张卡重复存了 4 份 Attention 权重。对 HY4-Flash 来说，Attention 约 5B，重复 4 份还可以接受；如果换成一个 Attention 占比很高的模型，这个代价就会变得明显。
+Attention 则是另一种账。TP=1 意味着 42 层的 MLA（其中 12 层带 Indexer）、Q/KV 投影、输出投影在每张卡上都有一份完整副本。这样做的好处是 decode 时没有 TP 的 All-Reduce，坏处是 4 张卡重复存了 4 份 Attention 权重。对 HY4-Flash 来说，Attention 约 5B，重复 4 份还可以接受；如果换成一个 Attention 占比很高的模型，这个代价就会变得明显。
 
 Engram 是这套账里最不确定的一项。官方公开的是 4 层、每层 2 种 N-gram、8 个 hash head、每个 head 10.3M 词表、96 维向量，合计约 63.3B 参数[^3]。但 Engram 表怎么在卡间切分，公开材料没有讲到实现层。图中按“随 DP 组切成 4 份、每卡约 15.8B”来画，这是一个合理推断，不是官方结论。
 
