@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>n-gram 哈希：两种 n-gram 各进入全部 8 个 head</title>
+  <style>
+    /* Retain the published figure's light palette and system typography. */
+    :root { color-scheme: light; }
+    body { margin: 0; background: #fff; font-family: Arial, "Microsoft YaHei", sans-serif; }
+    .diagram-container { overflow-x: auto; }
+    svg { display: block; width: 1400px; min-width: 1400px; height: 1056px; }
+    text { fill: #111827; text-anchor: middle; }
+    .title { font-size: 30px; font-weight: 700; }
+    .subtitle { font-size: 16px; fill: #64748b; }
+    .stage { font-size: 16px; font-weight: 700; fill: #2563eb; text-anchor: start; }
+    .name { font-size: 21px; font-weight: 700; }
+    .sub { font-size: 15px; fill: #64748b; }
+    .bank { font-size: 18px; font-weight: 600; }
+    .head { font-size: 18px; font-weight: 700; }
+    .slot { font-size: 15px; fill: #475569; }
+    .note { font-size: 15px; fill: #64748b; }
+    .summary { font-size: 22px; font-weight: 700; }
+  </style>
+</head>
+<body>
+<main class="diagram-container">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1056" role="img" aria-labelledby="02-ngram-hash-title 02-ngram-hash-desc">
+  <title id="02-ngram-hash-title">n-gram 哈希：两种 n-gram 各进入全部 8 个 head</title>
+  <desc id="02-ngram-hash-desc">窗口中的三个 Token 经 token_map 映射后计算 bigram 滚动值 r1 和复用 r1 的 trigram 滚动值 r2，两种滚动值各自进入全部 8 个 head，用各自的 prime 和 offset 生成共 16 个槽位 ID。</desc>
+  <defs>
+    <marker id="arrow-blue" markerWidth="9" markerHeight="7" refX="9" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 9 3.5 L 0 7 Z" fill="#2563eb"/></marker>
+    <marker id="arrow-purple" markerWidth="9" markerHeight="7" refX="9" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 9 3.5 L 0 7 Z" fill="#7c3aed"/></marker>
+    <marker id="arrow-orange" markerWidth="9" markerHeight="7" refX="9" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 9 3.5 L 0 7 Z" fill="#f97316"/></marker>
+  </defs>
+
+  <rect x="0" y="0" width="1400" height="1056" fill="#fff"/>
+  <text class="title" x="700" y="52">n-gram 哈希：两种 n-gram 各进入全部 8 个 head</text>
+  <text class="subtitle" x="700" y="84">先复用滚动哈希，再按 n-gram 类型和 head 分别取模、加偏移</text>
+
+  <!-- Stage boundaries are painted before connectors and nodes. -->
+  <rect x="40" y="108" width="1320" height="168" rx="12" fill="#fff" stroke="#dbe5f3" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text class="stage" x="60" y="140">01 / 取窗口，逐个映射 Token</text>
+  <rect x="40" y="304" width="1320" height="184" rx="12" fill="#fff" stroke="#dbe5f3" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text class="stage" x="60" y="336">02 / 滚动异或，复用 r1</text>
+  <rect x="40" y="520" width="1320" height="436" rx="12" fill="#fff" stroke="#dbe5f3" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text class="stage" x="60" y="552">03 / 每种 n-gram 都进入全部 8 个 head</text>
+
+  <!-- One vector edge replaces the three Token routes that crossed other inputs. -->
+  <line data-edge="window-to-token-map" x1="640" y1="200" x2="720" y2="200" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arrow-blue)"/>
+  <line data-edge="token-map-to-sources" x1="960" y1="200" x2="1040" y2="200" stroke="#7c3aed" stroke-width="2.4" marker-end="url(#arrow-purple)"/>
+  <path data-edge="s0-s1-to-r1" d="M 1136 236 V 272 Q 1136 280 1128 280 H 552 Q 544 280 544 288 V 368" fill="none" stroke="#f97316" stroke-width="2.4" marker-end="url(#arrow-orange)"/>
+  <path data-edge="s2-to-r2" d="M 1224 236 V 284 Q 1224 292 1216 292 H 1048 Q 1040 292 1040 300 V 368" fill="none" stroke="#f97316" stroke-width="2.4" marker-end="url(#arrow-orange)"/>
+  <line data-edge="r1-reused-by-r2" x1="616" y1="408" x2="784" y2="408" stroke="#f97316" stroke-width="2.4" marker-end="url(#arrow-orange)"/>
+  <path data-edge="r1-to-bigram-bank" d="M 544 448 V 492 Q 544 500 552 500 H 652 Q 660 500 660 508 V 580" fill="none" stroke="#f97316" stroke-width="2.4" marker-end="url(#arrow-orange)"/>
+  <path data-edge="r2-to-trigram-bank" d="M 1304 408 H 1328 Q 1336 408 1336 416 V 796 Q 1336 804 1328 804 H 1324" fill="none" stroke="#f97316" stroke-width="2.4" marker-end="url(#arrow-orange)"/>
+
+  <!-- Every head has one visible, distinct input; no implied or stacked bus paths. -->
+  <g fill="none" stroke="#f97316" stroke-width="2.2" marker-end="url(#arrow-orange)">
+    <line data-edge="bigram-head-0" x1="204" y1="628" x2="204" y2="668"/>
+    <line data-edge="bigram-head-1" x1="344" y1="628" x2="344" y2="668"/>
+    <line data-edge="bigram-head-2" x1="484" y1="628" x2="484" y2="668"/>
+    <line data-edge="bigram-head-3" x1="624" y1="628" x2="624" y2="668"/>
+    <line data-edge="bigram-head-4" x1="764" y1="628" x2="764" y2="668"/>
+    <line data-edge="bigram-head-5" x1="904" y1="628" x2="904" y2="668"/>
+    <line data-edge="bigram-head-6" x1="1044" y1="628" x2="1044" y2="668"/>
+    <line data-edge="bigram-head-7" x1="1184" y1="628" x2="1184" y2="668"/>
+    <line data-edge="trigram-head-0" x1="204" y1="828" x2="204" y2="868"/>
+    <line data-edge="trigram-head-1" x1="344" y1="828" x2="344" y2="868"/>
+    <line data-edge="trigram-head-2" x1="484" y1="828" x2="484" y2="868"/>
+    <line data-edge="trigram-head-3" x1="624" y1="828" x2="624" y2="868"/>
+    <line data-edge="trigram-head-4" x1="764" y1="828" x2="764" y2="868"/>
+    <line data-edge="trigram-head-5" x1="904" y1="828" x2="904" y2="868"/>
+    <line data-edge="trigram-head-6" x1="1044" y1="828" x2="1044" y2="868"/>
+    <line data-edge="trigram-head-7" x1="1184" y1="828" x2="1184" y2="868"/>
+  </g>
+  <rect x="644" y="376" width="112" height="24" fill="#fff"/>
+  <text class="note" x="700" y="394">复用 r1</text>
+
+  <rect x="80" y="164" width="560" height="72" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.6"/>
+  <text class="name" x="176" y="192">t−2</text>
+  <text class="sub" x="176" y="220">更早的 Token</text>
+  <text class="name" x="360" y="192">t−1</text>
+  <text class="sub" x="360" y="220">前一个 Token</text>
+  <text class="name" x="544" y="192">t</text>
+  <text class="sub" x="544" y="220">当前 Token</text>
+  <rect x="720" y="164" width="240" height="72" rx="8" fill="#faf5ff" stroke="#d8b4fe" stroke-width="1.6"/>
+  <text class="name" x="840" y="192">token_map</text>
+  <text class="sub" x="840" y="220">逐个查表，固定映射</text>
+  <rect x="1040" y="164" width="280" height="72" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.6"/>
+  <text class="name" x="1180" y="192">整数序列</text>
+  <text class="sub" x="1180" y="220">s2、s1、s0（对应 t−2、t−1、t）</text>
+
+  <rect x="96" y="368" width="520" height="80" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.6"/>
+  <text class="name" x="356" y="400">Bigram 滚动值 r1</text>
+  <text class="sub" x="356" y="428">r1 = (s0 × m0) XOR (s1 × m1)</text>
+  <rect x="784" y="368" width="520" height="80" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.6"/>
+  <text class="name" x="1044" y="400">Trigram 滚动值 r2</text>
+  <text class="sub" x="1044" y="428">r2 = r1 XOR (s2 × m2)</text>
+  <text class="note" x="880" y="476">m0 / m1 / m2：每层自己的乘数</text>
+
+  <rect x="64" y="580" width="1260" height="48" rx="6" fill="#fff7ed" stroke="#fdba74" stroke-width="1.6"/>
+  <text class="bank" x="694" y="610">Bigram：id_B,h = r1 % p_B,h + o_B,h（h = 0…7）</text>
+  <rect x="140" y="668" width="128" height="64" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.6"/>
+  <text class="head" x="204" y="694">head 0</text><text class="slot" x="204" y="718">id_B,0</text>
+  <rect x="280" y="668" width="128" height="64" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.6"/>
+  <text class="head" x="344" y="694">head 1</text><text class="slot" x="344" y="718">id_B,1</text>
+  <rect x="420" y="668" width="128" height="64" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.6"/>
+  <text class="head" x="484" y="694">head 2</text><text class="slot" x="484" y="718">id_B,2</text>
+  <rect x="560" y="668" width="128" height="64" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.6"/>
+  <text class="head" x="624" y="694">head 3</text><text class="slot" x="624" y="718">id_B,3</text>
+  <rect x="700" y="668" width="128" height="64" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.6"/>
+  <text class="head" x="764" y="694">head 4</text><text class="slot" x="764" y="718">id_B,4</text>
+  <rect x="840" y="668" width="128" height="64" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.6"/>
+  <text class="head" x="904" y="694">head 5</text><text class="slot" x="904" y="718">id_B,5</text>
+  <rect x="980" y="668" width="128" height="64" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.6"/>
+  <text class="head" x="1044" y="694">head 6</text><text class="slot" x="1044" y="718">id_B,6</text>
+  <rect x="1120" y="668" width="128" height="64" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.6"/>
+  <text class="head" x="1184" y="694">head 7</text><text class="slot" x="1184" y="718">id_B,7</text>
+
+  <rect x="64" y="780" width="1260" height="48" rx="6" fill="#fff7ed" stroke="#fdba74" stroke-width="1.6"/>
+  <text class="bank" x="694" y="810">Trigram：id_T,h = r2 % p_T,h + o_T,h（h = 0…7）</text>
+  <rect x="140" y="868" width="128" height="64" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.6"/>
+  <text class="head" x="204" y="894">head 0</text><text class="slot" x="204" y="918">id_T,0</text>
+  <rect x="280" y="868" width="128" height="64" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.6"/>
+  <text class="head" x="344" y="894">head 1</text><text class="slot" x="344" y="918">id_T,1</text>
+  <rect x="420" y="868" width="128" height="64" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.6"/>
+  <text class="head" x="484" y="894">head 2</text><text class="slot" x="484" y="918">id_T,2</text>
+  <rect x="560" y="868" width="128" height="64" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.6"/>
+  <text class="head" x="624" y="894">head 3</text><text class="slot" x="624" y="918">id_T,3</text>
+  <rect x="700" y="868" width="128" height="64" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.6"/>
+  <text class="head" x="764" y="894">head 4</text><text class="slot" x="764" y="918">id_T,4</text>
+  <rect x="840" y="868" width="128" height="64" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.6"/>
+  <text class="head" x="904" y="894">head 5</text><text class="slot" x="904" y="918">id_T,5</text>
+  <rect x="980" y="868" width="128" height="64" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.6"/>
+  <text class="head" x="1044" y="894">head 6</text><text class="slot" x="1044" y="918">id_T,6</text>
+  <rect x="1120" y="868" width="128" height="64" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.6"/>
+  <text class="head" x="1184" y="894">head 7</text><text class="slot" x="1184" y="918">id_T,7</text>
+
+  <text class="summary" x="700" y="992">Bigram 8 个 ID + Trigram 8 个 ID = 16 个 ID</text>
+  <text class="note" x="700" y="1024">B / T 分别表示 bigram / trigram；每个 head 使用各自的 prime 与 offset，ID 落在对应 head 的 10.3M 词表内。</text>
+</svg>
+</main>
+</body>
+</html>
