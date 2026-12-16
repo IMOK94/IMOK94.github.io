@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="828" viewBox="0 0 720 828" role="img" aria-labelledby="pool-comparison-title pool-comparison-desc">
+<title id="pool-comparison-title">同一本小说，三个实例各要读多少？</title>
+<desc id="pool-comparison-desc">三个请求依次到达不同的实例。本地都未命中时，没有共享池就要重算三遍。P1 写入共享池后，P2 和 P3 可以分别取回命中部分。</desc>
+<style>text{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}</style>
+<defs>
+<marker id="pool-comparison216056" markerWidth="13" markerHeight="13" refX="12" refY="6.5" orient="auto" markerUnits="userSpaceOnUse"><path fill="#216056" d="M0 0 13 6.5 0 13Z"/></marker>
+<marker id="pool-comparison8b551f" markerWidth="13" markerHeight="13" refX="12" refY="6.5" orient="auto" markerUnits="userSpaceOnUse"><path fill="#8b551f" d="M0 0 13 6.5 0 13Z"/></marker>
+<marker id="pool-comparison953f30" markerWidth="13" markerHeight="13" refX="12" refY="6.5" orient="auto" markerUnits="userSpaceOnUse"><path fill="#953f30" d="M0 0 13 6.5 0 13Z"/></marker>
+</defs>
+<rect x="0" y="0" width="720" height="828" rx="0" fill="#f8f9f6" stroke="none" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="31" rx="3" fill="#8b551f" stroke="none" stroke-width="1.5"/>
+<text x="53" y="54" text-anchor="start" fill="#193e38" font-size="29" font-weight="700">同一本小说，三个实例各要读多少？</text>
+<text x="32" y="110" text-anchor="start" fill="#216056" font-size="26" font-weight="700">没有共享池</text>
+<text x="203" y="110" text-anchor="start" fill="#193e38" font-size="23" font-weight="500">三个实例的本地缓存都未命中</text>
+<rect x="32" y="138" width="132" height="60" rx="11" fill="#ffffff" stroke="#cad8cf" stroke-width="1.5"/>
+<text x="98.0" y="176.16" text-anchor="middle" fill="#193e38" font-size="24" font-weight="650">请求 A</text>
+<rect x="206" y="138" width="302" height="60" rx="11" fill="#e2eee8" stroke="#a8c6b9" stroke-width="1.5"/>
+<text x="357.0" y="176.16" text-anchor="middle" fill="#193e38" font-size="24" font-weight="650">P1  从头读小说</text>
+<rect x="550" y="138" width="138" height="60" rx="11" fill="#ffffff" stroke="#cad8cf" stroke-width="1.5"/>
+<text x="619.0" y="176.16" text-anchor="middle" fill="#193e38" font-size="24" font-weight="650">回答 A</text>
+<path d="M164 168H205" stroke="#216056" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#pool-comparison216056)"/>
+<path d="M508 168H549" stroke="#216056" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#pool-comparison216056)"/>
+<rect x="32" y="218" width="132" height="60" rx="11" fill="#ffffff" stroke="#cad8cf" stroke-width="1.5"/>
+<text x="98.0" y="256.16" text-anchor="middle" fill="#193e38" font-size="24" font-weight="650">请求 B</text>
+<rect x="206" y="218" width="302" height="60" rx="11" fill="#f8e6df" stroke="#e4b7a9" stroke-width="1.5"/>
+<text x="357.0" y="256.16" text-anchor="middle" fill="#953f30" font-size="24" font-weight="650">P2  重读整部小说</text>
+<rect x="550" y="218" width="138" height="60" rx="11" fill="#ffffff" stroke="#cad8cf" stroke-width="1.5"/>
+<text x="619.0" y="256.16" text-anchor="middle" fill="#193e38" font-size="24" font-weight="650">回答 B</text>
+<path d="M164 248H205" stroke="#216056" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#pool-comparison216056)"/>
+<path d="M508 248H549" stroke="#216056" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#pool-comparison216056)"/>
+<rect x="32" y="298" width="132" height="60" rx="11" fill="#ffffff" stroke="#cad8cf" stroke-width="1.5"/>
+<text x="98.0" y="336.16" text-anchor="middle" fill="#193e38" font-size="24" font-weight="650">请求 C</text>
+<rect x="206" y="298" width="302" height="60" rx="11" fill="#f8e6df" stroke="#e4b7a9" stroke-width="1.5"/>
+<text x="357.0" y="336.16" text-anchor="middle" fill="#953f30" font-size="24" font-weight="650">P3  重读整部小说</text>
+<rect x="550" y="298" width="138" height="60" rx="11" fill="#ffffff" stroke="#cad8cf" stroke-width="1.5"/>
+<text x="619.0" y="336.16" text-anchor="middle" fill="#193e38" font-size="24" font-weight="650">回答 C</text>
+<path d="M164 328H205" stroke="#216056" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#pool-comparison216056)"/>
+<path d="M508 328H549" stroke="#216056" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#pool-comparison216056)"/>
+<text x="32" y="411" text-anchor="start" fill="#216056" font-size="26" font-weight="700">共享池命中</text>
+<text x="203" y="411" text-anchor="start" fill="#193e38" font-size="23" font-weight="500">P1 存一次，P2 和 P3 分别取回</text>
+<rect x="32" y="438" width="132" height="60" rx="11" fill="#ffffff" stroke="#cad8cf" stroke-width="1.5"/>
+<text x="98.0" y="476.16" text-anchor="middle" fill="#193e38" font-size="24" font-weight="650">请求 A</text>
+<rect x="206" y="438" width="302" height="60" rx="11" fill="#e2eee8" stroke="#a8c6b9" stroke-width="1.5"/>
+<text x="357.0" y="476.16" text-anchor="middle" fill="#193e38" font-size="24" font-weight="650">P1  从头读小说</text>
+<rect x="550" y="438" width="138" height="60" rx="11" fill="#ffffff" stroke="#cad8cf" stroke-width="1.5"/>
+<text x="619.0" y="476.16" text-anchor="middle" fill="#193e38" font-size="24" font-weight="650">回答 A</text>
+<path d="M164 468H205" stroke="#216056" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#pool-comparison216056)"/>
+<path d="M508 468H549" stroke="#216056" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#pool-comparison216056)"/>
+<path d="M357 498V553" stroke="#8b551f" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#pool-comparison8b551f)"/>
+<text x="382" y="534" text-anchor="start" fill="#8b551f" font-size="22" font-weight="500">写入</text>
+<rect x="94" y="554" width="532" height="64" rx="11" fill="#f6ebd8" stroke="#d7bc92" stroke-width="1.5"/>
+<text x="360.0" y="594.16" text-anchor="middle" fill="#8b551f" font-size="24" font-weight="650">共享池  ·  小说前缀的 KV Cache</text>
+<path d="M186 618V674" stroke="#8b551f" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#pool-comparison8b551f)"/>
+<text x="204" y="655" text-anchor="start" fill="#8b551f" font-size="22" font-weight="500">读回</text>
+<rect x="32" y="675" width="308" height="78" rx="11" fill="#e2eee8" stroke="#a8c6b9" stroke-width="1.5"/>
+<text x="186.0" y="705.32" text-anchor="middle" fill="#193e38" font-size="23" font-weight="650">请求 B  ·  P2 命中</text>
+<text x="186.0" y="738.32" text-anchor="middle" fill="#193e38" font-size="22" font-weight="500">只算剩余内容和问题</text>
+<path d="M186 753v24" stroke="#216056" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#pool-comparison216056)"/>
+<text x="186" y="807" text-anchor="middle" fill="#216056" font-size="24" font-weight="700">回答 B</text>
+<path d="M534 618V674" stroke="#8b551f" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#pool-comparison8b551f)"/>
+<text x="552" y="655" text-anchor="start" fill="#8b551f" font-size="22" font-weight="500">读回</text>
+<rect x="380" y="675" width="308" height="78" rx="11" fill="#e2eee8" stroke="#a8c6b9" stroke-width="1.5"/>
+<text x="534.0" y="705.32" text-anchor="middle" fill="#193e38" font-size="23" font-weight="650">请求 C  ·  P3 命中</text>
+<text x="534.0" y="738.32" text-anchor="middle" fill="#193e38" font-size="22" font-weight="500">只算剩余内容和问题</text>
+<path d="M534 753v24" stroke="#216056" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#pool-comparison216056)"/>
+<text x="534" y="807" text-anchor="middle" fill="#216056" font-size="24" font-weight="700">回答 C</text>
+</svg>

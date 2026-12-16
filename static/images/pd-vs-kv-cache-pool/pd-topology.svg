@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="679" viewBox="0 0 720 679" role="img" aria-labelledby="pd-topology-title pd-topology-desc">
+<title id="pd-topology-title">同一次请求，读和写分别在哪组卡上？</title>
+<desc id="pd-topology-desc">混部时在同一组卡上用本地缓存。分离时 P 组传出 KV，D 组拉取后继续生成。</desc>
+<style>text{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}</style>
+<defs>
+<marker id="pd-topology216056" markerWidth="13" markerHeight="13" refX="12" refY="6.5" orient="auto" markerUnits="userSpaceOnUse"><path fill="#216056" d="M0 0 13 6.5 0 13Z"/></marker>
+<marker id="pd-topology8b551f" markerWidth="13" markerHeight="13" refX="12" refY="6.5" orient="auto" markerUnits="userSpaceOnUse"><path fill="#8b551f" d="M0 0 13 6.5 0 13Z"/></marker>
+<marker id="pd-topology953f30" markerWidth="13" markerHeight="13" refX="12" refY="6.5" orient="auto" markerUnits="userSpaceOnUse"><path fill="#953f30" d="M0 0 13 6.5 0 13Z"/></marker>
+</defs>
+<rect x="0" y="0" width="720" height="679" rx="0" fill="#f8f9f6" stroke="none" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="31" rx="3" fill="#8b551f" stroke="none" stroke-width="1.5"/>
+<text x="53" y="54" text-anchor="start" fill="#193e38" font-size="29" font-weight="700">同一次请求，读和写分别在哪组卡上？</text>
+<text x="32" y="111" text-anchor="start" fill="#216056" font-size="26" font-weight="700">混部</text>
+<text x="112" y="111" text-anchor="start" fill="#193e38" font-size="23" font-weight="500">同一组 NPU，直接使用本地缓存</text>
+<rect x="32" y="135" width="656" height="155" rx="16" fill="#ffffff" stroke="#b5cdc0" stroke-width="1.5"/>
+<text x="360" y="174" text-anchor="middle" fill="#216056" font-size="23" font-weight="700">一组 NPU</text>
+<rect x="53" y="194" width="160" height="70" rx="11" fill="#e2eee8" stroke="#a8c6b9" stroke-width="1.5"/>
+<text x="133.0" y="237.16" text-anchor="middle" fill="#193e38" font-size="24" font-weight="650">P 读输入</text>
+<rect x="253" y="194" width="214" height="70" rx="11" fill="#f6ebd8" stroke="#d7bc92" stroke-width="1.5"/>
+<text x="360.0" y="237.16" text-anchor="middle" fill="#8b551f" font-size="24" font-weight="650">本地 KV Cache</text>
+<rect x="507" y="194" width="160" height="70" rx="11" fill="#e2eee8" stroke="#a8c6b9" stroke-width="1.5"/>
+<text x="587.0" y="237.16" text-anchor="middle" fill="#193e38" font-size="24" font-weight="650">D 写回答</text>
+<path d="M213 229H252" stroke="#216056" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#pd-topology216056)"/>
+<path d="M467 229H506" stroke="#216056" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#pd-topology216056)"/>
+<text x="32" y="348" text-anchor="start" fill="#216056" font-size="26" font-weight="700">分离</text>
+<text x="112" y="348" text-anchor="start" fill="#193e38" font-size="23" font-weight="500">两组 NPU，D 从 P 拉取缓存</text>
+<rect x="32" y="375" width="288" height="210" rx="16" fill="#ffffff" stroke="#b5cdc0" stroke-width="1.5"/>
+<text x="176" y="415" text-anchor="middle" fill="#216056" font-size="23" font-weight="700">P 组 · 4 张 NPU</text>
+<rect x="400" y="375" width="288" height="210" rx="16" fill="#ffffff" stroke="#b5cdc0" stroke-width="1.5"/>
+<text x="544" y="415" text-anchor="middle" fill="#216056" font-size="23" font-weight="700">D 组 · 4 张 NPU</text>
+<rect x="55" y="436" width="242" height="54" rx="11" fill="#e2eee8" stroke="#a8c6b9" stroke-width="1.5"/>
+<text x="176.0" y="471.16" text-anchor="middle" fill="#193e38" font-size="24" font-weight="650">Prefill 读输入</text>
+<rect x="55" y="512" width="242" height="53" rx="11" fill="#f6ebd8" stroke="#d7bc92" stroke-width="1.5"/>
+<text x="176.0" y="545.98" text-anchor="middle" fill="#8b551f" font-size="22" font-weight="650">P 侧 KV Cache</text>
+<path d="M176 490V511" stroke="#216056" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#pd-topology216056)"/>
+<rect x="423" y="436" width="242" height="54" rx="11" fill="#e2eee8" stroke="#a8c6b9" stroke-width="1.5"/>
+<text x="544.0" y="471.16" text-anchor="middle" fill="#193e38" font-size="24" font-weight="650">Decode 写回答</text>
+<rect x="423" y="512" width="242" height="53" rx="11" fill="#f6ebd8" stroke="#d7bc92" stroke-width="1.5"/>
+<text x="544.0" y="545.98" text-anchor="middle" fill="#8b551f" font-size="22" font-weight="650">D 侧 KV Cache</text>
+<path d="M544 512V491" stroke="#216056" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#pd-topology216056)"/>
+<path d="M297 539H422" stroke="#8b551f" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#pd-topology8b551f)"/>
+<text x="360" y="522" text-anchor="middle" fill="#8b551f" font-size="22" font-weight="500">传输</text>
+<text x="360" y="641" text-anchor="middle" fill="#8b551f" font-size="24" font-weight="650">跨组传输使用 MooncakeConnectorV2</text>
+</svg>

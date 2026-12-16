@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="410" viewBox="0 0 720 410" role="img" aria-labelledby="inference-flow-title inference-flow-desc">
+<title id="inference-flow-title">从一本小说到一段回答</title>
+<desc id="inference-flow-desc">小说和问题经过预填充，生成 KV Cache。解码使用缓存，继续生成答案。</desc>
+<style>text{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}</style>
+<defs>
+<marker id="inference-flow216056" markerWidth="13" markerHeight="13" refX="12" refY="6.5" orient="auto" markerUnits="userSpaceOnUse"><path fill="#216056" d="M0 0 13 6.5 0 13Z"/></marker>
+<marker id="inference-flow8b551f" markerWidth="13" markerHeight="13" refX="12" refY="6.5" orient="auto" markerUnits="userSpaceOnUse"><path fill="#8b551f" d="M0 0 13 6.5 0 13Z"/></marker>
+<marker id="inference-flow953f30" markerWidth="13" markerHeight="13" refX="12" refY="6.5" orient="auto" markerUnits="userSpaceOnUse"><path fill="#953f30" d="M0 0 13 6.5 0 13Z"/></marker>
+</defs>
+<rect x="0" y="0" width="720" height="410" rx="0" fill="#f8f9f6" stroke="none" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="31" rx="3" fill="#8b551f" stroke="none" stroke-width="1.5"/>
+<text x="53" y="54" text-anchor="start" fill="#193e38" font-size="29" font-weight="700">从一本小说到一段回答</text>
+<rect x="32" y="91" width="656" height="64" rx="11" fill="#ffffff" stroke="#cad8cf" stroke-width="1.5"/>
+<text x="360.0" y="131.16" text-anchor="middle" fill="#193e38" font-size="24" font-weight="650">用户输入  ·  10 万字小说 ＋ 问题</text>
+<path d="M130 155V215" stroke="#216056" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#inference-flow216056)"/>
+<rect x="32" y="215" width="196" height="92" rx="11" fill="#216056" stroke="none" stroke-width="1.5"/>
+<text x="130.0" y="252.16000000000003" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="650">Prefill</text>
+<text x="130.0" y="286.16" text-anchor="middle" fill="#ffffff" font-size="23" font-weight="500">读完输入</text>
+<rect x="270" y="215" width="180" height="92" rx="11" fill="#f6ebd8" stroke="#d7bc92" stroke-width="1.5"/>
+<text x="360.0" y="252.16000000000003" text-anchor="middle" fill="#8b551f" font-size="24" font-weight="650">KV Cache</text>
+<text x="360.0" y="286.16" text-anchor="middle" fill="#8b551f" font-size="23" font-weight="500">读书笔记</text>
+<rect x="492" y="215" width="196" height="92" rx="11" fill="#216056" stroke="none" stroke-width="1.5"/>
+<text x="590.0" y="252.16000000000003" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="650">Decode</text>
+<text x="590.0" y="286.16" text-anchor="middle" fill="#ffffff" font-size="23" font-weight="500">继续生成</text>
+<path d="M228 261H269" stroke="#8b551f" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#inference-flow8b551f)"/>
+<path d="M450 261H491" stroke="#8b551f" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#inference-flow8b551f)"/>
+<path d="M590 307V345" stroke="#216056" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#inference-flow216056)"/>
+<rect x="32" y="345" width="656" height="45" rx="11" fill="#ffffff" stroke="#cad8cf" stroke-width="1.5"/>
+<text x="360.0" y="375.32" text-anchor="middle" fill="#193e38" font-size="23" font-weight="650">用户收到回答</text>
+</svg>

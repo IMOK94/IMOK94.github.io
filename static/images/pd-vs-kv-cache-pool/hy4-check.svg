@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="785" viewBox="0 0 720 785" role="img" aria-labelledby="hy4-check-title hy4-check-desc">
+<title id="hy4-check-title">HY4-Flash 启动时会检查什么？</title>
+<desc id="hy4-check-desc">未配置 KV 传输时跳过。配置时只允许顶层为 MooncakeConnectorV2 且未开启逐层传输。AscendStoreConnector 和 MultiConnector 都会被拒绝。</desc>
+<style>text{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}</style>
+<defs>
+<marker id="hy4-check216056" markerWidth="13" markerHeight="13" refX="12" refY="6.5" orient="auto" markerUnits="userSpaceOnUse"><path fill="#216056" d="M0 0 13 6.5 0 13Z"/></marker>
+<marker id="hy4-check8b551f" markerWidth="13" markerHeight="13" refX="12" refY="6.5" orient="auto" markerUnits="userSpaceOnUse"><path fill="#8b551f" d="M0 0 13 6.5 0 13Z"/></marker>
+<marker id="hy4-check953f30" markerWidth="13" markerHeight="13" refX="12" refY="6.5" orient="auto" markerUnits="userSpaceOnUse"><path fill="#953f30" d="M0 0 13 6.5 0 13Z"/></marker>
+</defs>
+<rect x="0" y="0" width="720" height="785" rx="0" fill="#f8f9f6" stroke="none" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="31" rx="3" fill="#8b551f" stroke="none" stroke-width="1.5"/>
+<text x="53" y="54" text-anchor="start" fill="#193e38" font-size="29" font-weight="700">HY4-Flash 启动时会检查什么？</text>
+<rect x="32" y="95" width="383" height="86" rx="11" fill="#ffffff" stroke="#cad8cf" stroke-width="1.5"/>
+<text x="223.5" y="146.16" text-anchor="middle" fill="#193e38" font-size="24" font-weight="650">配置了 KV 传输吗？</text>
+<path d="M415 138H488" stroke="#216056" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#hy4-check216056)"/>
+<text x="451" y="123" text-anchor="middle" fill="#216056" font-size="22" font-weight="500">否</text>
+<rect x="489" y="95" width="200" height="86" rx="11" fill="#e2eee8" stroke="#a8c6b9" stroke-width="1.5"/>
+<text x="589.0" y="146.16" text-anchor="middle" fill="#216056" font-size="24" font-weight="650">跳过此项</text>
+<path d="M224 181V249" stroke="#216056" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#hy4-check216056)"/>
+<text x="245" y="222" text-anchor="start" fill="#216056" font-size="22" font-weight="500">是</text>
+<rect x="32" y="250" width="383" height="112" rx="11" fill="#ffffff" stroke="#cad8cf" stroke-width="1.5"/>
+<text x="223.5" y="297.32" text-anchor="middle" fill="#193e38" font-size="23" font-weight="650">最外层连接器是</text>
+<text x="223.5" y="330.32" text-anchor="middle" fill="#193e38" font-size="22" font-weight="500">MooncakeConnectorV2 吗？</text>
+<path d="M415 306H488" stroke="#953f30" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#hy4-check953f30)"/>
+<text x="451" y="291" text-anchor="middle" fill="#953f30" font-size="22" font-weight="500">否</text>
+<rect x="489" y="250" width="200" height="112" rx="11" fill="#f8e6df" stroke="#e4b7a9" stroke-width="1.5"/>
+<text x="589.0" y="297.32" text-anchor="middle" fill="#953f30" font-size="23" font-weight="650">启动报错</text>
+<text x="589.0" y="330.32" text-anchor="middle" fill="#953f30" font-size="22" font-weight="500">连接器不符</text>
+<path d="M224 362V430" stroke="#216056" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#hy4-check216056)"/>
+<text x="245" y="403" text-anchor="start" fill="#216056" font-size="22" font-weight="500">是</text>
+<rect x="32" y="431" width="383" height="98" rx="11" fill="#ffffff" stroke="#cad8cf" stroke-width="1.5"/>
+<text x="223.5" y="471.16" text-anchor="middle" fill="#193e38" font-size="24" font-weight="650">开启了逐层传输吗？</text>
+<text x="223.5" y="505.16" text-anchor="middle" fill="#193e38" font-size="23" font-weight="500">use_layerwise</text>
+<path d="M415 480H488" stroke="#953f30" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#hy4-check953f30)"/>
+<text x="451" y="465" text-anchor="middle" fill="#953f30" font-size="22" font-weight="500">是</text>
+<rect x="489" y="431" width="200" height="98" rx="11" fill="#f8e6df" stroke="#e4b7a9" stroke-width="1.5"/>
+<text x="589.0" y="471.32" text-anchor="middle" fill="#953f30" font-size="23" font-weight="650">启动报错</text>
+<text x="589.0" y="504.32" text-anchor="middle" fill="#953f30" font-size="22" font-weight="500">逐层传输开启</text>
+<path d="M224 529V596" stroke="#216056" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#hy4-check216056)"/>
+<text x="245" y="570" text-anchor="start" fill="#216056" font-size="22" font-weight="500">否</text>
+<rect x="32" y="597" width="383" height="88" rx="11" fill="#216056" stroke="none" stroke-width="1.5"/>
+<text x="223.5" y="632.16" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="650">通过这项检查</text>
+<text x="223.5" y="666.16" text-anchor="middle" fill="#ffffff" font-size="23" font-weight="500">继续其他启动检查</text>
+<text x="360" y="731" text-anchor="middle" fill="#953f30" font-size="23" font-weight="650">AscendStoreConnector 和 MultiConnector</text>
+<text x="360" y="763" text-anchor="middle" fill="#953f30" font-size="23" font-weight="500">都会在第二步被拒绝。</text>
+</svg>

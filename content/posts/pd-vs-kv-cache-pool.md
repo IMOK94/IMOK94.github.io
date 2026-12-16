@@ -1,7 +1,7 @@
 +++
 title = '模型要读几遍小说？从 HY4-Flash 看 PD 分离与 KV Cache 池化'
 date = '2026-12-16T15:29:37+08:00'
-description = '同一部小说，换个问题，还得从头算一遍吗？用两张图讲清一次请求里的缓存交接和两次请求间的缓存复用，再看 HY4-Flash 接入外部池时为什么会报错。'
+description = '同一部小说，换个问题，还得从头算一遍吗？用六张图讲清一次请求里的缓存交接和两次请求间的缓存复用，再看 HY4-Flash 接入外部池时为什么会报错。'
 draft = false
 tags = ['推理实践']
 
@@ -31,15 +31,19 @@ tags = ['推理实践']
 
 注意力层在处理输入时，会为各个位置算出两类数据，叫 Key 和 Value。可以把 Key 理解为查找线索，把 Value 理解为取回的信息。推理引擎把后面还会用到的这些中间结果存下来，这就是 **KV Cache**。为了方便理解，下面把它叫作「读书笔记」。这份笔记是一组数值，里面没有现成的情节摘要或问题答案。
 
-![同一次请求中，P 处理小说和问题，D 拉取 KV Cache 并继续生成回答](/images/pd-vs-kv-cache-pool/pd-handoff.svg)
+![小说和问题进入 Prefill，Decode 使用留下的 KV Cache 继续生成回答](/images/pd-vs-kv-cache-pool/inference-flow.svg)
 
-*图 1　沿箭头看缓存数据的去向。D 发起拉取，数据从 P 流向 D。图中省略了调度过程和首个 token 的返回路径。*
+*图 1　先看一次提问。读到第 1 章时留下的笔记，写回答时还能查到。*
 
-如果读和写都由同一组卡完成，笔记留在本地就能接着用。把两段工作拆给不同的卡组，就叫 **PD 分离**。这么做可以分别给读长文、持续生成回答安排算力，代价是两组卡之间要交接笔记。
+如果读和写都由同一组卡完成，笔记留在本地就能接着用，这叫 **PD 混部**。把两段工作拆给不同的卡组，就叫 **PD 分离**。这么做可以分别给读长文、持续生成回答安排算力，代价是两组卡之间要交接笔记。
 
 [HY4-Flash 的 8 卡部署示例](https://github.com/vllm-project/vllm-ascend/blob/394f8c79a64a20a109255ebba81d41a431b1424e/docs/source/tutorials/models/HY4-Flash.md#L151-L162)就在同一台服务器上，前 4 张 NPU 做 P，后 4 张做 D。两组卡通过 `MooncakeConnectorV2` 交接缓存。想看每张卡具体做什么，可以接着读[这套 8 卡部署里的请求路径](/posts/hy4-flash-pd-dp4-ep4/)。
 
-到这里，第一问已经答完。图 1 里的箭头只说明这次回答如何接着写，下一次请求到来时，谁还留着笔记呢？
+![混部时同一组卡使用本地 KV，分离时 D 组从 P 组拉取 KV](/images/pd-vs-kv-cache-pool/pd-topology.svg)
+
+*图 2　下半图以 8 卡部署为例。D 发起拉取，缓存从 P 流向 D。[查看 P/D 交接简图](/images/pd-vs-kv-cache-pool/pd-handoff.svg)*
+
+到这里，第一问已经答完。图 2 里的箭头只说明这次回答如何接着写，下一次请求到来时，谁还留着笔记呢？
 
 ## 第二次提问，换个实例还能用上笔记吗？
 
@@ -53,9 +57,11 @@ tags = ['推理实践']
 
 第一行叫**本地前缀缓存**。只要请求回到合适的实例，缓存又没被淘汰，即便没有外部池也能省下计算。第三行才用到了**外部 KV Cache 池化**。多个实例可以向同一个存储服务写入和读取缓存，复用的机会就不再局限于一台机器。
 
-![第一次请求由 P1 保存小说前缀，第二次请求由 P2 从共享池读回匹配的缓存块并处理新问题](/images/pd-vs-kv-cache-pool/prefix-reuse.svg)
+现在再加一问「书里最重要的配角是谁？」假设这三个问题依次落到 P1、P2、P3，三处都没有本地缓存。图 3 里，沿着铜色箭头就能看出后两次请求省去了哪些工作。
 
-*图 2　只看两次请求的 Prefill。第二次仍然要发来完整输入，P2 根据输入查找可以复用的部分。两次请求的回答各自生成。*
+![本地未命中且没有共享池时三个实例都要读小说。有共享池时，P2 和 P3 可以读回 P1 存好的前缀](/images/pd-vs-kv-cache-pool/pool-comparison.svg)
+
+*图 3　三次请求都带着同一本小说。下半图假设 P1 已写入缓存，P2 和 P3 都命中了相同前缀。图中省略了各自的解码过程。[查看两次请求简图](/images/pd-vs-kv-cache-pool/prefix-reuse.svg)*
 
 这里最容易忽略的是「前缀」两个字。下面两种问法，人读起来几乎一样，模型能复用的工作量却可能差很多。
 
@@ -72,12 +78,18 @@ tags = ['推理实践']
 
 ## 为什么 HY4-Flash 能做 PD 分离，接共享池却报错？
 
-把两张图叠在一起看，P 既可以把笔记交给本次回答的 D，也可以把可复用的部分存起来，供后来的请求读取。vLLM-Ascend 的通用部署文档里能看到三种连接器，各有分工。
+把两种能力用在一起时，P 先从共享池取回能复用的笔记，算完剩余输入，再把本次请求的缓存交给 D。新算出的部分也可以存回共享池，供以后的请求使用。
+
+![调度器把请求交给 P，P 与外部共享池交换缓存，D 接收本次请求的 KV 并继续生成回答](/images/pd-vs-kv-cache-pool/pd-with-pool.svg)
+
+*图 4　通用组合部署示意。① 到 ③ 是跨请求复用，④ 是同一次请求的 P/D 交接。编号只标出数据流，省略了调度细节。*
+
+这套组合能不能用，还要看具体模型支持哪些连接器。vLLM-Ascend 的通用部署文档里能看到下面三种配置。
 
 | 配置中看到的名字 | 它负责什么 |
 | --- | --- |
-| `MooncakeConnectorV2` | 图 1 的交接，把这次请求的缓存从 P 送到 D |
-| `AscendStoreConnector` | 图 2 的存取，向 Mooncake Store 等外部存储写入或读回缓存 |
+| `MooncakeConnectorV2` | 图 4 中的 ④，把这次请求的缓存从 P 送到 D |
+| `AscendStoreConnector` | 图 4 中的 ① 至 ③，向 Mooncake Store 等外部存储写入或读回缓存 |
 | `MultiConnector` | 把多个连接器组合起来，例如同时配置上面两种能力 |
 
 MooncakeConnectorV2 和 Mooncake Store 名字里都有 Mooncake，容易让人以为配了传输就顺带开了存储。可以对照[外部池化说明](https://github.com/vllm-project/vllm-ascend/blob/394f8c79a64a20a109255ebba81d41a431b1424e/docs/source/user_guide/feature_guide/kv_cache_pool_ascend_store.md#L3-L9)和[组合配置示例](https://github.com/vllm-project/vllm-ascend/blob/394f8c79a64a20a109255ebba81d41a431b1424e/docs/source/tutorials/features/pd_disaggregation_mooncake_multi_node.md#L166-L204)，看启动参数最外层的 `kv_connector` 究竟填了谁。
@@ -87,7 +99,9 @@ MooncakeConnectorV2 和 Mooncake Store 名字里都有 Mooncake，容易让人�
 1. 最外层的 `kv_connector` 填的是 `MooncakeConnectorV2`。
 2. `use_layerwise` 为 `false`，也可以省略这个参数。这里采用的是 D 主动拉取缓存的方式。
 
-只要有一项不满足，就会收到这条报错。
+![未配置传输时跳过检查。配置后只有最外层为 MooncakeConnectorV2 且关闭逐层传输才能通过](/images/pd-vs-kv-cache-pool/hy4-check.svg)
+
+*图 5　沿着自己的配置往下走。两个红色分支都会触发下面这条报错。*
 
 > `HY4 Flash PD requires MooncakeConnectorV2 in pull mode`
 
@@ -99,16 +113,15 @@ MooncakeConnectorV2 和 Mooncake Store 名字里都有 Mooncake，容易让人�
 
 要回答这个问题，得先看看 HY4-Flash 的一页笔记里究竟写了什么。
 
-在 [HY4-Flash 的稀疏注意力层](/posts/hy4-flash-attention/)里，模型还要从历史内容中挑出值得细看的部分。它会把相邻 token 的索引信息按组汇总，帮助后续检索。这里的 **IndexPool** 发生在模型内部，处理的是「读哪些历史内容」。图 2 的外部缓存池属于推理框架，处理的是「上一次算出的数据存到哪里、谁能取回来」。
+在 [HY4-Flash 的稀疏注意力层](/posts/hy4-flash-attention/)里，模型还要从历史内容中挑出值得细看的部分。它会把相邻 token 的索引信息按组汇总，帮助后续检索。这里的 **IndexPool** 发生在模型内部，处理的是「读哪些历史内容」。图 3 的外部缓存池属于推理框架，处理的是「上一次算出的数据存到哪里、谁能取回来」。
 
 两者的交集在缓存里。以启用 FP8 KV 和增量 IndexPool、每 4 个 token 一组的实现为例，下面按**单层、单个 token 对应的物理缓存行**算一笔账。
 
-| 缓存行里存的内容 | 占用 |
-| --- | ---: |
-| 压缩表示、旋转位置编码相关数据、量化缩放值 | 512 + 128 + 16 = 656 字节 |
-| 原始索引 Key 和三个位置坐标 | 128 × 2 + 3 × 8 = 280 字节 |
-| 分摊到这一行的分组索引 Key | 128 × 2 ÷ 4 = 64 字节 |
-| 合计 | **1,000 字节** |
+![单层每个 token 的 1,000 字节缓存由 656 字节 KV 和 344 字节索引及位置数据组成](/images/pd-vs-kv-cache-pool/cache-layout.svg)
+
+*图 6　这一行合计 1,000 字节。上方色条按字节数分配宽度，下方逐项列出用量。*
+
+铜色部分的 344 字节里，原始索引 Key 占 128 × 2 = 256 字节，三个位置坐标占 3 × 8 = 24 字节。还有一个 256 字节的分组索引 Key，由组内 4 个 token 平分，每行占 64 字节。
 
 这笔账可以从 [FP8 缓存常量](https://github.com/vllm-project/vllm-ascend/blob/394f8c79a64a20a109255ebba81d41a431b1424e/vllm_ascend/hisparse/c8.py#L15-L18)、[索引维度和坐标定义](https://github.com/vllm-project/vllm-ascend/blob/394f8c79a64a20a109255ebba81d41a431b1424e/vllm_ascend/ops/triton/hy_v4_flash/attention_geometry.py#L33-L44)以及[缓存行宽计算](https://github.com/vllm-project/vllm-ascend/blob/394f8c79a64a20a109255ebba81d41a431b1424e/vllm_ascend/models/hy_v4_flash/attention.py#L849-L861)核对。最后一项之所以除以 4，是因为[一组索引 Key 分散存进了这组 token 的各行](https://github.com/vllm-project/vllm-ascend/blob/394f8c79a64a20a109255ebba81d41a431b1424e/vllm_ascend/ops/triton/hy_v4_flash/indexpool_cache.py#L17-L36)。
 
@@ -120,4 +133,4 @@ MooncakeConnectorV2 和 Mooncake Store 名字里都有 Mooncake，容易让人�
 2. **接着算还对吗？** 固定输入和生成参数，对比从头计算与读回缓存后的下一步预测。尤其要测分组边界、缓存块边界和长上下文，检查索引及位置数据能否正确恢复。
 3. **等第一个字的时间缩短了吗？** 从发出请求到收到第一个输出 token 的时间叫 TTFT。共享池省下了一部分 Prefill 计算，也增加了查找、传输和恢复开销。在相同负载下比较冷、热两组请求，才能知道这笔账划不划算。
 
-回到开头的小说。如果你的目标是让长文阅读和回答生成各有一组卡，先看图 1。如果你希望下一次换台机器也能少读一遍小说，就沿着图 2 查一遍，看看笔记存过没有、找到了多少、取回来能不能接着用。
+回到开头的小说。如果你的目标是让长文阅读和回答生成各有一组卡，先看图 2。如果你希望下一次换台机器也能少读一遍小说，就沿着图 3 查一遍，看看笔记存过没有、找到了多少、取回来能不能接着用。

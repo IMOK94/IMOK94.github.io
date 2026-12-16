@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="571" viewBox="0 0 720 571" role="img" aria-labelledby="cache-layout-title cache-layout-desc">
+<title id="cache-layout-title">FP8 KV 与增量 IndexPool 的缓存行</title>
+<desc id="cache-layout-desc">FP8 KV 与增量 IndexPool 同时启用、分组比例为四时，单个稀疏层缓存行含 656 字节的 KV 数据和 344 字节的索引及位置数据。</desc>
+<style>text{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}</style>
+<defs>
+<marker id="cache-layout216056" markerWidth="13" markerHeight="13" refX="12" refY="6.5" orient="auto" markerUnits="userSpaceOnUse"><path fill="#216056" d="M0 0 13 6.5 0 13Z"/></marker>
+<marker id="cache-layout8b551f" markerWidth="13" markerHeight="13" refX="12" refY="6.5" orient="auto" markerUnits="userSpaceOnUse"><path fill="#8b551f" d="M0 0 13 6.5 0 13Z"/></marker>
+<marker id="cache-layout953f30" markerWidth="13" markerHeight="13" refX="12" refY="6.5" orient="auto" markerUnits="userSpaceOnUse"><path fill="#953f30" d="M0 0 13 6.5 0 13Z"/></marker>
+</defs>
+<rect x="0" y="0" width="720" height="571" rx="0" fill="#f8f9f6" stroke="none" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="31" rx="3" fill="#8b551f" stroke="none" stroke-width="1.5"/>
+<text x="53" y="54" text-anchor="start" fill="#193e38" font-size="29" font-weight="700">FP8 KV 与增量 IndexPool 的缓存行</text>
+<rect x="32" y="94" width="430" height="65" rx="10" fill="#216056" stroke="none" stroke-width="1.5"/>
+<rect x="464" y="94" width="224" height="65" rx="10" fill="#8b551f" stroke="none" stroke-width="1.5"/>
+<text x="247" y="135" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="700">KV  ·  656 字节</text>
+<text x="576" y="135" text-anchor="middle" fill="#ffffff" font-size="23" font-weight="700">其余 344 字节</text>
+<rect x="32" y="189" width="656" height="55" rx="6" fill="#e2eee8" stroke="none" stroke-width="1.5"/>
+<text x="55" y="225" text-anchor="start" fill="#193e38" font-size="24" font-weight="500">MLA 压缩表示</text>
+<text x="665" y="225" text-anchor="end" fill="#216056" font-size="24" font-weight="700">512 字节</text>
+<rect x="32" y="248" width="656" height="55" rx="6" fill="#e2eee8" stroke="none" stroke-width="1.5"/>
+<text x="55" y="284" text-anchor="start" fill="#193e38" font-size="24" font-weight="500">旋转位置编码（RoPE）</text>
+<text x="665" y="284" text-anchor="end" fill="#216056" font-size="24" font-weight="700">128 字节</text>
+<rect x="32" y="307" width="656" height="55" rx="6" fill="#e2eee8" stroke="none" stroke-width="1.5"/>
+<text x="55" y="343" text-anchor="start" fill="#193e38" font-size="24" font-weight="500">量化缩放值（Scale）</text>
+<text x="665" y="343" text-anchor="end" fill="#216056" font-size="24" font-weight="700">16 字节</text>
+<rect x="32" y="378" width="656" height="55" rx="6" fill="#f6ebd8" stroke="none" stroke-width="1.5"/>
+<text x="55" y="414" text-anchor="start" fill="#193e38" font-size="24" font-weight="500">原始索引 Key</text>
+<text x="665" y="414" text-anchor="end" fill="#8b551f" font-size="24" font-weight="700">256 字节</text>
+<rect x="32" y="437" width="656" height="55" rx="6" fill="#f6ebd8" stroke="none" stroke-width="1.5"/>
+<text x="55" y="473" text-anchor="start" fill="#193e38" font-size="24" font-weight="500">三个位置坐标</text>
+<text x="665" y="473" text-anchor="end" fill="#8b551f" font-size="24" font-weight="700">24 字节</text>
+<rect x="32" y="496" width="656" height="55" rx="6" fill="#f6ebd8" stroke="none" stroke-width="1.5"/>
+<text x="55" y="532" text-anchor="start" fill="#193e38" font-size="24" font-weight="500">分组索引 Key 分摊</text>
+<text x="665" y="532" text-anchor="end" fill="#8b551f" font-size="24" font-weight="700">64 字节</text>
+</svg>

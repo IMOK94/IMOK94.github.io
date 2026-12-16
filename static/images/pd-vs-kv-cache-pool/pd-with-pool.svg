@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="696" viewBox="0 0 720 696" role="img" aria-labelledby="pd-with-pool-title pd-with-pool-desc">
+<title id="pd-with-pool-title">PD 分离和共享池如何配合？</title>
+<desc id="pd-with-pool-desc">调度器将请求交给 P。P 查询共享池，取回命中部分，计算剩余内容并可写回新增缓存。D 接收本次请求的 KV，继续生成并返回回答。</desc>
+<style>text{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}</style>
+<defs>
+<marker id="pd-with-pool216056" markerWidth="13" markerHeight="13" refX="12" refY="6.5" orient="auto" markerUnits="userSpaceOnUse"><path fill="#216056" d="M0 0 13 6.5 0 13Z"/></marker>
+<marker id="pd-with-pool8b551f" markerWidth="13" markerHeight="13" refX="12" refY="6.5" orient="auto" markerUnits="userSpaceOnUse"><path fill="#8b551f" d="M0 0 13 6.5 0 13Z"/></marker>
+<marker id="pd-with-pool953f30" markerWidth="13" markerHeight="13" refX="12" refY="6.5" orient="auto" markerUnits="userSpaceOnUse"><path fill="#953f30" d="M0 0 13 6.5 0 13Z"/></marker>
+</defs>
+<rect x="0" y="0" width="720" height="696" rx="0" fill="#f8f9f6" stroke="none" stroke-width="1.5"/>
+<rect x="30" y="28" width="7" height="31" rx="3" fill="#8b551f" stroke="none" stroke-width="1.5"/>
+<text x="53" y="54" text-anchor="start" fill="#193e38" font-size="29" font-weight="700">PD 分离和共享池如何配合？</text>
+<rect x="32" y="96" width="157" height="63" rx="11" fill="#ffffff" stroke="#cad8cf" stroke-width="1.5"/>
+<text x="110.5" y="135.66" text-anchor="middle" fill="#193e38" font-size="24" font-weight="650">用户请求</text>
+<path d="M189 128H234" stroke="#216056" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#pd-with-pool216056)"/>
+<rect x="235" y="96" width="206" height="63" rx="11" fill="#ffffff" stroke="#cad8cf" stroke-width="1.5"/>
+<text x="338.0" y="135.66" text-anchor="middle" fill="#193e38" font-size="24" font-weight="650">请求调度器</text>
+<path d="M338 159V188H159V217" stroke="#216056" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#pd-with-pool216056)"/>
+<rect x="32" y="218" width="254" height="266" rx="12" fill="#216056" stroke="none" stroke-width="1.5"/>
+<text x="159" y="283" text-anchor="middle" fill="#ffffff" font-size="30" font-weight="700">P · Prefill</text>
+<text x="159" y="346" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="500">复用命中部分</text>
+<text x="159" y="392" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="500">计算剩余输入</text>
+<rect x="471" y="218" width="217" height="266" rx="13" fill="#f6ebd8" stroke="#d7bc92" stroke-width="1.5"/>
+<text x="580" y="280" text-anchor="middle" fill="#8b551f" font-size="27" font-weight="700">外部共享池</text>
+<text x="580" y="341" text-anchor="middle" fill="#8b551f" font-size="24" font-weight="500">Mooncake</text>
+<text x="580" y="375" text-anchor="middle" fill="#8b551f" font-size="24" font-weight="500">Store</text>
+<text x="580" y="427" text-anchor="middle" fill="#8b551f" font-size="23" font-weight="500">或 MemCache</text>
+<text x="378" y="266" text-anchor="middle" fill="#8b551f" font-size="22" font-weight="500">① 查前缀</text>
+<path d="M286 281H470" stroke="#8b551f" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#pd-with-pool8b551f)"/>
+<text x="378" y="346" text-anchor="middle" fill="#8b551f" font-size="22" font-weight="500">② 取回命中块</text>
+<path d="M471 361H287" stroke="#8b551f" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#pd-with-pool8b551f)"/>
+<text x="378" y="426" text-anchor="middle" fill="#8b551f" font-size="22" font-weight="500">③ 存新块</text>
+<path d="M286 441H470" stroke="#8b551f" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#pd-with-pool8b551f)"/>
+<path d="M159 484V566" stroke="#216056" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#pd-with-pool216056)"/>
+<text x="185" y="534" text-anchor="start" fill="#216056" font-size="24" font-weight="650">④ 交接本次请求的 KV Cache</text>
+<rect x="32" y="567" width="254" height="96" rx="11" fill="#216056" stroke="none" stroke-width="1.5"/>
+<text x="159.0" y="606.0" text-anchor="middle" fill="#ffffff" font-size="25" font-weight="650">D · Decode</text>
+<text x="159.0" y="641.0" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="500">继续生成回答</text>
+<path d="M286 619H470" stroke="#216056" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#pd-with-pool216056)"/>
+<text x="378" y="601" text-anchor="middle" fill="#216056" font-size="23" font-weight="500">⑤ 返回</text>
+<rect x="471" y="567" width="217" height="96" rx="11" fill="#ffffff" stroke="#cad8cf" stroke-width="1.5"/>
+<text x="579.5" y="623.16" text-anchor="middle" fill="#193e38" font-size="24" font-weight="650">用户收到回答</text>
+</svg>
