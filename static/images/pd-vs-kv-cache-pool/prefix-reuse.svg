@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 622" width="720" height="622" role="img" aria-labelledby="title desc">
+  <title id="title">第二次提问，换个实例接着读</title>
+  <desc id="desc">第一次请求由 P1 把小说前缀的缓存写入共享池。第二次由 P2 取回命中的缓存，计算未命中的部分和新问题。</desc>
+  <style>
+    text { font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif; font-size:24px; fill:#203f39 }
+    .heading { font-weight:700; font-size:30px }
+    .main { font-weight:700; font-size:27px }
+    .small { font-size:22px }
+    .muted { fill:#49615b }
+    .copper { fill:#89551d }
+    .light { fill:#fffdf7 }
+    .step { font-size:23px; font-weight:700; letter-spacing:1px }
+  </style>
+  <rect width="720" height="622" fill="#f8f9f6"/>
+  <rect x="36" y="34" width="7" height="30" rx="3" fill="#a26a2c"/>
+  <text x="60" y="60" class="heading">第二次提问，换个实例接着读</text>
+  <rect x="36" y="98" width="648" height="126" rx="14" fill="#e6efea" stroke="#aec8bb"/>
+  <path d="M186 120v82" stroke="#a1bdb0" stroke-width="2"/>
+  <text x="111" y="155" class="main" text-anchor="middle">第一问</text>
+  <text x="111" y="189" class="small muted" text-anchor="middle">实例 P1</text>
+  <text x="214" y="152" class="main">小说全文 ＋ 主人公是谁？</text>
+  <text x="214" y="190" class="muted">计算输入，保存可复用的部分</text>
+  <path d="M111 224v65" stroke="#9b6223" stroke-width="4"/>
+  <path d="M100 284h22l-11 17z" fill="#9b6223"/>
+  <text x="152" y="270.5" class="copper">写入小说前缀的缓存块</text>
+  <rect x="36" y="301" width="648" height="92" rx="14" fill="#1d4841"/>
+  <text x="360" y="356" text-anchor="middle" class="main light">外部 KV Cache 共享池</text>
+  <path d="M111 393v65" stroke="#9b6223" stroke-width="4"/>
+  <path d="M100 453h22l-11 17z" fill="#9b6223"/>
+  <text x="152" y="439.5" class="copper">读回匹配的缓存块</text>
+  <rect x="36" y="470" width="648" height="126" rx="14" fill="#e6efea" stroke="#aec8bb"/>
+  <path d="M186 492v82" stroke="#a1bdb0" stroke-width="2"/>
+  <text x="111" y="527" class="main" text-anchor="middle">第二问</text>
+  <text x="111" y="561" class="small muted" text-anchor="middle">实例 P2</text>
+  <text x="214" y="524" class="main">小说全文 ＋ 最后去了哪里？</text>
+  <text x="214" y="562" class="muted">只算未命中的部分和新问题</text>
+</svg>

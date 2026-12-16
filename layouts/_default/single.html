@@ -41,7 +41,7 @@
     <div class="article-layout">
       <article class="article-main">
         <header class="article-header">
-          <div class="article-meta"><span class="topic">{{ $topic }}</span>{{ if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>{{ end }}<span class="reading-time">{{ partial "reading-time.html" . }}</span></div>
+          <div class="article-meta"><span class="topic">{{ $topic }}</span>{{ partial "post-tags.html" . }}{{ if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>{{ end }}<span class="reading-time">{{ partial "reading-time.html" . }}</span></div>
           <h1>{{ .Title }}</h1>
           {{ with .Description }}<p>{{ . }}</p>{{ end }}
         </header>

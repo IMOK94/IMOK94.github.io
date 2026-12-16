@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 526" width="720" height="526" role="img" aria-labelledby="title desc">
+  <title id="title">同一次提问，P 读完，D 接着写</title>
+  <desc id="desc">用八张卡做 PD 分离。P 处理输入，D 从 P 拉取 KV Cache，接着生成回答。</desc>
+  <style>
+    text { font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif; font-size:24px; fill:#203f39 }
+    .heading { font-weight:700; font-size:30px }
+    .main { font-weight:700; font-size:27px }
+    .small { font-size:22px }
+    .muted { fill:#49615b }
+    .copper { fill:#89551d }
+    .light { fill:#fffdf7 }
+    .step { font-size:23px; font-weight:700; letter-spacing:1px }
+  </style>
+  <rect width="720" height="526" fill="#f8f9f6"/>
+  <rect x="36" y="34" width="7" height="30" rx="3" fill="#a26a2c"/>
+  <text x="60" y="60" class="heading">同一次提问，P 读完，D 接着写</text>
+  <rect x="36" y="99" width="648" height="126" rx="14" fill="#e6efea" stroke="#aec8bb"/>
+  <path d="M186 121v82" stroke="#a1bdb0" stroke-width="2"/>
+  <text x="111" y="156" class="main" text-anchor="middle">P · 读</text>
+  <text x="111" y="190" class="small muted" text-anchor="middle">Prefill</text>
+  <text x="214" y="153" class="main">处理小说全文和问题</text>
+  <text x="214" y="191" class="muted">前 4 张卡算出并保留 KV Cache</text>
+  <path d="M111 225v96" stroke="#9b6223" stroke-width="4"/>
+  <path d="M100 316h22l-11 17z" fill="#9b6223"/>
+  <text x="152" y="287" class="copper">KV Cache 从 P 传到 D</text>
+  <rect x="36" y="333" width="648" height="126" rx="14" fill="#e6efea" stroke="#aec8bb"/>
+  <path d="M186 355v82" stroke="#a1bdb0" stroke-width="2"/>
+  <text x="111" y="390" class="main" text-anchor="middle">D · 写</text>
+  <text x="111" y="424" class="small muted" text-anchor="middle">Decode</text>
+  <text x="214" y="387" class="main">根据前文，继续生成回答</text>
+  <text x="214" y="425" class="muted">后 4 张卡接收缓存，逐步往下写</text>
+  <text x="360" y="501" class="small muted" text-anchor="middle">这次交接服务于同一个请求。</text>
+</svg>

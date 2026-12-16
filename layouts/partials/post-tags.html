@@ -1,0 +1,3 @@
+{{- range .Params.tags -}}
+  <a class="post-tag" href="{{ "posts/" | relURL }}?q=%23{{ . }}">#{{ . }}</a>
+{{- end -}}
