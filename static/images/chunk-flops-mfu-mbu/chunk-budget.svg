@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="720" height="460" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 460" role="img" aria-labelledby="chunk-budget-title chunk-budget-desc" id="chunk-budget-root">
+<title id="chunk-budget-title">单卡每轮最多处理 8192 个 token</title>
+<desc id="chunk-budget-desc">前三轮每个请求各读 1024 个 token，第四轮各读 256 个，八个请求共用四轮读完。</desc>
+<style>text{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="720" height="460" rx="0" fill="#f8f9f6"/>
+<rect x="32" y="28" width="8" height="32" rx="2" fill="#935014"/>
+<text x="56" y="54" text-anchor="start" fill="#193e38" font-size="31" font-weight="700">单卡每轮最多处理 8192 个 token</text>
+<text x="32" y="100" text-anchor="start" fill="#425f59" font-size="25" font-weight="500">8 个请求，每个请求有 3328 个 token</text>
+<text x="32" y="162" text-anchor="start" fill="#216056" font-size="24" font-weight="600">第 1 轮</text>
+<rect x="136" y="132" width="448" height="44" rx="4" fill="#e1e9e5"/>
+<rect x="136" y="132" width="56" height="44" rx="0" fill="#216056"/>
+<rect x="192" y="132" width="56" height="44" rx="0" fill="#216056"/>
+<rect x="248" y="132" width="56" height="44" rx="0" fill="#216056"/>
+<rect x="304" y="132" width="56" height="44" rx="0" fill="#216056"/>
+<rect x="360" y="132" width="56" height="44" rx="0" fill="#216056"/>
+<rect x="416" y="132" width="56" height="44" rx="0" fill="#216056"/>
+<rect x="472" y="132" width="56" height="44" rx="0" fill="#216056"/>
+<rect x="528" y="132" width="56" height="44" rx="0" fill="#216056"/>
+<rect x="191" y="132" width="2" height="44" rx="0" fill="#f8f9f6"/>
+<rect x="247" y="132" width="2" height="44" rx="0" fill="#f8f9f6"/>
+<rect x="303" y="132" width="2" height="44" rx="0" fill="#f8f9f6"/>
+<rect x="359" y="132" width="2" height="44" rx="0" fill="#f8f9f6"/>
+<rect x="415" y="132" width="2" height="44" rx="0" fill="#f8f9f6"/>
+<rect x="471" y="132" width="2" height="44" rx="0" fill="#f8f9f6"/>
+<rect x="527" y="132" width="2" height="44" rx="0" fill="#f8f9f6"/>
+<text x="688" y="163" text-anchor="end" fill="#216056" font-size="29" font-weight="700">8192</text>
+<text x="32" y="222" text-anchor="start" fill="#216056" font-size="24" font-weight="600">第 2 轮</text>
+<rect x="136" y="192" width="448" height="44" rx="4" fill="#e1e9e5"/>
+<rect x="136" y="192" width="56" height="44" rx="0" fill="#216056"/>
+<rect x="192" y="192" width="56" height="44" rx="0" fill="#216056"/>
+<rect x="248" y="192" width="56" height="44" rx="0" fill="#216056"/>
+<rect x="304" y="192" width="56" height="44" rx="0" fill="#216056"/>
+<rect x="360" y="192" width="56" height="44" rx="0" fill="#216056"/>
+<rect x="416" y="192" width="56" height="44" rx="0" fill="#216056"/>
+<rect x="472" y="192" width="56" height="44" rx="0" fill="#216056"/>
+<rect x="528" y="192" width="56" height="44" rx="0" fill="#216056"/>
+<rect x="191" y="192" width="2" height="44" rx="0" fill="#f8f9f6"/>
+<rect x="247" y="192" width="2" height="44" rx="0" fill="#f8f9f6"/>
+<rect x="303" y="192" width="2" height="44" rx="0" fill="#f8f9f6"/>
+<rect x="359" y="192" width="2" height="44" rx="0" fill="#f8f9f6"/>
+<rect x="415" y="192" width="2" height="44" rx="0" fill="#f8f9f6"/>
+<rect x="471" y="192" width="2" height="44" rx="0" fill="#f8f9f6"/>
+<rect x="527" y="192" width="2" height="44" rx="0" fill="#f8f9f6"/>
+<text x="688" y="223" text-anchor="end" fill="#216056" font-size="29" font-weight="700">8192</text>
+<text x="32" y="282" text-anchor="start" fill="#216056" font-size="24" font-weight="600">第 3 轮</text>
+<rect x="136" y="252" width="448" height="44" rx="4" fill="#e1e9e5"/>
+<rect x="136" y="252" width="56" height="44" rx="0" fill="#216056"/>
+<rect x="192" y="252" width="56" height="44" rx="0" fill="#216056"/>
+<rect x="248" y="252" width="56" height="44" rx="0" fill="#216056"/>
+<rect x="304" y="252" width="56" height="44" rx="0" fill="#216056"/>
+<rect x="360" y="252" width="56" height="44" rx="0" fill="#216056"/>
+<rect x="416" y="252" width="56" height="44" rx="0" fill="#216056"/>
+<rect x="472" y="252" width="56" height="44" rx="0" fill="#216056"/>
+<rect x="528" y="252" width="56" height="44" rx="0" fill="#216056"/>
+<rect x="191" y="252" width="2" height="44" rx="0" fill="#f8f9f6"/>
+<rect x="247" y="252" width="2" height="44" rx="0" fill="#f8f9f6"/>
+<rect x="303" y="252" width="2" height="44" rx="0" fill="#f8f9f6"/>
+<rect x="359" y="252" width="2" height="44" rx="0" fill="#f8f9f6"/>
+<rect x="415" y="252" width="2" height="44" rx="0" fill="#f8f9f6"/>
+<rect x="471" y="252" width="2" height="44" rx="0" fill="#f8f9f6"/>
+<rect x="527" y="252" width="2" height="44" rx="0" fill="#f8f9f6"/>
+<text x="688" y="283" text-anchor="end" fill="#216056" font-size="29" font-weight="700">8192</text>
+<text x="32" y="342" text-anchor="start" fill="#935014" font-size="24" font-weight="600">第 4 轮</text>
+<rect x="136" y="312" width="448" height="44" rx="4" fill="#e1e9e5"/>
+<rect x="136" y="312" width="14" height="44" rx="0" fill="#935014"/>
+<rect x="150" y="312" width="14" height="44" rx="0" fill="#935014"/>
+<rect x="164" y="312" width="14" height="44" rx="0" fill="#935014"/>
+<rect x="178" y="312" width="14" height="44" rx="0" fill="#935014"/>
+<rect x="192" y="312" width="14" height="44" rx="0" fill="#935014"/>
+<rect x="206" y="312" width="14" height="44" rx="0" fill="#935014"/>
+<rect x="220" y="312" width="14" height="44" rx="0" fill="#935014"/>
+<rect x="234" y="312" width="14" height="44" rx="0" fill="#935014"/>
+<rect x="149" y="312" width="2" height="44" rx="0" fill="#f8f9f6"/>
+<rect x="163" y="312" width="2" height="44" rx="0" fill="#f8f9f6"/>
+<rect x="177" y="312" width="2" height="44" rx="0" fill="#f8f9f6"/>
+<rect x="191" y="312" width="2" height="44" rx="0" fill="#f8f9f6"/>
+<rect x="205" y="312" width="2" height="44" rx="0" fill="#f8f9f6"/>
+<rect x="219" y="312" width="2" height="44" rx="0" fill="#f8f9f6"/>
+<rect x="233" y="312" width="2" height="44" rx="0" fill="#f8f9f6"/>
+<text x="688" y="343" text-anchor="end" fill="#935014" font-size="29" font-weight="700">2048</text>
+<rect x="32" y="384" width="656" height="1" rx="0" fill="#b4c7c0"/>
+<text x="32" y="428" text-anchor="start" fill="#216056" font-size="24" font-weight="700">满块</text>
+<text x="104" y="428" text-anchor="start" fill="#193e38" font-size="24" font-weight="500">8 × 1024 = 8192</text>
+<text x="384" y="428" text-anchor="start" fill="#935014" font-size="24" font-weight="700">尾块</text>
+<text x="456" y="428" text-anchor="start" fill="#193e38" font-size="24" font-weight="500">8 × 256 = 2048</text>
+</svg>
