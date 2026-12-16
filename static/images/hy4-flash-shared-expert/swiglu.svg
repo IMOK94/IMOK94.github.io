@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="748" viewBox="0 0 720 748" role="img" aria-labelledby="swiglu-title swiglu-desc" id="swiglu-root">
+<title id="swiglu-title">共享专家里的三个投影</title>
+<desc id="swiglu-desc">gate 经过 SiLU 后与 up 逐项相乘，down 将 1536 个中间特征映射回 3072 维。</desc>
+<defs>
+      <style>#swiglu-root text { font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums }</style><marker id="swiglu-swiglu-arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L12 6L0 12Z" fill="#47655f"/></marker></defs>
+<rect width="720" height="748" fill="#f8f9f6"/>
+<rect x="32" y="32" width="8" height="32" rx="2" fill="#935014"/>
+<text x="56" y="58" fill="#193e38" font-size="31" font-weight="700">共享专家里的三个投影</text>
+<path d="M184 168V222" fill="none" stroke="#47655f" stroke-width="3" stroke-linejoin="round" marker-end="url(#swiglu-swiglu-arrow)"/>
+<path d="M536 168V222" fill="none" stroke="#47655f" stroke-width="3" stroke-linejoin="round" marker-end="url(#swiglu-swiglu-arrow)"/>
+<path d="M184 332V374" fill="none" stroke="#47655f" stroke-width="3" stroke-linejoin="round" marker-end="url(#swiglu-swiglu-arrow)"/>
+<path d="M184 448V494" fill="none" stroke="#47655f" stroke-width="3" stroke-linejoin="round" marker-end="url(#swiglu-swiglu-arrow)"/>
+<path d="M536 332V494" fill="none" stroke="#47655f" stroke-width="3" stroke-linejoin="round" marker-end="url(#swiglu-swiglu-arrow)"/>
+<path d="M360 572V618" fill="none" stroke="#47655f" stroke-width="3" stroke-linejoin="round" marker-end="url(#swiglu-swiglu-arrow)"/>
+<rect x="104" y="96" width="512" height="72" rx="12" fill="#e9eeeb" stroke="#9db6ad" stroke-width="2"/>
+<text x="360" y="141" text-anchor="middle" fill="#193e38" font-size="28" font-weight="700">输入 x · 3072 维</text>
+<rect x="28" y="224" width="312" height="108" rx="12" fill="#e0f0e9" stroke="#6b9e91" stroke-width="2"/>
+<text x="184" y="267" text-anchor="middle" fill="#165549" font-size="28" font-weight="700">gate 投影</text>
+<text x="184" y="307" text-anchor="middle" fill="#165549" font-size="25" font-weight="500">3072 → 1536</text>
+<rect x="380" y="224" width="312" height="108" rx="12" fill="#fbefde" stroke="#cc9668" stroke-width="2"/>
+<text x="536" y="267" text-anchor="middle" fill="#814112" font-size="28" font-weight="700">up 投影</text>
+<text x="536" y="307" text-anchor="middle" fill="#814112" font-size="25" font-weight="500">3072 → 1536</text>
+<rect x="28" y="376" width="312" height="72" rx="12" fill="#e0f0e9" stroke="#6b9e91" stroke-width="2"/>
+<text x="184" y="421" text-anchor="middle" fill="#165549" font-size="28" font-weight="700">SiLU 激活</text>
+<rect x="80" y="496" width="560" height="76" rx="12" fill="#e9eeeb" stroke="#9db6ad" stroke-width="2"/>
+<text x="360" y="543" text-anchor="middle" fill="#193e38" font-size="28" font-weight="700">对应位置相乘 · 1536 维</text>
+<rect x="80" y="620" width="560" height="96" rx="12" fill="#20584f" stroke="#20584f" stroke-width="2"/>
+<text x="360" y="657" text-anchor="middle" fill="#ffffff" font-size="28" font-weight="700">down 投影</text>
+<text x="360" y="697" text-anchor="middle" fill="#ffffff" font-size="25" font-weight="500">1536 → 3072</text>
+</svg>

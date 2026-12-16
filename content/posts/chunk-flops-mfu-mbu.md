@@ -3,7 +3,6 @@ title = '用一轮推理读懂 Chunk、FLOPs、MFU 和 MBU'
 date = '2026-12-16T17:15:00+08:00'
 description = '一张卡一轮处理 8192 个 token，每个请求能分到多少？同一批输入从 100 毫秒缩短到 80 毫秒，为什么带宽利用率反而低了？用两张图和一笔手算读懂推理性能表。'
 draft = false
-tags = ['推理实践']
 
 [params]
   topic = 'AI Infra 推理'

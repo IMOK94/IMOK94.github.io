@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="596" viewBox="0 0 720 596" role="img" aria-labelledby="expert-paths-title expert-paths-desc" id="expert-paths-root">
+<title id="expert-paths-title">一个 token，会经过哪些专家？</title>
+<desc id="expert-paths-desc">共享专家接收每个 token，另一路选 16 个专家在潜空间计算，随后两路结果相加并归一化。</desc>
+<defs>
+      <style>#expert-paths-root text { font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums }</style><marker id="expert-paths-expert-paths-arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L12 6L0 12Z" fill="#47655f"/></marker></defs>
+<rect width="720" height="596" fill="#f8f9f6"/>
+<rect x="32" y="32" width="8" height="32" rx="2" fill="#935014"/>
+<text x="56" y="58" fill="#193e38" font-size="31" font-weight="700">一个 token，会经过哪些专家？</text>
+<path d="M184 176V230" fill="none" stroke="#47655f" stroke-width="3" stroke-linejoin="round" marker-end="url(#expert-paths-expert-paths-arrow)"/>
+<path d="M536 176V230" fill="none" stroke="#47655f" stroke-width="3" stroke-linejoin="round" marker-end="url(#expert-paths-expert-paths-arrow)"/>
+<path d="M184 428V482" fill="none" stroke="#47655f" stroke-width="3" stroke-linejoin="round" marker-end="url(#expert-paths-expert-paths-arrow)"/>
+<path d="M536 428V482" fill="none" stroke="#47655f" stroke-width="3" stroke-linejoin="round" marker-end="url(#expert-paths-expert-paths-arrow)"/>
+<rect x="104" y="100" width="512" height="76" rx="12" fill="#e9eeeb" stroke="#9db6ad" stroke-width="2"/>
+<text x="360" y="147" text-anchor="middle" fill="#193e38" font-size="28" font-weight="700">同一个 token 的 3072 维输入</text>
+<rect x="28" y="232" width="312" height="196" rx="12" fill="#e0f0e9" stroke="#6b9e91" stroke-width="2"/>
+<text x="184" y="279" text-anchor="middle" fill="#165549" font-size="28" font-weight="700">1 个共享专家</text>
+<text x="184" y="319" text-anchor="middle" fill="#165549" font-size="25" font-weight="500">每个 token 都算</text>
+<text x="184" y="359" text-anchor="middle" fill="#165549" font-size="25" font-weight="500">直接处理原始输入</text>
+<text x="184" y="399" text-anchor="middle" fill="#165549" font-size="25" font-weight="500">输出 3072 维</text>
+<rect x="380" y="232" width="312" height="196" rx="12" fill="#fbefde" stroke="#cc9668" stroke-width="2"/>
+<text x="536" y="279" text-anchor="middle" fill="#814112" font-size="28" font-weight="700">512 选 16</text>
+<text x="536" y="319" text-anchor="middle" fill="#814112" font-size="25" font-weight="500">选中的路由专家</text>
+<text x="536" y="359" text-anchor="middle" fill="#814112" font-size="25" font-weight="500">在 1536 维上计算</text>
+<text x="536" y="399" text-anchor="middle" fill="#814112" font-size="25" font-weight="500">加权后投回 3072 维</text>
+<rect x="80" y="484" width="560" height="80" rx="12" fill="#20584f" stroke="#20584f" stroke-width="2"/>
+<text x="360" y="533" text-anchor="middle" fill="#ffffff" font-size="28" font-weight="700">两路逐项相加，再做归一化</text>
+</svg>
