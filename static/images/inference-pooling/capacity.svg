@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="768" height="600" viewBox="0 0 768 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="capacity-title capacity-desc" id="capacity-root">
+<title id="capacity-title">同样两个实例，为什么能少排两个请求？</title>
+<desc id="capacity-desc">甲有六个请求，乙有一个，按业务分配时甲有两个请求排队，共用实例池后，B 可以接下这两个请求。</desc>
+  <defs>
+      <style>text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}</style>
+  </defs>
+<rect x="0" y="0" width="768" height="600" fill="#f8f9f6" rx="0" stroke="none" stroke-width="2"/>
+<rect x="40" y="32" width="8" height="36" fill="#8b551f" rx="3" stroke="none" stroke-width="2"/>
+<text x="68" y="61" font-size="32" font-weight="700" text-anchor="start" fill="#193e38">同样两个实例，为什么能少排两个请求？</text>
+<text x="40" y="110" font-size="26" font-weight="500" text-anchor="start" fill="#465e57">每格可处理一个请求，每个实例有四个位置。</text>
+<text x="40" y="176" font-size="28" font-weight="680" text-anchor="start" fill="#193e38">按业务分配</text>
+<text x="728" y="176" font-size="27" font-weight="650" text-anchor="end" fill="#8b551f">甲5、甲6 排队</text>
+<text x="40" y="242" font-size="26" font-weight="600" text-anchor="start" fill="#193e38">实例 A</text>
+<rect x="152" y="200" width="132" height="60" fill="#216056" rx="6" stroke="#216056" stroke-width="2"/>
+<text x="218" y="240" font-size="26" font-weight="600" text-anchor="middle" fill="#ffffff">甲1</text>
+<rect x="300" y="200" width="132" height="60" fill="#216056" rx="6" stroke="#216056" stroke-width="2"/>
+<text x="366" y="240" font-size="26" font-weight="600" text-anchor="middle" fill="#ffffff">甲2</text>
+<rect x="448" y="200" width="132" height="60" fill="#216056" rx="6" stroke="#216056" stroke-width="2"/>
+<text x="514" y="240" font-size="26" font-weight="600" text-anchor="middle" fill="#ffffff">甲3</text>
+<rect x="596" y="200" width="132" height="60" fill="#216056" rx="6" stroke="#216056" stroke-width="2"/>
+<text x="662" y="240" font-size="26" font-weight="600" text-anchor="middle" fill="#ffffff">甲4</text>
+<text x="40" y="322" font-size="26" font-weight="600" text-anchor="start" fill="#193e38">实例 B</text>
+<rect x="152" y="280" width="132" height="60" fill="#dcebe4" rx="6" stroke="#abc8b7" stroke-width="2"/>
+<text x="218" y="320" font-size="26" font-weight="600" text-anchor="middle" fill="#193e38">乙1</text>
+<rect x="300" y="280" width="132" height="60" fill="#ffffff" rx="6" stroke="#acbab3" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="366" y="320" font-size="26" font-weight="600" text-anchor="middle" fill="#465e57">空</text>
+<rect x="448" y="280" width="132" height="60" fill="#ffffff" rx="6" stroke="#acbab3" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="514" y="320" font-size="26" font-weight="600" text-anchor="middle" fill="#465e57">空</text>
+<rect x="596" y="280" width="132" height="60" fill="#ffffff" rx="6" stroke="#acbab3" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="662" y="320" font-size="26" font-weight="600" text-anchor="middle" fill="#465e57">空</text>
+<text x="40" y="404" font-size="28" font-weight="680" text-anchor="start" fill="#193e38">共用实例池</text>
+<text x="728" y="404" font-size="27" font-weight="650" text-anchor="end" fill="#216056">没有请求排队</text>
+<text x="40" y="470" font-size="26" font-weight="600" text-anchor="start" fill="#193e38">实例 A</text>
+<rect x="152" y="428" width="132" height="60" fill="#216056" rx="6" stroke="#216056" stroke-width="2"/>
+<text x="218" y="468" font-size="26" font-weight="600" text-anchor="middle" fill="#ffffff">甲1</text>
+<rect x="300" y="428" width="132" height="60" fill="#216056" rx="6" stroke="#216056" stroke-width="2"/>
+<text x="366" y="468" font-size="26" font-weight="600" text-anchor="middle" fill="#ffffff">甲2</text>
+<rect x="448" y="428" width="132" height="60" fill="#216056" rx="6" stroke="#216056" stroke-width="2"/>
+<text x="514" y="468" font-size="26" font-weight="600" text-anchor="middle" fill="#ffffff">甲3</text>
+<rect x="596" y="428" width="132" height="60" fill="#216056" rx="6" stroke="#216056" stroke-width="2"/>
+<text x="662" y="468" font-size="26" font-weight="600" text-anchor="middle" fill="#ffffff">甲4</text>
+<text x="40" y="550" font-size="26" font-weight="600" text-anchor="start" fill="#193e38">实例 B</text>
+<rect x="152" y="508" width="132" height="60" fill="#dcebe4" rx="6" stroke="#abc8b7" stroke-width="2"/>
+<text x="218" y="548" font-size="26" font-weight="600" text-anchor="middle" fill="#193e38">乙1</text>
+<rect x="300" y="508" width="132" height="60" fill="#8b551f" rx="6" stroke="#8b551f" stroke-width="2"/>
+<text x="366" y="548" font-size="26" font-weight="600" text-anchor="middle" fill="#ffffff">甲5</text>
+<rect x="448" y="508" width="132" height="60" fill="#8b551f" rx="6" stroke="#8b551f" stroke-width="2"/>
+<text x="514" y="548" font-size="26" font-weight="600" text-anchor="middle" fill="#ffffff">甲6</text>
+<rect x="596" y="508" width="132" height="60" fill="#ffffff" rx="6" stroke="#acbab3" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="662" y="548" font-size="26" font-weight="600" text-anchor="middle" fill="#465e57">空</text>
+</svg>

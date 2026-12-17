@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="768" height="680" viewBox="0 0 768 680" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="pool-map-title pool-map-desc" id="pool-map-root">
+<title id="pool-map-title">同一次提问，KV 搬了两次</title>
+<desc id="pool-map-desc">调度器在预填充池选 B，在解码池选 D1，共享池把前缀送给 B，B 把本次输入的 KV 交给 D1。</desc>
+<defs>
+      <style>text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}</style>
+<marker id="pool-map-tip8b551f" markerWidth="16" markerHeight="16" refX="15" refY="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L16 8 L0 16 Z" fill="#8b551f"/></marker>
+<marker id="pool-map-tip216056" markerWidth="16" markerHeight="16" refX="15" refY="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L16 8 L0 16 Z" fill="#216056"/></marker>
+</defs>
+<rect x="0" y="0" width="768" height="680" fill="#f8f9f6" rx="0" stroke="none" stroke-width="2"/>
+<rect x="40" y="32" width="8" height="36" fill="#8b551f" rx="3" stroke="none" stroke-width="2"/>
+<text x="68" y="61" font-size="32" font-weight="700" text-anchor="start" fill="#193e38">同一次提问，KV 搬了两次</text>
+<text x="40" y="112" font-size="26" font-weight="500" text-anchor="start" fill="#465e57">调度器选中 B 做预填充，选中 D1 继续生成。</text>
+<path d="M344 240 V188 Q344 176 356 176 H716 Q728 176 728 188 V352 Q728 364 716 364 H484 M396 364 H356 Q344 364 344 352 V310" stroke="#80978e" stroke-width="2" stroke-dasharray="8 6" fill="none"/>
+<path d="M396 460 H356 Q344 460 344 472 V628 Q344 640 356 640 H716 Q728 640 728 628 V472 Q728 460 716 460 H484" stroke="#80978e" stroke-width="2" stroke-dasharray="8 6" fill="none"/>
+<rect x="512" y="152" width="180" height="48" fill="#f8f9f6" rx="8" stroke="none" stroke-width="2"/>
+<text x="602" y="185" font-size="26" font-weight="650" text-anchor="middle" fill="#465e57">预填充池 P</text>
+<rect x="512" y="436" width="180" height="48" fill="#f8f9f6" rx="8" stroke="none" stroke-width="2"/>
+<text x="602" y="469" font-size="26" font-weight="650" text-anchor="middle" fill="#465e57">解码池 D</text>
+<line x1="232" y1="272" x2="366" y2="272" stroke="#8b551f" stroke-width="4" marker-end="url(#pool-map-tip8b551f)"/>
+<line x1="440" y1="328" x2="440" y2="494" stroke="#216056" stroke-width="4" marker-end="url(#pool-map-tip216056)"/>
+<rect x="249" y="214" width="100" height="44" fill="#f8f9f6" rx="8" stroke="none" stroke-width="2"/>
+<text x="299" y="248" font-size="26" font-weight="700" text-anchor="middle" fill="#8b551f">1 GiB</text>
+<rect x="460" y="390" width="152" height="44" fill="#f8f9f6" rx="8" stroke="none" stroke-width="2"/>
+<text x="470" y="420" font-size="27" font-weight="700" text-anchor="start" fill="#216056">1056 MiB</text>
+<rect x="40" y="216" width="192" height="112" fill="#f6e8cf" rx="8" stroke="#8b551f" stroke-width="2"/>
+<text x="136" y="262" font-size="28" font-weight="700" text-anchor="middle" fill="#8b551f">共享 KV 池</text>
+<text x="136" y="301" font-size="25" font-weight="500" text-anchor="middle" fill="#193e38">手册前缀</text>
+<rect x="368" y="216" width="144" height="112" fill="#216056" rx="8" stroke="#216056" stroke-width="2"/>
+<text x="440" y="262" font-size="32" font-weight="700" text-anchor="middle" fill="#ffffff">B</text>
+<text x="440" y="300" font-size="25" font-weight="500" text-anchor="middle" fill="#ffffff">补算问题</text>
+<rect x="552" y="216" width="144" height="112" fill="#ffffff" rx="8" stroke="#a3b8ac" stroke-width="2"/>
+<text x="624" y="262" font-size="32" font-weight="700" text-anchor="middle" fill="#465e57">A</text>
+<text x="624" y="300" font-size="25" font-weight="500" text-anchor="middle" fill="#465e57">未选中</text>
+<rect x="368" y="496" width="144" height="112" fill="#216056" rx="8" stroke="#216056" stroke-width="2"/>
+<text x="440" y="542" font-size="32" font-weight="700" text-anchor="middle" fill="#ffffff">D1</text>
+<text x="440" y="580" font-size="25" font-weight="500" text-anchor="middle" fill="#ffffff">继续生成</text>
+<rect x="552" y="496" width="144" height="112" fill="#ffffff" rx="8" stroke="#a3b8ac" stroke-width="2"/>
+<text x="624" y="542" font-size="32" font-weight="700" text-anchor="middle" fill="#465e57">D2</text>
+<text x="624" y="580" font-size="25" font-weight="500" text-anchor="middle" fill="#465e57">未选中</text>
+<text x="40" y="410" font-size="26" font-weight="650" text-anchor="start" fill="#193e38">本次交接的输入</text>
+<text x="40" y="458" font-size="25" font-weight="500" text-anchor="start" fill="#465e57">手册　8192 个 token</text>
+<text x="40" y="500" font-size="25" font-weight="500" text-anchor="start" fill="#465e57">问题　 256 个 token</text>
+<line x1="40" y1="526" x2="288" y2="526" stroke="#a4b3aa" stroke-width="2"/>
+<text x="40" y="572" font-size="25" font-weight="650" text-anchor="start" fill="#193e38">合计　8448 个 token</text>
+</svg>

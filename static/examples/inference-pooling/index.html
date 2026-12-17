@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>等、搬，还是重算？推理池化算例 · IMOK94 的工程手记</title>
+  <style>
+    * {box-sizing:border-box}
+    :root {color-scheme:light;--ink:#193e38;--muted:#485f58;--accent:#8b551f;--rule:#cbd7ce;--green:#216056}
+    body {margin:0;background:#f8f9f6;color:var(--ink);font:17px/1.65 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+    main {max-width:850px;margin:auto;padding:32px 24px 56px}
+    header, .row {display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    header, footer {font-size:14px;color:var(--muted)}
+    a {color:var(--accent);text-underline-offset:4px}
+    h1 {line-height:1.3;margin:26px 0 10px;font-size:clamp(26px,5vw,40px);letter-spacing:-.03em;text-wrap:balance}
+    h2 {font-size:20px;margin:0 0 12px}
+    p {margin:8px 0 16px;color:var(--muted)}
+    .controls {display:grid;grid-template-columns:1fr 1fr;gap:12px 32px;margin:22px 0 8px}
+    label, output {font-weight:600}
+    input {width:100%;display:block;height:36px;accent-color:var(--green);cursor:pointer;margin:4px 0}
+    output,.total {font-variant-numeric:tabular-nums;color:var(--accent);font-weight:700}
+    .panel {margin:22px 0;padding:22px 26px;background:#fff;border:1px solid var(--rule);border-radius:10px}
+    .route+.route {margin-top:18px}
+    .route {font-size:16px}
+    .track {margin:6px 0 4px;background:#eff2ee;height:22px;border-radius:4px;overflow:hidden}
+    .fill {height:100%;background:#75958b}
+    .best .fill {background:var(--accent)}
+    .route .total {color:var(--ink)}
+    .best .total {color:var(--accent)}
+    .explain {font-size:15px;color:var(--muted)}
+    .presets {display:flex;gap:8px;flex-wrap:wrap}
+    button {color:var(--green);background:none;font:inherit;font-size:15px;cursor:pointer;border:1px solid #9fafa5;border-radius:6px;padding:7px 12px}
+    button[aria-pressed="true"] {color:white;background:var(--green);border-color:var(--green)}
+    button:hover {border-color:var(--green)}
+    :focus-visible {outline:3px solid var(--accent);outline-offset:3px}
+    #verdict {font-size:clamp(21px,4vw,27px);color:var(--accent);font-weight:700;line-height:1.4;margin-top:14px}
+    footer {border-top:1px solid var(--rule);padding-top:14px}
+    @media(max-width:610px) {
+      main {padding:18px 16px 30px}
+      body {font-size:16px}
+      .controls {grid-template-columns:1fr;gap:4px}
+      .panel {padding:16px;margin:18px 0}
+      button {font-size:14px;padding:7px 9px}
+      .route {font-size:15px}
+      .track {height:18px}
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header><a href="https://imok94.github.io/posts/inference-pooling/">← 返回推理池化文章</a><span>交互算例 · v1.1</span></header>
+  <h1>等、搬，还是重新算？</h1>
+  <div aria-live="polite" aria-atomic="true"><div id="verdict"></div><p id="why"></p></div>
+  <noscript>请启用 JavaScript 调节参数。正文图 2 展示了初始条件下的三种耗时。</noscript>
+  <div class="controls">
+    <div>
+      <div class="row"><label for="queue">A 的排队时间</label><output id="qVal" for="queue"></output></div>
+      <input id="queue" type="range" min="0" max="400" value="160" step="5">
+    </div>
+    <div>
+      <div class="row"><label for="band">B 取缓存的有效带宽</label><output id="bVal" for="band"></output></div>
+      <input id="band" type="range" min="2" max="30" value="12.5" step="0.5">
+    </div>
+  </div>
+  <div class="presets" aria-label="切换到文中的示例">
+    <button type="button" data-q="160" data-b="12.5">初始条件</button>
+    <button type="button" data-q="160" data-b="5">带宽降到 5</button>
+    <button type="button" data-q="240" data-b="5">带宽低，排队久</button>
+  </div>
+  <section class="panel">
+    <h2>从分配请求到算出首个 token</h2>
+    <div class="route"><div class="row"><b>A 排队，用本地缓存</b><span class="total"></span></div>
+      <div class="track" aria-hidden="true"><div class="fill"></div></div><div class="explain"></div></div>
+    <div class="route"><div class="row"><b>B 从头算</b><span class="total"></span></div>
+      <div class="track" aria-hidden="true"><div class="fill"></div></div><div class="explain"></div></div>
+    <div class="route"><div class="row"><b>B 取远端缓存</b><span class="total"></span></div>
+      <div class="track" aria-hidden="true"><div class="fill"></div></div><div class="explain"></div></div>
+  </section>
+  <h2>怎么算的？</h2>
+  <p>手册前缀占 1 GiB。传输耗时（毫秒）等于 1000 除以有效带宽（GiB/s）。另加 10 毫秒查找和装入缓存。A 和 B 复用前缀后都要花 40 毫秒处理新问题，B 从头计算则共需 240 毫秒。</p>
+  <p>把三种方案的耗时各减去 40 毫秒，排名不变。剩下要比的就只有 A 的排队时间、B 从头算多花的 200 毫秒，以及 B 取回缓存的时间。</p>
+  <footer>教学假设，未做硬件实测。B 空闲，各步骤串行，省略相同开销及回包时间。条长按本次最大耗时缩放，数值最多显示一位小数，比较用未舍入的值。</footer>
+</main>
+<script>
+  'use strict';
+  const byId = id => document.getElementById(id);
+  const presets = document.querySelectorAll('button');
+  const routes = document.querySelectorAll('.route');
+  const labels = ['A 排队复用','B 从头算','B 取远端缓存'];
+  const fmt = n => String(Number(n.toFixed(1)));
+  function draw() {
+    const q = Number(byId('queue').value);
+    const bw = Number(byId('band').value);
+    const transfer = 1000 / bw;
+    const read = 10 + transfer;
+    const times = [q + 40, 240, read + 40];
+    const min = Math.min(...times);
+    const winners = labels.filter((_,i) => Math.abs(times[i] - min) < 1e-8);
+    const details = [
+      '排队 ' + q + ' ms ＋ 计算 40 ms',
+      '计算手册和问题，共 240 ms',
+      '查找和装入 10 ms ＋ 传输 ' + fmt(transfer) + ' ms ＋ 计算 40 ms'
+    ];
+    byId('qVal').textContent = q + ' ms';
+    byId('bVal').textContent = bw + ' GiB/s';
+    byId('queue').setAttribute('aria-valuetext', q + ' 毫秒');
+    byId('band').setAttribute('aria-valuetext', bw + ' GiB/s');
+    byId('verdict').textContent = winners.join('、') + (winners.length>1?'并列最快':'最快') + '，' + fmt(min) + ' ms';
+    byId('why').textContent = 'A 还要等 ' + q + ' ms，B 取回前缀需要 ' +
+      fmt(read) + ' ms。B 从头算比复用前缀多花 200 ms 的计算时间。';
+    routes.forEach((el,i) => {
+      el.classList.toggle('best',Math.abs(times[i] - min) < 1e-8);
+      el.querySelector('.total').textContent = fmt(times[i]) + ' ms';
+      el.querySelector('.fill').style.width = (100 * times[i] / Math.max(...times)) + '%';
+      el.querySelector('.explain').textContent = details[i];
+    });
+    presets.forEach(b => b.setAttribute('aria-pressed', String(q === Number(b.dataset.q) && bw === Number(b.dataset.b))));
+  }
+  document.querySelectorAll('input').forEach(el => el.addEventListener('input', draw));
+  presets.forEach(b => b.addEventListener('click', () => {
+    byId('queue').value = b.dataset.q;
+    byId('band').value = b.dataset.b;
+    draw();
+  }));
+  draw();
+</script>
+</body>
+</html>
