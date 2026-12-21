@@ -2,12 +2,17 @@
 {{ define "main" }}
   {{ if eq .Section "posts" }}
     {{ $posts := partial "posts.html" . }}
-    <div class="container page-shell catalog" data-catalog>
+    {{ $bodies := dict }}
+    {{ range $posts }}
+      {{ $bodies = merge $bodies (dict .RelPermalink (replaceRE `\s+` " " .Plain)) }}
+    {{ end }}
+    {{ $index := resources.FromString "posts/search.json" (jsonify $bodies) | fingerprint }}
+    <div class="container page-shell catalog" data-catalog data-index="{{ $index.RelPermalink }}">
       <header class="page-heading">
-        <h1>文章目录</h1><p>按主题浏览，或搜索标题、摘要中的关键词。</p>
+        <h1>文章目录</h1><p>按主题浏览，或搜索标题、摘要和正文。多个关键词用空格分隔。</p>
       </header>
       <div class="catalog-tools" data-tools hidden>
-        <label class="search-field">{{ partial "icon.html" "search" }}<span class="sr-only">搜索文章标题、主题或摘要</span><input type="search" placeholder="搜索文章" id="catalog-search" aria-controls="catalog-results"><kbd aria-hidden="true">/</kbd></label>
+        <label class="search-field">{{ partial "icon.html" "search" }}<span class="sr-only">搜索文章标题、主题、标签、摘要或正文</span><input type="search" placeholder="搜索标题、摘要或正文" id="catalog-search" aria-controls="catalog-results"><kbd aria-hidden="true">/</kbd></label>
         <div class="filter-list" role="group" aria-label="按主题筛选">
           <button class="filter-button" data-filter="" aria-pressed="true" type="button">全部</button>
           {{ $topics := slice }}{{ range $posts }}{{ $topics = $topics | append (.Params.topic | default "技术笔记") }}{{ end }}
@@ -15,6 +20,7 @@
         </div>
       </div>
       <p class="catalog-count" data-count aria-live="polite" aria-atomic="true">共 {{ len $posts }} 篇文章</p>
+      <button class="filter-button" type="button" data-retry hidden>重试全文搜索</button>
       <div id="catalog-results" class="article-list">{{ range $posts }}{{ partial "row.html" . }}{{ end }}</div>
       <div class="catalog-empty" data-empty hidden><h2>没有找到匹配的文章</h2><p>可以换个关键词，或者清除筛选再试试。</p><button class="filter-button" type="button" data-reset>清除筛选</button></div>
     </div>
