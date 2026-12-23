@@ -1,0 +1,22 @@
+<div class="pooling-demo" data-pooling-demo>
+  <style>
+    .pooling-demo{border:1px solid #94a3b8;border-radius:12px;padding:16px;margin:1.5rem 0}
+    .pooling-demo .pooling-controls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+    .pooling-demo button{font:inherit;padding:7px 14px;border:1px solid #94a3b8;border-radius:8px;background:transparent;color:inherit;cursor:pointer}
+    .pooling-demo button[aria-pressed=true]{background:#245c9c;color:#fff;border-color:#245c9c}
+    .pooling-demo img{display:block;width:100%;max-width:680px;height:auto;margin:0 auto}
+    .pooling-demo [hidden]{display:none !important}
+    .pooling-demo .pooling-formula{font-size:1.1em;text-align:center;margin:12px 0}
+  </style>
+  <div class="pooling-controls" role="group" aria-label="选择池化方式">
+    <button type="button" data-mode="max" aria-pressed="true">最大池化</button>
+    <button type="button" data-mode="avg" aria-pressed="false">平均池化</button>
+    <button type="button" data-mode="min" aria-pressed="false">最小池化</button>
+  </div>
+  <div data-panel="max"><img src="{{ "images/pooling-principles/demo-max.svg" | relURL }}" alt="最大池化结果 6、4、8、9"><hr><strong>以左上角窗口为例</strong><div class="pooling-formula">\(\max(1,3,5,6)=6\)</div><p>保留最显著的特征。</p></div>
+  <div data-panel="avg" hidden><img src="{{ "images/pooling-principles/demo-avg.svg" | relURL }}" alt="平均池化结果 3.75、2.25、5.25、4.5"><hr><strong>以左上角窗口为例</strong><div class="pooling-formula">\(\frac{1+3+5+6}{4}=3.75\)</div><p>保留区域的整体平均特征。</p></div>
+  <div data-panel="min" hidden><img src="{{ "images/pooling-principles/demo-min.svg" | relURL }}" alt="最小池化结果 1、1、2、1"><hr><strong>以左上角窗口为例</strong><div class="pooling-formula">\(\min(1,3,5,6)=1\)</div><p>保留区域中的最小值特征。</p></div>
+  <script>
+    (()=>{const root=document.currentScript.closest('[data-pooling-demo]');const buttons=root.querySelectorAll('[data-mode]');const panels=root.querySelectorAll('[data-panel]');buttons.forEach(button=>button.addEventListener('click',()=>{buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));panels.forEach(p=>p.hidden=p.dataset.panel!==button.dataset.mode);}));})();
+  </script>
+</div>
