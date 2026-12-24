@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 430" width="720" height="430" role="img" aria-labelledby="title desc">
+<title id="title">一层 Attention 的读写顺序</title><desc id="desc">历史页就绪后才计算，计算完成再通知保存。</desc>
+<style>text{font-family:"Microsoft YaHei","PingFang SC",sans-serif}</style>
+<rect x="0" y="0" width="720" height="430" rx="18" fill="#f2f6f8"/>
+<text x="32" y="49" font-size="27" fill="#102f46" font-weight="700">一层 Attention 的读写顺序</text>
+<rect x="32" y="78" width="656" height="94" rx="9" fill="white"/>
+<rect x="48" y="94" width="62" height="62" rx="9" fill="#087869"/>
+<text x="64" y="134" font-size="25" fill="white" font-weight="700">01</text>
+<text x="132" y="114" font-size="23" fill="#143a50" font-weight="700">等本层历史页就绪</text>
+<text x="132" y="149" font-size="20" fill="#16354a" font-weight="500">需要从外部恢复时，等待本层加载完成</text>
+<path d="M79 172v18m-7 -6 7 7 7 -7" fill="none" stroke="#356378" stroke-width="3"/><rect x="32" y="196" width="656" height="94" rx="9" fill="white"/>
+<rect x="48" y="212" width="62" height="62" rx="9" fill="#145473"/>
+<text x="64" y="252" font-size="25" fill="white" font-weight="700">02</text>
+<text x="132" y="232" font-size="23" fill="#143a50" font-weight="700">执行分页 Attention</text>
+<text x="132" y="267" font-size="20" fill="#16354a" font-weight="500">读取历史前缀，更新 KV、IndexPool 和位置状态</text>
+<path d="M79 290v18m-7 -6 7 7 7 -7" fill="none" stroke="#356378" stroke-width="3"/><rect x="32" y="314" width="656" height="94" rx="9" fill="white"/>
+<rect x="48" y="330" width="62" height="62" rx="9" fill="#087869"/>
+<text x="64" y="370" font-size="25" fill="white" font-weight="700">03</text>
+<text x="132" y="350" font-size="23" fill="#143a50" font-weight="700">通知连接器保存</text>
+<text x="132" y="385" font-size="20" fill="#16354a" font-weight="500">按当前层名提交更新后的缓存，交给后端写回</text>
+</svg>

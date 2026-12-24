@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 398" width="720" height="398" role="img" aria-labelledby="title desc">
+<title id="title">命中率相同，跨卡恢复次数减半</title><desc id="desc">每组四卡，每卡八条请求。优化前每卡外部读取两次，优化后一次。</desc>
+<style>text{font-family:"Microsoft YaHei","PingFang SC",sans-serif}</style>
+<rect x="0" y="0" width="720" height="398" rx="18" fill="#f2f6f8"/>
+<text x="32" y="49" font-size="27" fill="#102f46" font-weight="700">命中率相同，跨卡恢复次数减半</text>
+<rect x="34" y="77" width="21" height="21" rx="4" fill="#bb531e"/>
+<text x="65" y="95" font-size="21" fill="#16354a" font-weight="500">共享池恢复</text>
+<rect x="229" y="77" width="21" height="21" rx="4" fill="#09796d"/>
+<text x="260" y="95" font-size="21" fill="#16354a" font-weight="500">本地复用</text>
+<rect x="31" y="123" width="314" height="249" rx="9" fill="white"/>
+<text x="48" y="158" font-size="22" fill="#143a50" font-weight="700">保留边界前</text>
+<text x="48" y="196" font-size="18" fill="#16354a" font-weight="500">卡 1</text>
+<rect x="99" y="177" width="24" height="24" rx="4" fill="#bb531e"/>
+<rect x="128" y="177" width="24" height="24" rx="4" fill="#bb531e"/>
+<rect x="157" y="177" width="24" height="24" rx="4" fill="#09796d"/>
+<rect x="186" y="177" width="24" height="24" rx="4" fill="#09796d"/>
+<rect x="215" y="177" width="24" height="24" rx="4" fill="#09796d"/>
+<rect x="244" y="177" width="24" height="24" rx="4" fill="#09796d"/>
+<rect x="273" y="177" width="24" height="24" rx="4" fill="#09796d"/>
+<rect x="302" y="177" width="24" height="24" rx="4" fill="#09796d"/>
+<text x="48" y="232" font-size="18" fill="#16354a" font-weight="500">卡 2</text>
+<rect x="99" y="213" width="24" height="24" rx="4" fill="#bb531e"/>
+<rect x="128" y="213" width="24" height="24" rx="4" fill="#bb531e"/>
+<rect x="157" y="213" width="24" height="24" rx="4" fill="#09796d"/>
+<rect x="186" y="213" width="24" height="24" rx="4" fill="#09796d"/>
+<rect x="215" y="213" width="24" height="24" rx="4" fill="#09796d"/>
+<rect x="244" y="213" width="24" height="24" rx="4" fill="#09796d"/>
+<rect x="273" y="213" width="24" height="24" rx="4" fill="#09796d"/>
+<rect x="302" y="213" width="24" height="24" rx="4" fill="#09796d"/>
+<text x="48" y="268" font-size="18" fill="#16354a" font-weight="500">卡 3</text>
+<rect x="99" y="249" width="24" height="24" rx="4" fill="#bb531e"/>
+<rect x="128" y="249" width="24" height="24" rx="4" fill="#bb531e"/>
+<rect x="157" y="249" width="24" height="24" rx="4" fill="#09796d"/>
+<rect x="186" y="249" width="24" height="24" rx="4" fill="#09796d"/>
+<rect x="215" y="249" width="24" height="24" rx="4" fill="#09796d"/>
+<rect x="244" y="249" width="24" height="24" rx="4" fill="#09796d"/>
+<rect x="273" y="249" width="24" height="24" rx="4" fill="#09796d"/>
+<rect x="302" y="249" width="24" height="24" rx="4" fill="#09796d"/>
+<text x="48" y="304" font-size="18" fill="#16354a" font-weight="500">卡 4</text>
+<rect x="99" y="285" width="24" height="24" rx="4" fill="#bb531e"/>
+<rect x="128" y="285" width="24" height="24" rx="4" fill="#bb531e"/>
+<rect x="157" y="285" width="24" height="24" rx="4" fill="#09796d"/>
+<rect x="186" y="285" width="24" height="24" rx="4" fill="#09796d"/>
+<rect x="215" y="285" width="24" height="24" rx="4" fill="#09796d"/>
+<rect x="244" y="285" width="24" height="24" rx="4" fill="#09796d"/>
+<rect x="273" y="285" width="24" height="24" rx="4" fill="#09796d"/>
+<rect x="302" y="285" width="24" height="24" rx="4" fill="#09796d"/>
+<text x="49" y="349" font-size="21" fill="#16354a" font-weight="700">跨卡 8 条   /   本地 24 条</text>
+<rect x="375" y="123" width="314" height="249" rx="9" fill="white"/>
+<text x="392" y="158" font-size="22" fill="#143a50" font-weight="700">保留边界后</text>
+<text x="392" y="196" font-size="18" fill="#16354a" font-weight="500">卡 1</text>
+<rect x="443" y="177" width="24" height="24" rx="4" fill="#bb531e"/>
+<rect x="472" y="177" width="24" height="24" rx="4" fill="#09796d"/>
+<rect x="501" y="177" width="24" height="24" rx="4" fill="#09796d"/>
+<rect x="530" y="177" width="24" height="24" rx="4" fill="#09796d"/>
+<rect x="559" y="177" width="24" height="24" rx="4" fill="#09796d"/>
+<rect x="588" y="177" width="24" height="24" rx="4" fill="#09796d"/>
+<rect x="617" y="177" width="24" height="24" rx="4" fill="#09796d"/>
+<rect x="646" y="177" width="24" height="24" rx="4" fill="#09796d"/>
+<text x="392" y="232" font-size="18" fill="#16354a" font-weight="500">卡 2</text>
+<rect x="443" y="213" width="24" height="24" rx="4" fill="#bb531e"/>
+<rect x="472" y="213" width="24" height="24" rx="4" fill="#09796d"/>
+<rect x="501" y="213" width="24" height="24" rx="4" fill="#09796d"/>
+<rect x="530" y="213" width="24" height="24" rx="4" fill="#09796d"/>
+<rect x="559" y="213" width="24" height="24" rx="4" fill="#09796d"/>
+<rect x="588" y="213" width="24" height="24" rx="4" fill="#09796d"/>
+<rect x="617" y="213" width="24" height="24" rx="4" fill="#09796d"/>
+<rect x="646" y="213" width="24" height="24" rx="4" fill="#09796d"/>
+<text x="392" y="268" font-size="18" fill="#16354a" font-weight="500">卡 3</text>
+<rect x="443" y="249" width="24" height="24" rx="4" fill="#bb531e"/>
+<rect x="472" y="249" width="24" height="24" rx="4" fill="#09796d"/>
+<rect x="501" y="249" width="24" height="24" rx="4" fill="#09796d"/>
+<rect x="530" y="249" width="24" height="24" rx="4" fill="#09796d"/>
+<rect x="559" y="249" width="24" height="24" rx="4" fill="#09796d"/>
+<rect x="588" y="249" width="24" height="24" rx="4" fill="#09796d"/>
+<rect x="617" y="249" width="24" height="24" rx="4" fill="#09796d"/>
+<rect x="646" y="249" width="24" height="24" rx="4" fill="#09796d"/>
+<text x="392" y="304" font-size="18" fill="#16354a" font-weight="500">卡 4</text>
+<rect x="443" y="285" width="24" height="24" rx="4" fill="#bb531e"/>
+<rect x="472" y="285" width="24" height="24" rx="4" fill="#09796d"/>
+<rect x="501" y="285" width="24" height="24" rx="4" fill="#09796d"/>
+<rect x="530" y="285" width="24" height="24" rx="4" fill="#09796d"/>
+<rect x="559" y="285" width="24" height="24" rx="4" fill="#09796d"/>
+<rect x="588" y="285" width="24" height="24" rx="4" fill="#09796d"/>
+<rect x="617" y="285" width="24" height="24" rx="4" fill="#09796d"/>
+<rect x="646" y="285" width="24" height="24" rx="4" fill="#09796d"/>
+<text x="393" y="349" font-size="21" fill="#16354a" font-weight="700">跨卡 4 条   /   本地 28 条</text>
+</svg>
