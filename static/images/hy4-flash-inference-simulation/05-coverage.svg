@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="315" viewBox="0 0 960 315" role="img" aria-labelledby="05-coverage-title 05-coverage-desc"><title id="05-coverage-title">按实测内核时间加权的覆盖率</title><desc id="05-coverage-desc">按直接匹配、估计匹配、通信和未匹配区分，三个预填充样本覆盖约九成，解码验证覆盖 83.59%。</desc>
+<rect width="960" height="315" rx="12" fill="#f6f7f8"/>
+<rect x="25.000" y="26.000" width="18.000" height="18.000" rx="2" fill="#2d3142" stroke="none" stroke-width="1"/>
+<text x="52" y="42" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="18" font-weight="500" text-anchor="start" fill="#4f5d75">直接匹配</text>
+<rect x="208.000" y="26.000" width="18.000" height="18.000" rx="2" fill="#687895" stroke="none" stroke-width="1"/>
+<text x="235" y="42" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="18" font-weight="500" text-anchor="start" fill="#4f5d75">估计匹配</text>
+<rect x="385.000" y="26.000" width="18.000" height="18.000" rx="2" fill="#bf4520" stroke="none" stroke-width="1"/>
+<text x="412" y="42" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="18" font-weight="500" text-anchor="start" fill="#4f5d75">通信组</text>
+<rect x="550.000" y="26.000" width="18.000" height="18.000" rx="2" fill="#dbe1e8" stroke="none" stroke-width="1"/>
+<text x="577" y="42" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="18" font-weight="500" text-anchor="start" fill="#4f5d75">未匹配</text>
+<text x="932" y="42" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="18" font-weight="600" text-anchor="end" fill="#2d3142">合计覆盖</text>
+<text x="25" y="97" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="20" font-weight="600" text-anchor="start" fill="#2d3142">130k W2</text>
+<rect x="155.000" y="71.000" width="320.375" height="39.000" rx="0" fill="#2d3142" stroke="none" stroke-width="1"/>
+<text x="315.18762005139354" y="97" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="16" font-weight="600" text-anchor="middle" fill="white">49.6%</text>
+<rect x="475.375" y="71.000" width="181.298" height="39.000" rx="0" fill="#687895" stroke="none" stroke-width="1"/>
+<text x="566.0242095464023" y="97" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="16" font-weight="600" text-anchor="middle" fill="white">28.1%</text>
+<rect x="656.673" y="71.000" width="92.314" height="39.000" rx="0" fill="#bf4520" stroke="none" stroke-width="1"/>
+<text x="702.8300561631532" y="97" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="16" font-weight="600" text-anchor="middle" fill="white">14.3%</text>
+<rect x="748.987" y="71.000" width="52.013" height="39.000" rx="0" fill="#dbe1e8" stroke="none" stroke-width="1"/>
+<text x="774.9934666681444" y="97" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="16" font-weight="600" text-anchor="middle" fill="#2d3142">8.1%</text>
+<text x="930" y="98" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="21" font-weight="700" text-anchor="end" fill="#2d3142">91.95%</text>
+<text x="25" y="155" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="20" font-weight="600" text-anchor="start" fill="#2d3142">300k W1</text>
+<rect x="155.000" y="129.000" width="208.720" height="39.000" rx="0" fill="#2d3142" stroke="none" stroke-width="1"/>
+<text x="259.3600530502178" y="155" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="16" font-weight="600" text-anchor="middle" fill="white">32.3%</text>
+<rect x="363.720" y="129.000" width="324.348" height="39.000" rx="0" fill="#687895" stroke="none" stroke-width="1"/>
+<text x="525.8942445982557" y="155" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="16" font-weight="600" text-anchor="middle" fill="white">50.2%</text>
+<rect x="688.068" y="129.000" width="54.561" height="39.000" rx="0" fill="#bf4520" stroke="none" stroke-width="1"/>
+<text x="715.3488190362699" y="155" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="16" font-weight="600" text-anchor="middle" fill="white">8.4%</text>
+<rect x="742.629" y="129.000" width="58.371" height="39.000" rx="0" fill="#dbe1e8" stroke="none" stroke-width="1"/>
+<text x="771.814627488232" y="155" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="16" font-weight="600" text-anchor="middle" fill="#2d3142">9.0%</text>
+<text x="930" y="156" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="21" font-weight="700" text-anchor="end" fill="#2d3142">90.96%</text>
+<text x="25" y="213" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="20" font-weight="600" text-anchor="start" fill="#2d3142">300k W2</text>
+<rect x="155.000" y="187.000" width="204.826" height="39.000" rx="0" fill="#2d3142" stroke="none" stroke-width="1"/>
+<text x="257.4131038161287" y="213" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="16" font-weight="600" text-anchor="middle" fill="white">31.7%</text>
+<rect x="359.826" y="187.000" width="320.864" height="39.000" rx="0" fill="#687895" stroke="none" stroke-width="1"/>
+<text x="520.2583546905773" y="213" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="16" font-weight="600" text-anchor="middle" fill="white">49.7%</text>
+<rect x="680.691" y="187.000" width="62.834" height="39.000" rx="0" fill="#bf4520" stroke="none" stroke-width="1"/>
+<text x="712.1075125432593" y="213" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="16" font-weight="600" text-anchor="middle" fill="white">9.7%</text>
+<rect x="743.525" y="187.000" width="57.475" height="39.000" rx="0" fill="#dbe1e8" stroke="none" stroke-width="1"/>
+<text x="772.2622616688107" y="213" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="16" font-weight="600" text-anchor="middle" fill="#2d3142">8.9%</text>
+<text x="930" y="214" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="21" font-weight="700" text-anchor="end" fill="#2d3142">91.10%</text>
+<text x="25" y="271" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="20" font-weight="600" text-anchor="start" fill="#2d3142">Decode</text>
+<rect x="155.000" y="245.000" width="247.274" height="39.000" rx="0" fill="#2d3142" stroke="none" stroke-width="1"/>
+<text x="278.6367783200104" y="271" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="16" font-weight="600" text-anchor="middle" fill="white">38.3%</text>
+<rect x="402.274" y="245.000" width="221.833" height="39.000" rx="0" fill="#687895" stroke="none" stroke-width="1"/>
+<text x="513.1902052427185" y="271" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="16" font-weight="600" text-anchor="middle" fill="white">34.3%</text>
+<rect x="624.107" y="245.000" width="70.876" height="39.000" rx="0" fill="#bf4520" stroke="none" stroke-width="1"/>
+<text x="659.5449561599502" y="271" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="16" font-weight="600" text-anchor="middle" fill="white">11.0%</text>
+<rect x="694.983" y="245.000" width="106.017" height="39.000" rx="0" fill="#dbe1e8" stroke="none" stroke-width="1"/>
+<text x="747.9915292372419" y="271" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="16" font-weight="600" text-anchor="middle" fill="#2d3142">16.4%</text>
+<text x="930" y="272" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="21" font-weight="700" text-anchor="end" fill="#2d3142">83.59%</text>
+</svg>

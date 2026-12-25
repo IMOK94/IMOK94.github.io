@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="276" viewBox="0 0 960 276" role="img" aria-labelledby="06-overlap-title 06-overlap-desc"><title id="06-overlap-title">一次索引计算与查表展开的重叠</title><desc id="06-overlap-desc">流 49 的一次展开完全落在流 59 的索引计算期间，重叠约 15.598 毫秒。</desc>
+<rect width="960" height="276" rx="12" fill="#f6f7f8"/>
+<text x="27" y="36" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="21" font-weight="650" text-anchor="start" fill="#2d3142">300k W1   /   截取两次内核调用</text>
+<text x="928" y="36" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="17" font-weight="500" text-anchor="end" fill="#4f5d75">相对前向起点  ·  ms</text>
+<rect x="322.314" y="61.000" width="500.683" height="145.000" rx="2" fill="#f5e6dd" stroke="none" stroke-width="1"/>
+<line x1="214.0" y1="63" x2="214.0" y2="204" stroke="#ccd4db" stroke-width="1" stroke-dasharray="none"/>
+<text x="214.0" y="228" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="17" font-weight="500" text-anchor="middle" fill="#4f5d75">0</text>
+<line x1="342.4" y1="63" x2="342.4" y2="204" stroke="#ccd4db" stroke-width="1" stroke-dasharray="none"/>
+<text x="342.4" y="228" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="17" font-weight="500" text-anchor="middle" fill="#4f5d75">4</text>
+<line x1="470.8" y1="63" x2="470.8" y2="204" stroke="#ccd4db" stroke-width="1" stroke-dasharray="none"/>
+<text x="470.8" y="228" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="17" font-weight="500" text-anchor="middle" fill="#4f5d75">8</text>
+<line x1="599.2" y1="63" x2="599.2" y2="204" stroke="#ccd4db" stroke-width="1" stroke-dasharray="none"/>
+<text x="599.2" y="228" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="17" font-weight="500" text-anchor="middle" fill="#4f5d75">12</text>
+<line x1="727.6" y1="63" x2="727.6" y2="204" stroke="#ccd4db" stroke-width="1" stroke-dasharray="none"/>
+<text x="727.6" y="228" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="17" font-weight="500" text-anchor="middle" fill="#4f5d75">16</text>
+<line x1="856.0" y1="63" x2="856.0" y2="204" stroke="#ccd4db" stroke-width="1" stroke-dasharray="none"/>
+<text x="856.0" y="228" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="17" font-weight="500" text-anchor="middle" fill="#4f5d75">20</text>
+<line x1="920.2" y1="63" x2="920.2" y2="204" stroke="#ccd4db" stroke-width="1" stroke-dasharray="none"/>
+<text x="920.2" y="228" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="17" font-weight="500" text-anchor="middle" fill="#4f5d75">22</text>
+<text x="26" y="91" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="20" font-weight="600" text-anchor="start" fill="#2d3142">FiPool</text>
+<text x="26" y="115" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#4f5d75">流 59</text>
+<rect x="286.855" y="74.000" width="567.342" height="46.000" rx="5" fill="#2d3142" stroke="none" stroke-width="1"/>
+<text x="570.52588855" y="104" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="20" font-weight="600" text-anchor="middle" fill="white">2.270 – 19.944    ·    17.674 ms</text>
+<text x="26" y="163" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="20" font-weight="600" text-anchor="start" fill="#2d3142">Engram 展开</text>
+<text x="26" y="187" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#4f5d75">流 49</text>
+<rect x="322.314" y="146.000" width="500.683" height="46.000" rx="5" fill="#bf4520" stroke="none" stroke-width="1"/>
+<text x="572.6558359" y="176" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="20" font-weight="600" text-anchor="middle" fill="white">3.374 – 18.972    ·    15.598 ms</text>
+<text x="26" y="257" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#4f5d75">着色区间是两次调用的重叠部分，约 15.598 ms。</text>
+</svg>

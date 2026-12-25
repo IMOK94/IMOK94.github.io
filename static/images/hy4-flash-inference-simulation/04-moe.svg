@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="250" viewBox="0 0 960 250" role="img" aria-labelledby="04-moe-title 04-moe-desc"><title id="04-moe-title">专家配对的容量与有效行数</title><desc id="04-moe-desc">四卡收齐 16384 个位置后，16 路选择需要预留 262144 行，均分后每卡处理 65536 行。</desc>
+<rect width="960" height="250" rx="12" fill="#f6f7f8"/>
+<text x="28" y="36" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="21" font-weight="600" text-anchor="start" fill="#2d3142">每卡视角    /    4 张卡、每个位置选 16 个路由专家</text>
+<line x1="219" y1="112" x2="245" y2="112" stroke="#4f5d75" stroke-width="2" stroke-dasharray="none"/>
+<path d="M243 107 L252 112 L243 117Z" fill="#4f5d75"/>
+<line x1="456" y1="112" x2="482" y2="112" stroke="#4f5d75" stroke-width="2" stroke-dasharray="none"/>
+<path d="M480 107 L489 112 L480 117Z" fill="#4f5d75"/>
+<line x1="704" y1="112" x2="730" y2="112" stroke="#4f5d75" stroke-width="2" stroke-dasharray="none"/>
+<path d="M728 107 L737 112 L728 117Z" fill="#4f5d75"/>
+<rect x="25.000" y="73.000" width="188.000" height="77.000" rx="6" fill="#fff" stroke="#c8d1dc" stroke-width="1.6"/>
+<text x="119.0" y="104" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="21" font-weight="650" text-anchor="middle" fill="#2d3142">4096 个位置</text>
+<text x="119.0" y="132" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#4f5d75">本卡输入</text>
+<rect x="258.000" y="73.000" width="192.000" height="77.000" rx="6" fill="#fff" stroke="#c8d1dc" stroke-width="1.6"/>
+<text x="354.0" y="104" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="21" font-weight="650" text-anchor="middle" fill="#2d3142">16384 个位置</text>
+<text x="354.0" y="132" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#4f5d75">收齐 4 卡数据</text>
+<rect x="495.000" y="73.000" width="203.000" height="77.000" rx="6" fill="#fff" stroke="#c8d1dc" stroke-width="1.6"/>
+<text x="596.5" y="104" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="21" font-weight="650" text-anchor="middle" fill="#2d3142">262144 行</text>
+<text x="596.5" y="132" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#4f5d75">预留所有配对</text>
+<rect x="744.000" y="73.000" width="191.000" height="77.000" rx="6" fill="#fbe9de" stroke="#bf4520" stroke-width="1.6"/>
+<text x="839.5" y="104" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="21" font-weight="650" text-anchor="middle" fill="#bf4520">65536 行</text>
+<text x="839.5" y="132" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#4f5d75">本卡有效配对</text>
+<text x="236" y="91" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="16" font-weight="600" text-anchor="middle" fill="#4f5d75">× 4</text>
+<text x="473" y="91" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="16" font-weight="600" text-anchor="middle" fill="#4f5d75">× 16</text>
+<text x="721" y="91" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="16" font-weight="600" text-anchor="middle" fill="#4f5d75">÷ 4</text>
+<line x1="30" y1="176" x2="930" y2="176" stroke="#ced7df" stroke-width="1" stroke-dasharray="none"/>
+<text x="30" y="213" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="20" font-weight="500" text-anchor="start" fill="#4f5d75">先量化整个分配区，再让两个分组矩阵乘只处理本卡的有效行。</text>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="300" viewBox="0 0 960 300" role="img" aria-labelledby="01-estimates-title 01-estimates-desc"><title id="01-estimates-title">三种估时与一次实测</title><desc id="01-estimates-desc">同一块输入，默认估时 260.36 毫秒，使用短样本后估计 370.15 毫秒，另校准 FiPool 后估计 524.49 毫秒，实测 502.09 毫秒。</desc>
+<rect width="960" height="300" rx="12" fill="#f6f7f8"/>
+<text x="28" y="38" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="21" font-weight="650" text-anchor="start" fill="#2d3142">300k W1    /    同一块输入的前向时间</text>
+<text x="924" y="38" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="18" font-weight="400" text-anchor="end" fill="#4f5d75">单位  ms</text>
+<line x1="202.0" y1="57" x2="202.0" y2="257" stroke="#d9dfe4" stroke-width="1" stroke-dasharray="none"/>
+<text x="202.0" y="282" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#4f5d75">0</text>
+<line x1="318.0" y1="57" x2="318.0" y2="257" stroke="#d9dfe4" stroke-width="1" stroke-dasharray="none"/>
+<text x="318.0" y="282" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#4f5d75">100</text>
+<line x1="434.0" y1="57" x2="434.0" y2="257" stroke="#d9dfe4" stroke-width="1" stroke-dasharray="none"/>
+<text x="434.0" y="282" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#4f5d75">200</text>
+<line x1="550.0" y1="57" x2="550.0" y2="257" stroke="#d9dfe4" stroke-width="1" stroke-dasharray="none"/>
+<text x="550.0" y="282" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#4f5d75">300</text>
+<line x1="666.0" y1="57" x2="666.0" y2="257" stroke="#d9dfe4" stroke-width="1" stroke-dasharray="none"/>
+<text x="666.0" y="282" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#4f5d75">400</text>
+<line x1="782.0" y1="57" x2="782.0" y2="257" stroke="#d9dfe4" stroke-width="1" stroke-dasharray="none"/>
+<text x="782.0" y="282" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#4f5d75">500</text>
+<line x1="898.0" y1="57" x2="898.0" y2="257" stroke="#d9dfe4" stroke-width="1" stroke-dasharray="none"/>
+<text x="898.0" y="282" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#4f5d75">600</text>
+<text x="28" y="88" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="20" font-weight="500" text-anchor="start" fill="#2d3142">默认仿真</text>
+<rect x="202.000" y="65.000" width="302.019" height="30.000" rx="3" fill="#687895" stroke="none" stroke-width="1"/>
+<text x="516.0188945967018" y="88" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#687895">260.36</text>
+<text x="28" y="139" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="20" font-weight="500" text-anchor="start" fill="#2d3142">只用 130k 校准</text>
+<rect x="202.000" y="116.000" width="429.369" height="30.000" rx="3" fill="#4f5d75" stroke="none" stroke-width="1"/>
+<text x="643.3690865254589" y="139" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#4f5d75">370.15</text>
+<text x="28" y="190" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="20" font-weight="500" text-anchor="start" fill="#2d3142">另校准 FiPool</text>
+<rect x="202.000" y="167.000" width="608.408" height="30.000" rx="3" fill="#bf4520" stroke="none" stroke-width="1"/>
+<text x="822.4077493208002" y="190" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#bf4520">524.49</text>
+<text x="28" y="241" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="20" font-weight="500" text-anchor="start" fill="#2d3142">设备实测</text>
+<rect x="202.000" y="218.000" width="582.419" height="30.000" rx="3" fill="#2d3142" stroke="none" stroke-width="1"/>
+<text x="796.4194212799999" y="241" font-family="Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,SimHei,sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#2d3142">502.09</text>
+</svg>
